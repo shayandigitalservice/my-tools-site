@@ -175,6 +175,7 @@ header{background:linear-gradient(105deg,#041d39,#073d6b);color:white;position:s
 .search-suggest a:last-child{border-bottom:0}
 .search-suggest a:hover{background:var(--light)}
 .search-suggest small{color:var(--muted);font-size:10px}
+.search-open-link{color:#087df5;font-weight:700;font-size:12px;white-space:nowrap;margin-left:10px}
 
 /* SECTIONS */
 section{padding:24px 0}
@@ -189,7 +190,8 @@ section{padding:24px 0}
 .country:hover,.tool:hover{transform:translateY(-2px);border-color:#087df5}
 .country.selected-country{border:2px solid #087df5;box-shadow:0 6px 16px rgba(8,125,245,0.16)}
 .country b{display:block;font-size:38px;margin-bottom:6px}
-.country strong{font-size:16px}
+.country strong{font-size:16px;display:block}
+.country-sub{display:block;margin-top:3px;font-size:10px;font-weight:700;color:var(--muted);letter-spacing:0.2px}
 .arrow{display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:#e8f5ff;color:#087df5;margin:8px auto 0;font-weight:900;font-size:13px}
 
 /* TOOLS */
@@ -202,15 +204,40 @@ section{padding:24px 0}
 /* COUNTRY REGIONAL SECTION */
 .india{background:var(--bg)}
 .state-box{display:grid;grid-template-columns:1.25fr .85fr;gap:18px;align-items:center}
-.trending-label{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:700;color:var(--text);padding:5px 11px;border-radius:8px;background:var(--light);border:1px solid var(--border)}
-.state-pills{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
-.state-pills button,.state-pills a{padding:8px 13px;border:1px solid var(--border);border-radius:9px;font-size:12px;font-weight:600;background:var(--card-bg);color:var(--text);cursor:pointer;display:inline-block}
+
+/* DISTINCT ANIMATION FOR COUNTRY NAME HEADER (DIFFERENT FROM STATE/PROVINCE BUTTONS) */
+@keyframes countryNameFloat {
+  0%, 100% { transform: translateY(0px); box-shadow: 0 2px 8px rgba(8,125,245,0.10); }
+  50% { transform: translateY(-3px); box-shadow: 0 6px 14px rgba(8,125,245,0.22); }
+}
+.country-only-badge{
+  display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:800;
+  color:#087df5;padding:6px 14px;border-radius:999px;
+  background:linear-gradient(120deg,rgba(8,125,245,0.12),rgba(16,189,232,0.14));
+  border:1px solid rgba(8,125,245,0.35);
+  animation: countryNameFloat 2.8s ease-in-out infinite;
+}
+[data-theme="dark"] .country-only-badge{color:#38bdf8;border-color:rgba(56,189,248,0.4)}
+
+.state-pills{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.state-pills button,.state-pills a{padding:8px 13px;border:1px solid var(--border);border-radius:9px;font-size:12px;font-weight:600;background:var(--card-bg);color:var(--text);cursor:pointer;display:inline-block;transition:background 0.15s, border-color 0.15s}
+.state-pills button:hover{border-color:#087df5}
 .state-pills button.active-state{background:#087df5;color:white;border-color:#087df5}
 .state-pills a.more-link{background:var(--light);color:#087df5;border-color:#087df5;font-weight:700}
-.assam-tools-container{margin-top:14px;display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
-.assam-tool-card{background:var(--card-bg);border:1px solid var(--border);padding:10px 8px;border-radius:8px;text-align:center;font-size:11px;font-weight:600;box-shadow:0 2px 6px rgba(0,0,0,0.03)}
-.assam-tool-card:hover{border-color:#087df5}
+
+/* 6-ITEM GRID: 5 REGION TOOLS + 6TH "ALL TOOLS ->" LANDING PAGE BUTTON */
+.assam-tools-container{margin-top:14px;display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.assam-tool-card{background:var(--card-bg);border:1px solid var(--border);padding:10px 8px;border-radius:8px;text-align:center;font-size:11px;font-weight:600;box-shadow:0 2px 6px rgba(0,0,0,0.03);transition:transform 0.15s, border-color 0.15s}
+.assam-tool-card:hover{transform:translateY(-2px);border-color:#087df5}
 .assam-tool-card span{display:block;font-size:16px;margin-bottom:4px}
+.assam-tool-card.all-tools-card{
+  background:linear-gradient(135deg,#087df5,#0560c4);
+  color:#fff;
+  border-color:#087df5;
+  font-weight:700;
+}
+.assam-tool-card.all-tools-card:hover{filter:brightness(1.06)}
+
 .india-image{height:150px;border-radius:10px;background:linear-gradient(135deg,#9bd3a1,#eff7b8 55%,#5eb6e7);position:relative;overflow:hidden;display:grid;place-items:center}
 .india-image .map{font-size:78px;filter:drop-shadow(0 4px 6px rgba(0,0,0,0.2))}
 .india-image strong{position:absolute;bottom:10px;right:14px;color:#fff;text-shadow:0 2px 4px #000;font-style:italic;font-size:12px;text-align:right}
@@ -289,7 +316,7 @@ footer{
  .section-head h2{font-size:20px}.section-head p{font-size:12px}
  .view{font-size:11px}
  .countries{grid-template-columns:repeat(3,1fr)}
- .country{padding:12px 5px}.country b{font-size:32px}.country strong{font-size:14px}
+ .country{padding:12px 5px}.country b{font-size:32px}.country strong{font-size:14px}.country-sub{font-size:9px}
  .tools{grid-template-columns:repeat(4,1fr)}
  .tool{min-height:114px}.tool strong{font-size:11px}
  .state-box{grid-template-columns:1fr}
@@ -357,7 +384,7 @@ footer{
     <div class="search-wrap">
       <form class="searchbox" onsubmit="handleSearch(event)">
         <span class="s-ico">⌕</span>
-        <input id="searchInput" type="search" placeholder="Search country, state, land unit or calculator..." autocomplete="off" oninput="renderSearchSuggest()">
+        <input id="searchInput" type="search" placeholder="Search country, state, province, land unit or calculator..." autocomplete="off" oninput="renderSearchSuggest()">
         <button type="submit">Search</button>
       </form>
       <div class="search-suggest" id="searchSuggest"></div>
@@ -373,14 +400,7 @@ footer{
    <div><h2>Choose Your Country</h2><p>Select a live country to view its tools, states/provinces/divisions and guides.</p></div>
    <a class="view" href="/countries">View All Countries →</a>
   </div>
-  <div class="grid countries" id="countryGrid">
-   <a class="country selected-country" href="/india" data-country="india" onclick="handleCountryClick(event, 'india')"><b>🇮🇳</b><strong>India</strong><div class="arrow">→</div></a>
-   <a class="country" href="/usa" data-country="usa" onclick="handleCountryClick(event, 'usa')"><b>🇺🇸</b><strong>USA</strong><div class="arrow">→</div></a>
-   <a class="country" href="/nepal" data-country="nepal" onclick="handleCountryClick(event, 'nepal')"><b>🇳🇵</b><strong>Nepal</strong><div class="arrow">→</div></a>
-   <a class="country" href="/srilanka" data-country="srilanka" onclick="handleCountryClick(event, 'srilanka')"><b>🇱🇰</b><strong>Sri Lanka</strong><div class="arrow">→</div></a>
-   <a class="country" href="/bangladesh" data-country="bangladesh" onclick="handleCountryClick(event, 'bangladesh')"><b>🇧🇩</b><strong>Bangladesh</strong><div class="arrow">→</div></a>
-   <a class="country" href="/uk" data-country="uk" onclick="handleCountryClick(event, 'uk')"><b>🇬🇧</b><strong>UK</strong><div class="arrow">→</div></a>
-  </div>
+  <div class="grid countries" id="countryGrid"></div>
  </div>
 </section>
 
@@ -396,17 +416,17 @@ footer{
  </div>
 </section>
 
-<!-- SELECTED COUNTRY REGIONAL SECTION (India -> States + Trending 🔥 States + More States; Nepal -> ONLY Nepal Provinces) -->
+<!-- SELECTED COUNTRY REGIONAL SECTION -->
 <section class="india" id="country-regional">
  <div class="container">
   <div class="section-head">
    <div class="section-icon" id="regionalIcon">🇮🇳</div>
-   <div><h2 id="regionalHeading">India Land Calculators</h2><p id="regionalSub">Select a trending state to access state-wise land calculators, guides and unit converters.</p></div>
+   <div><h2 id="regionalHeading">India Land Calculators</h2><p id="regionalSub">Select a state to access state-wise land calculators, guides and unit converters.</p></div>
    <a class="view" id="regionalViewAll" href="/india/states">View All States →</a>
   </div>
   <div class="state-box">
    <div>
-    <div id="trendingBadgeRow"><span class="trending-label" id="trendingLabel">Trending 🔥 States</span></div>
+    <div id="trendingBadgeRow"><span class="country-only-badge" id="countryOnlyBadge">🇮🇳 India</span></div>
     <div class="state-pills" id="regionalPills"></div>
     <div id="stateToolsDisplay" class="assam-tools-container"></div>
    </div>
@@ -509,11 +529,12 @@ const COUNTRY_DATA = {
   india: {
     name: "India",
     icon: "🇮🇳",
+    coverage: "28 + 8 UT",
+    countryHref: "/india",
     mapIcon: "🗺️",
     banner: "All Indian States<br>One Platform",
     allToolsUrl: "/india/tools",
     allRegionsUrl: "/india/states",
-    trendingLabel: "Trending 🔥 States",
     moreLink: { label: "+ More States", href: "/india/states" },
     popularTools: [
       { ico: "▧", title: "India Land<br>Calculator", href: "/india/tools/land-area" },
@@ -529,6 +550,7 @@ const COUNTRY_DATA = {
       {
         key: "assam",
         label: "Assam",
+        allRegionToolsHref: "/states/assam",
         tools: [
           { ico: "📐", title: "Area Calc", href: "/states/assam/area-calc" },
           { ico: "🌾", title: "Bigha-Lessa", href: "/states/assam/bigha-lessa" },
@@ -540,6 +562,7 @@ const COUNTRY_DATA = {
       {
         key: "wb",
         label: "West Bengal",
+        allRegionToolsHref: "/states/west-bengal",
         tools: [
           { ico: "📐", title: "Area Calc", href: "/states/west-bengal/area-calc" },
           { ico: "🌾", title: "Bigha-Katha", href: "/states/west-bengal/bigha-katha" },
@@ -551,6 +574,7 @@ const COUNTRY_DATA = {
       {
         key: "bihar",
         label: "Bihar",
+        allRegionToolsHref: "/states/bihar",
         tools: [
           { ico: "📐", title: "Area Calc", href: "/states/bihar/area-calc" },
           { ico: "🌾", title: "Katha-Dhur", href: "/states/bihar/katha-dhur" },
@@ -562,6 +586,7 @@ const COUNTRY_DATA = {
       {
         key: "up",
         label: "Uttar Pradesh",
+        allRegionToolsHref: "/states/uttar-pradesh",
         tools: [
           { ico: "📐", title: "Area Calc", href: "/states/uttar-pradesh/area-calc" },
           { ico: "🌾", title: "Bigha-Biswa", href: "/states/uttar-pradesh/bigha-biswa" },
@@ -573,6 +598,7 @@ const COUNTRY_DATA = {
       {
         key: "mh",
         label: "Maharashtra",
+        allRegionToolsHref: "/states/maharashtra",
         tools: [
           { ico: "📐", title: "Area Calc", href: "/states/maharashtra/area-calc" },
           { ico: "🌾", title: "Guntha-Are", href: "/states/maharashtra/guntha-are" },
@@ -583,14 +609,98 @@ const COUNTRY_DATA = {
       }
     ]
   },
+  usa: {
+    name: "USA",
+    icon: "🇺🇸",
+    coverage: "50 States",
+    countryHref: "/usa",
+    mapIcon: "🗽",
+    banner: "USA Land &amp;<br>Acreage Hub",
+    allToolsUrl: "/usa/tools",
+    allRegionsUrl: "/usa/regions",
+    moreLink: { label: "+ All USA Regions", href: "/usa/regions" },
+    popularTools: [
+      { ico: "▧", title: "Lot Area<br>Calculator", href: "/usa/tools/lot-area" },
+      { ico: "🌱", title: "Acre to Sq ft<br>Calculator", href: "/usa/tools/acre-sqft" },
+      { ico: "⌂", title: "Square Feet<br>Calculator", href: "/usa/tools/sq-feet" },
+      { ico: "🌾", title: "Hectare &amp;<br>Acreage", href: "/usa/tools/hectare-acre" },
+      { ico: "⇄", title: "Imperial Unit<br>Converter", href: "/usa/tools/unit-converter" },
+      { ico: "▣", title: "Lot Split<br>Calculator", href: "/usa/tools/partition" },
+      { ico: "⬡", title: "Irregular Lot<br>Calculator", href: "/usa/tools/irregular-plot" },
+      { ico: "⬠", title: "Polygon Land<br>Calculator", href: "/usa/tools/polygon-land" }
+    ],
+    regions: [
+      {
+        key: "us-acreage",
+        label: "Acres & Sq ft",
+        allRegionToolsHref: "/usa/acreage",
+        tools: [
+          { ico: "📐", title: "Area Calc", href: "/usa/acreage/area-calc" },
+          { ico: "🌾", title: "Acre-Sqft", href: "/usa/acreage/acre-sqft" },
+          { ico: "📖", title: "USA Guide", href: "/usa/acreage/guide" },
+          { ico: "🔄", title: "Unit Conv", href: "/usa/acreage/unit-converter" },
+          { ico: "📊", title: "Lot Split", href: "/usa/acreage/partition" }
+        ]
+      },
+      {
+        key: "us-plss",
+        label: "PLSS & Sections",
+        allRegionToolsHref: "/usa/plss",
+        tools: [
+          { ico: "📐", title: "Section Calc", href: "/usa/plss/section-calc" },
+          { ico: "🌾", title: "Township-Sec", href: "/usa/plss/township-section" },
+          { ico: "📖", title: "PLSS Guide", href: "/usa/plss/guide" },
+          { ico: "🔄", title: "Chains-Links", href: "/usa/plss/unit-converter" },
+          { ico: "📊", title: "Parcel Split", href: "/usa/plss/partition" }
+        ]
+      },
+      {
+        key: "us-metro",
+        label: "Residential Lots",
+        allRegionToolsHref: "/usa/lots",
+        tools: [
+          { ico: "📐", title: "Lot Calc", href: "/usa/lots/area-calc" },
+          { ico: "🌾", title: "Sqft-Sqm", href: "/usa/lots/sqft-sqm" },
+          { ico: "📖", title: "Lot Guide", href: "/usa/lots/guide" },
+          { ico: "🔄", title: "Unit Conv", href: "/usa/lots/unit-converter" },
+          { ico: "📊", title: "Partition", href: "/usa/lots/partition" }
+        ]
+      },
+      {
+        key: "us-farm",
+        label: "Farmland & Ranch",
+        allRegionToolsHref: "/usa/farm",
+        tools: [
+          { ico: "📐", title: "Farm Calc", href: "/usa/farm/area-calc" },
+          { ico: "🌾", title: "Acres-Hectare", href: "/usa/farm/acres-hectare" },
+          { ico: "📖", title: "Farm Guide", href: "/usa/farm/guide" },
+          { ico: "🔄", title: "Unit Conv", href: "/usa/farm/unit-converter" },
+          { ico: "📊", title: "Partition", href: "/usa/farm/partition" }
+        ]
+      },
+      {
+        key: "us-irregular",
+        label: "Irregular Parcels",
+        allRegionToolsHref: "/usa/parcels",
+        tools: [
+          { ico: "📐", title: "Parcel Calc", href: "/usa/parcels/area-calc" },
+          { ico: "🌾", title: "Sides-Angles", href: "/usa/parcels/sides-angles" },
+          { ico: "📖", title: "Survey Guide", href: "/usa/parcels/guide" },
+          { ico: "🔄", title: "Unit Conv", href: "/usa/parcels/unit-converter" },
+          { ico: "📊", title: "Partition", href: "/usa/parcels/partition" }
+        ]
+      }
+    ]
+  },
   nepal: {
     name: "Nepal",
     icon: "🇳🇵",
+    coverage: "7 Provinces",
+    countryHref: "/nepal/provinces",
     mapIcon: "🏔️",
     banner: "All Nepal Provinces<br>One Platform",
     allToolsUrl: "/nepal/tools",
     allRegionsUrl: "/nepal/provinces",
-    trendingLabel: "Nepal Provinces 🔥",
     moreLink: { label: "+ All Nepal Provinces", href: "/nepal/provinces" },
     popularTools: [
       { ico: "▧", title: "Ropani<br>Calculator", href: "/nepal/tools/ropani" },
@@ -606,6 +716,7 @@ const COUNTRY_DATA = {
       {
         key: "np-bagmati",
         label: "Bagmati Province",
+        allRegionToolsHref: "/nepal/bagmati",
         tools: [
           { ico: "📐", title: "Area Calc", href: "/nepal/bagmati/area-calc" },
           { ico: "🌾", title: "Ropani-Aana", href: "/nepal/bagmati/ropani-aana" },
@@ -617,6 +728,7 @@ const COUNTRY_DATA = {
       {
         key: "np-koshi",
         label: "Koshi Province",
+        allRegionToolsHref: "/nepal/koshi",
         tools: [
           { ico: "📐", title: "Area Calc", href: "/nepal/koshi/area-calc" },
           { ico: "🌾", title: "Bigha-Kattha", href: "/nepal/koshi/bigha-kattha" },
@@ -628,6 +740,7 @@ const COUNTRY_DATA = {
       {
         key: "np-lumbini",
         label: "Lumbini Province",
+        allRegionToolsHref: "/nepal/lumbini",
         tools: [
           { ico: "📐", title: "Area Calc", href: "/nepal/lumbini/area-calc" },
           { ico: "🌾", title: "Ropani-Bigha", href: "/nepal/lumbini/ropani-bigha" },
@@ -639,6 +752,7 @@ const COUNTRY_DATA = {
       {
         key: "np-gandaki",
         label: "Gandaki Province",
+        allRegionToolsHref: "/nepal/gandaki",
         tools: [
           { ico: "📐", title: "Area Calc", href: "/nepal/gandaki/area-calc" },
           { ico: "🌾", title: "Ropani-Aana", href: "/nepal/gandaki/ropani-aana" },
@@ -650,6 +764,7 @@ const COUNTRY_DATA = {
       {
         key: "np-madhesh",
         label: "Madhesh Province",
+        allRegionToolsHref: "/nepal/madhesh",
         tools: [
           { ico: "📐", title: "Area Calc", href: "/nepal/madhesh/area-calc" },
           { ico: "🌾", title: "Bigha-Kattha", href: "/nepal/madhesh/bigha-kattha" },
@@ -660,91 +775,15 @@ const COUNTRY_DATA = {
       }
     ]
   },
-  usa: {
-    name: "USA",
-    icon: "🇺🇸",
-    mapIcon: "🗽",
-    banner: "USA Land &amp;<br>Acreage Hub",
-    allToolsUrl: "/usa/tools",
-    allRegionsUrl: "/usa/regions",
-    trendingLabel: "USA Land Hubs 🔥",
-    moreLink: { label: "+ All USA Hubs", href: "/usa/regions" },
-    popularTools: [
-      { ico: "▧", title: "Lot Area<br>Calculator", href: "/usa/tools/lot-area" },
-      { ico: "🌱", title: "Acre to Sq ft<br>Calculator", href: "/usa/tools/acre-sqft" },
-      { ico: "⌂", title: "Square Feet<br>Calculator", href: "/usa/tools/sq-feet" },
-      { ico: "🌾", title: "Hectare &amp;<br>Acreage", href: "/usa/tools/hectare-acre" },
-      { ico: "⇄", title: "Imperial Unit<br>Converter", href: "/usa/tools/unit-converter" },
-      { ico: "▣", title: "Lot Split<br>Calculator", href: "/usa/tools/partition" },
-      { ico: "⬡", title: "Irregular Lot<br>Calculator", href: "/usa/tools/irregular-plot" },
-      { ico: "⬠", title: "Polygon Land<br>Calculator", href: "/usa/tools/polygon-land" }
-    ],
-    regions: [
-      {
-        key: "us-acreage",
-        label: "Acres & Sq ft",
-        tools: [
-          { ico: "📐", title: "Area Calc", href: "/usa/acreage/area-calc" },
-          { ico: "🌾", title: "Acre-Sqft", href: "/usa/acreage/acre-sqft" },
-          { ico: "📖", title: "USA Guide", href: "/usa/acreage/guide" },
-          { ico: "🔄", title: "Unit Conv", href: "/usa/acreage/unit-converter" },
-          { ico: "📊", title: "Lot Split", href: "/usa/acreage/partition" }
-        ]
-      },
-      {
-        key: "us-plss",
-        label: "PLSS & Sections",
-        tools: [
-          { ico: "📐", title: "Section Calc", href: "/usa/plss/section-calc" },
-          { ico: "🌾", title: "Township-Sec", href: "/usa/plss/township-section" },
-          { ico: "📖", title: "PLSS Guide", href: "/usa/plss/guide" },
-          { ico: "🔄", title: "Chains-Links", href: "/usa/plss/unit-converter" },
-          { ico: "📊", title: "Parcel Split", href: "/usa/plss/partition" }
-        ]
-      },
-      {
-        key: "us-metro",
-        label: "Residential Lots",
-        tools: [
-          { ico: "📐", title: "Lot Calc", href: "/usa/lots/area-calc" },
-          { ico: "🌾", title: "Sqft-Sqm", href: "/usa/lots/sqft-sqm" },
-          { ico: "📖", title: "Lot Guide", href: "/usa/lots/guide" },
-          { ico: "🔄", title: "Unit Conv", href: "/usa/lots/unit-converter" },
-          { ico: "📊", title: "Partition", href: "/usa/lots/partition" }
-        ]
-      },
-      {
-        key: "us-farm",
-        label: "Farmland & Ranch",
-        tools: [
-          { ico: "📐", title: "Farm Calc", href: "/usa/farm/area-calc" },
-          { ico: "🌾", title: "Acres-Hectare", href: "/usa/farm/acres-hectare" },
-          { ico: "📖", title: "Farm Guide", href: "/usa/farm/guide" },
-          { ico: "🔄", title: "Unit Conv", href: "/usa/farm/unit-converter" },
-          { ico: "📊", title: "Partition", href: "/usa/farm/partition" }
-        ]
-      },
-      {
-        key: "us-irregular",
-        label: "Irregular Parcels",
-        tools: [
-          { ico: "📐", title: "Parcel Calc", href: "/usa/parcels/area-calc" },
-          { ico: "🌾", title: "Sides-Angles", href: "/usa/parcels/sides-angles" },
-          { ico: "📖", title: "Survey Guide", href: "/usa/parcels/guide" },
-          { ico: "🔄", title: "Unit Conv", href: "/usa/parcels/unit-converter" },
-          { ico: "📊", title: "Partition", href: "/usa/parcels/partition" }
-        ]
-      }
-    ]
-  },
   srilanka: {
     name: "Sri Lanka",
     icon: "🇱🇰",
+    coverage: "9 Provinces",
+    countryHref: "/srilanka",
     mapIcon: "🌴",
     banner: "Sri Lanka Land<br>Measurement Hub",
     allToolsUrl: "/srilanka/tools",
     allRegionsUrl: "/srilanka/regions",
-    trendingLabel: "Sri Lanka Land Units 🔥",
     moreLink: { label: "+ All Sri Lanka Tools", href: "/srilanka/regions" },
     popularTools: [
       { ico: "▧", title: "A-R-P Land<br>Calculator", href: "/srilanka/tools/arp-calculator" },
@@ -760,6 +799,7 @@ const COUNTRY_DATA = {
       {
         key: "lk-arp",
         label: "Acre-Rood-Perch",
+        allRegionToolsHref: "/srilanka/arp",
         tools: [
           { ico: "📐", title: "Area Calc", href: "/srilanka/arp/area-calc" },
           { ico: "🌾", title: "A-R-P Unit", href: "/srilanka/arp/units" },
@@ -771,6 +811,7 @@ const COUNTRY_DATA = {
       {
         key: "lk-perch",
         label: "Perch Converter",
+        allRegionToolsHref: "/srilanka/perch",
         tools: [
           { ico: "📐", title: "Perch Calc", href: "/srilanka/perch/area-calc" },
           { ico: "🌾", title: "Perch-Sqft", href: "/srilanka/perch/units" },
@@ -782,6 +823,7 @@ const COUNTRY_DATA = {
       {
         key: "lk-western",
         label: "Western Province",
+        allRegionToolsHref: "/srilanka/western",
         tools: [
           { ico: "📐", title: "Area Calc", href: "/srilanka/western/area-calc" },
           { ico: "🌾", title: "Perch-Sqm", href: "/srilanka/western/units" },
@@ -793,6 +835,7 @@ const COUNTRY_DATA = {
       {
         key: "lk-northern",
         label: "Northern Units",
+        allRegionToolsHref: "/srilanka/northern",
         tools: [
           { ico: "📐", title: "Area Calc", href: "/srilanka/northern/area-calc" },
           { ico: "🌾", title: "Local Units", href: "/srilanka/northern/units" },
@@ -804,6 +847,7 @@ const COUNTRY_DATA = {
       {
         key: "lk-metric",
         label: "Hectare & Sq m",
+        allRegionToolsHref: "/srilanka/metric",
         tools: [
           { ico: "📐", title: "Metric Calc", href: "/srilanka/metric/area-calc" },
           { ico: "🌾", title: "Ha-Sqm", href: "/srilanka/metric/units" },
@@ -817,11 +861,12 @@ const COUNTRY_DATA = {
   bangladesh: {
     name: "Bangladesh",
     icon: "🇧🇩",
+    coverage: "8 Divisions",
+    countryHref: "/bangladesh",
     mapIcon: "🌿",
     banner: "Bangladesh Divisions &amp;<br>Land Calculators",
     allToolsUrl: "/bangladesh/tools",
     allRegionsUrl: "/bangladesh/divisions",
-    trendingLabel: "Bangladesh Divisions 🔥",
     moreLink: { label: "+ All Divisions", href: "/bangladesh/divisions" },
     popularTools: [
       { ico: "▧", title: "Shotok Land<br>Calculator", href: "/bangladesh/tools/shotok" },
@@ -837,6 +882,7 @@ const COUNTRY_DATA = {
       {
         key: "bd-dhaka",
         label: "Dhaka Division",
+        allRegionToolsHref: "/bangladesh/dhaka",
         tools: [
           { ico: "📐", title: "Area Calc", href: "/bangladesh/dhaka/area-calc" },
           { ico: "🌾", title: "Shotok-Katha", href: "/bangladesh/dhaka/shotok-katha" },
@@ -848,6 +894,7 @@ const COUNTRY_DATA = {
       {
         key: "bd-chattogram",
         label: "Chattogram Division",
+        allRegionToolsHref: "/bangladesh/chattogram",
         tools: [
           { ico: "📐", title: "Area Calc", href: "/bangladesh/chattogram/area-calc" },
           { ico: "🌾", title: "Kani-Gonda", href: "/bangladesh/chattogram/kani-gonda" },
@@ -859,6 +906,7 @@ const COUNTRY_DATA = {
       {
         key: "bd-rajshahi",
         label: "Rajshahi Division",
+        allRegionToolsHref: "/bangladesh/rajshahi",
         tools: [
           { ico: "📐", title: "Area Calc", href: "/bangladesh/rajshahi/area-calc" },
           { ico: "🌾", title: "Shotok-Bigha", href: "/bangladesh/rajshahi/shotok-bigha" },
@@ -870,6 +918,7 @@ const COUNTRY_DATA = {
       {
         key: "bd-sylhet",
         label: "Sylhet Division",
+        allRegionToolsHref: "/bangladesh/sylhet",
         tools: [
           { ico: "📐", title: "Area Calc", href: "/bangladesh/sylhet/area-calc" },
           { ico: "🌾", title: "Kedar-Hal", href: "/bangladesh/sylhet/kedar-hal" },
@@ -881,6 +930,7 @@ const COUNTRY_DATA = {
       {
         key: "bd-khulna",
         label: "Khulna Division",
+        allRegionToolsHref: "/bangladesh/khulna",
         tools: [
           { ico: "📐", title: "Area Calc", href: "/bangladesh/khulna/area-calc" },
           { ico: "🌾", title: "Shotok-Acre", href: "/bangladesh/khulna/shotok-acre" },
@@ -894,11 +944,12 @@ const COUNTRY_DATA = {
   uk: {
     name: "UK",
     icon: "🇬🇧",
+    coverage: "4 Nations",
+    countryHref: "/uk",
     mapIcon: "🏰",
     banner: "UK Land &amp;<br>Acreage Hub",
     allToolsUrl: "/uk/tools",
     allRegionsUrl: "/uk/regions",
-    trendingLabel: "UK Land Units 🔥",
     moreLink: { label: "+ All UK Tools", href: "/uk/regions" },
     popularTools: [
       { ico: "▧", title: "UK Land Area<br>Calculator", href: "/uk/tools/land-area" },
@@ -914,6 +965,7 @@ const COUNTRY_DATA = {
       {
         key: "uk-acres",
         label: "Acres & Hectares",
+        allRegionToolsHref: "/uk/acres",
         tools: [
           { ico: "📐", title: "Area Calc", href: "/uk/acres/area-calc" },
           { ico: "🌾", title: "Acre-Hectare", href: "/uk/acres/units" },
@@ -925,6 +977,7 @@ const COUNTRY_DATA = {
       {
         key: "uk-sqm",
         label: "Sq m & Sq ft",
+        allRegionToolsHref: "/uk/sqm",
         tools: [
           { ico: "📐", title: "Plot Calc", href: "/uk/sqm/area-calc" },
           { ico: "🌾", title: "Sqm-Sqft", href: "/uk/sqm/units" },
@@ -936,6 +989,7 @@ const COUNTRY_DATA = {
       {
         key: "uk-rood-perch",
         label: "Rood & Perch",
+        allRegionToolsHref: "/uk/rood-perch",
         tools: [
           { ico: "📐", title: "Area Calc", href: "/uk/rood-perch/area-calc" },
           { ico: "🌾", title: "Rood-Perch", href: "/uk/rood-perch/units" },
@@ -947,6 +1001,7 @@ const COUNTRY_DATA = {
       {
         key: "uk-rural",
         label: "Rural & Farmland",
+        allRegionToolsHref: "/uk/rural",
         tools: [
           { ico: "📐", title: "Farm Calc", href: "/uk/rural/area-calc" },
           { ico: "🌾", title: "Hectare-Acre", href: "/uk/rural/units" },
@@ -958,6 +1013,7 @@ const COUNTRY_DATA = {
       {
         key: "uk-irregular",
         label: "Irregular Land",
+        allRegionToolsHref: "/uk/irregular",
         tools: [
           { ico: "📐", title: "Plot Calc", href: "/uk/irregular/area-calc" },
           { ico: "🌾", title: "Sides-Calc", href: "/uk/irregular/units" },
@@ -970,18 +1026,19 @@ const COUNTRY_DATA = {
   }
 };
 
-const QUICK_ITEMS = [
-  { label: "India States & Tools", meta: "Assam, WB, Bihar, UP, MH", href: "/india/states", country: "india" },
-  { label: "Assam Bigha-Lessa", meta: "India State Tool", href: "/states/assam/bigha-lessa", country: "india" },
-  { label: "Nepal Provinces & Ropani", meta: "Bagmati, Koshi, Lumbini, Gandaki, Madhesh", href: "/nepal/provinces", country: "nepal" },
-  { label: "USA Acres & PLSS", meta: "Lot Area, Acre to Sq ft", href: "/usa/tools", country: "usa" },
-  { label: "Sri Lanka A-R-P", meta: "Perch, Rood, Acre", href: "/srilanka/tools", country: "srilanka" },
-  { label: "Bangladesh Shotok & Divisions", meta: "Dhaka, Chattogram, Rajshahi, Sylhet, Khulna", href: "/bangladesh/tools", country: "bangladesh" },
-  { label: "UK Acres & Hectares", meta: "UK Land & Acreage Hub", href: "/uk/tools", country: "uk" }
-];
-
 let activeCountryKey = "india";
 let activeRegionKey = "assam";
+
+function renderCountryGrid() {
+  const grid = document.getElementById("countryGrid");
+  const keys = Object.keys(COUNTRY_DATA);
+  grid.style.gridTemplateColumns = keys.length <= 6 ? `repeat(${keys.length}, 1fr)` : "repeat(6, 1fr)";
+  grid.innerHTML = keys.map(key => {
+    const c = COUNTRY_DATA[key];
+    const selectedClass = key === activeCountryKey ? "selected-country" : "";
+    return `<a class="country ${selectedClass}" href="${c.countryHref}" data-country="${key}" onclick="handleCountryClick(event, '${key}')"><b>${c.icon}</b><strong>${c.name}</strong><span class="country-sub">${c.coverage}</span><div class="arrow">→</div></a>`;
+  }).join("");
+}
 
 function renderPopularTools(countryKey) {
   const cfg = COUNTRY_DATA[countryKey] || COUNTRY_DATA.india;
@@ -1006,9 +1063,12 @@ function renderRegionalSection(countryKey, regionKey) {
   document.getElementById("regionalSub").textContent =
     countryKey === "nepal"
       ? "Select a Nepal province to access its land calculators, guides and unit converters."
-      : "Select a trending state/unit to access state-wise land calculators, guides and unit converters.";
+      : "Select a state/region to access its land calculators, guides and unit converters.";
   document.getElementById("regionalViewAll").href = cfg.allRegionsUrl;
-  document.getElementById("trendingLabel").innerHTML = cfg.trendingLabel;
+
+  // Only country name in badge with distinct animation
+  document.getElementById("countryOnlyBadge").innerHTML = `${cfg.icon} ${cfg.name}`;
+
   document.getElementById("regionalMapIcon").textContent = cfg.mapIcon;
   document.getElementById("regionalBannerText").innerHTML = cfg.banner;
 
@@ -1019,25 +1079,59 @@ function renderRegionalSection(countryKey, regionKey) {
   const moreLinkHtml = `<a class="more-link" href="${cfg.moreLink.href}">${cfg.moreLink.label}</a>`;
   pillsContainer.innerHTML = pillButtonsHtml + moreLinkHtml;
 
+  // 5 tools + 6th "All Tools ->" card redirecting to that state/province/division landing page
   const toolsDisplay = document.getElementById("stateToolsDisplay");
-  toolsDisplay.innerHTML = region.tools.map(t =>
+  const fiveToolsHtml = region.tools.slice(0, 5).map(t =>
     `<a href="${t.href}" class="assam-tool-card"><span>${t.ico}</span>${t.title}</a>`
   ).join("");
+  const sixthAllToolsHtml = `<a href="${region.allRegionToolsHref}" class="assam-tool-card all-tools-card"><span>➡️</span>All Tools →</a>`;
+  toolsDisplay.innerHTML = fiveToolsHtml + sixthAllToolsHtml;
 }
 
 function handleCountryClick(event, countryKey) {
   if (event) event.preventDefault();
-  document.querySelectorAll("#countryGrid .country").forEach(card => {
-    card.classList.toggle("selected-country", card.dataset.country === countryKey);
-  });
   const cfg = COUNTRY_DATA[countryKey];
   if (!cfg) return;
+  activeCountryKey = countryKey;
+  renderCountryGrid();
   renderPopularTools(countryKey);
   renderRegionalSection(countryKey, cfg.regions[0].key);
 }
 
 function selectRegion(countryKey, regionKey) {
   renderRegionalSection(countryKey, regionKey);
+}
+
+function buildSearchItems() {
+  const items = [];
+  Object.keys(COUNTRY_DATA).forEach(key => {
+    const c = COUNTRY_DATA[key];
+    const regionNames = c.regions.map(r => r.label).join(", ");
+    items.push({
+      label: `${c.icon} ${c.name} — All Tools & Regions`,
+      meta: `${c.coverage} · ${regionNames}`,
+      href: c.countryHref,
+      keywords: `${c.name} ${c.coverage} ${regionNames}`.toLowerCase()
+    });
+    c.regions.forEach(r => {
+      items.push({
+        label: `${r.label} (${c.name})`,
+        meta: `${c.name} Regional Hub`,
+        href: r.allRegionToolsHref,
+        keywords: `${c.name} ${r.label}`.toLowerCase()
+      });
+    });
+    c.popularTools.slice(0, 3).forEach(t => {
+      const cleanTitle = t.title.replace(/<br>/g, " ").replace(/&amp;/g, "&");
+      items.push({
+        label: `${cleanTitle} — ${c.name}`,
+        meta: `${c.name} Calculator`,
+        href: t.href,
+        keywords: `${c.name} ${cleanTitle}`.toLowerCase()
+      });
+    });
+  });
+  return items;
 }
 
 function renderSearchSuggest() {
@@ -1049,15 +1143,17 @@ function renderSearchSuggest() {
     box.innerHTML = "";
     return;
   }
-  const matches = QUICK_ITEMS.filter(item =>
-    item.label.toLowerCase().includes(q) || item.meta.toLowerCase().includes(q)
+  const allItems = buildSearchItems();
+  const matches = allItems.filter(item =>
+    item.keywords.includes(q) || item.label.toLowerCase().includes(q)
   );
   if (!matches.length) {
     box.classList.remove("open");
     return;
   }
+  // Direct landing page navigation on click (no event.preventDefault())
   box.innerHTML = matches.slice(0, 5).map(m =>
-    `<a href="${m.href}" onclick="handleCountryClick(event, '${m.country}')"><div><strong>${m.label}</strong><br><small>${m.meta}</small></div><span>Open →</span></a>`
+    `<a href="${m.href}"><div><strong>${m.label}</strong><br><small>${m.meta}</small></div><span class="search-open-link">Open →</span></a>`
   ).join("");
   box.classList.add("open");
 }
@@ -1067,24 +1163,12 @@ function handleSearch(event) {
   const q = document.getElementById("searchInput").value.trim().toLowerCase();
   document.getElementById("searchSuggest").classList.remove("open");
   if (!q) return;
-  if (q.includes("nepal") || q.includes("ropani") || q.includes("aana") || q.includes("bagmati") || q.includes("koshi") || q.includes("lumbini") || q.includes("gandaki") || q.includes("madhesh")) {
-    handleCountryClick(null, "nepal");
-    document.getElementById("country-regional").scrollIntoView({ behavior: "smooth" });
-  } else if (q.includes("bangladesh") || q.includes("shotok") || q.includes("dhaka") || q.includes("chattogram") || q.includes("rajshahi") || q.includes("sylhet")) {
-    handleCountryClick(null, "bangladesh");
-    document.getElementById("country-regional").scrollIntoView({ behavior: "smooth" });
-  } else if (q.includes("usa") || q.includes("america") || q.includes("plss")) {
-    handleCountryClick(null, "usa");
-    document.getElementById("tools").scrollIntoView({ behavior: "smooth" });
-  } else if (q.includes("sri lanka") || q.includes("srilanka") || q.includes("perch") || q.includes("rood")) {
-    handleCountryClick(null, "srilanka");
-    document.getElementById("tools").scrollIntoView({ behavior: "smooth" });
-  } else if (q.includes("uk") || q.includes("britain") || q.includes("hectare")) {
-    handleCountryClick(null, "uk");
-    document.getElementById("tools").scrollIntoView({ behavior: "smooth" });
-  } else {
-    handleCountryClick(null, "india");
-    document.getElementById("country-regional").scrollIntoView({ behavior: "smooth" });
+  const allItems = buildSearchItems();
+  const firstMatch = allItems.find(item =>
+    item.keywords.includes(q) || item.label.toLowerCase().includes(q)
+  );
+  if (firstMatch) {
+    window.location.href = firstMatch.href;
   }
 }
 
@@ -1105,7 +1189,7 @@ function toggleMenu() {
 function toggleTheme() {
   const html = document.documentElement;
   const toggleBtn = document.getElementById("themeToggle");
-  if (html.getAttribute("data-theme") === "dark") {
+  if(html.getAttribute("data-theme") === "dark") {
     html.removeAttribute("data-theme");
     toggleBtn.textContent = "🌙";
   } else {
@@ -1115,6 +1199,7 @@ function toggleTheme() {
 }
 
 // Initial render: India selected by default with Assam active
+renderCountryGrid();
 renderPopularTools("india");
 renderRegionalSection("india", "assam");
 </script>
