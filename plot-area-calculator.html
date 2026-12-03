@@ -70,136 +70,174 @@
   --navy:#021020;--blue:#10bde8;--cyan:#18a957;--green:#18a957;
   --text:#eef8ff;--muted:#9eb3c8;--light:#041d39;--border:#113a60;--bg:#031222;--card-bg:#061e38;
 }
-body{font-family:Arial,Helvetica,sans-serif;color:var(--text);background:var(--bg);line-height:1.35;transition:background 0.3s, color 0.3s}
+html{scroll-behavior:smooth}
+body{font-family:Arial,Helvetica,sans-serif;color:var(--text);background:var(--bg);line-height:1.35;transition:background 0.25s, color 0.25s}
 a{text-decoration:none;color:inherit}
 .container{width:min(1180px,calc(100% - 32px));margin:auto}
 
-/* HEADER */
-header{background:linear-gradient(105deg,#041d39,#073d6b);color:white;position:sticky;top:0;z-index:50;box-shadow:0 3px 15px #0002}
-.nav{height:76px;display:flex;align-items:center;gap:24px;position:relative}
-.logo{display:flex;align-items:center;gap:10px;min-width:260px}
-.logo img{width:48px;height:48px;border-radius:10px;object-fit:cover;box-shadow:inset 0 0 0 2px #ffffff55}
-.logo-text strong{font-size:22px;letter-spacing:.3px}
+/* COMPACT HEADER */
+header{background:linear-gradient(105deg,#041d39,#073d6b);color:white;position:sticky;top:0;z-index:50;box-shadow:0 2px 10px rgba(0,0,0,0.18)}
+.nav{height:58px;display:flex;align-items:center;gap:20px;position:relative}
+.logo{display:flex;align-items:center;gap:8px;min-width:220px}
+.logo img{width:34px;height:34px;border-radius:8px;object-fit:cover;border:1px solid rgba(255,255,255,0.35)}
+.logo-text strong{font-size:17px;letter-spacing:.2px;line-height:1.1}
 .logo-text strong span{color:#11bde9}
-.logo-text small{display:block;font-size:14px;color:#fff;font-weight:600}
-.navlinks{display:flex;gap:20px;font-size:13px;white-space:nowrap}
-.navlinks a{padding:27px 0;border-bottom:3px solid transparent}
+.logo-text small{display:block;font-size:11px;color:#dbeafe;font-weight:500;line-height:1.1}
+.navlinks{display:flex;gap:18px;font-size:13px;white-space:nowrap}
+.navlinks a{padding:19px 0;border-bottom:2px solid transparent}
 .navlinks a.active{color:#19c5ee;border-color:#19c5ee}
 
-/* Theme Toggle & Mobile Menu Controls */
-.nav-controls{margin-left:auto;display:flex;align-items:center;gap:15px}
-.theme-toggle{background:transparent;border:1px solid #ffffff55;color:#fff;width:38px;height:38px;border-radius:50%;cursor:pointer;display:grid;place-items:center;font-size:18px;transition:0.2s}
-.theme-toggle:hover{background:#ffffff22}
-.menu{display:none;font-size:25px;cursor:pointer;color:#fff}
+/* SIMPLE THEME TOGGLE & MOBILE MENU */
+.nav-controls{margin-left:auto;display:flex;align-items:center;gap:10px}
+.theme-toggle{
+  background:rgba(255,255,255,0.08);
+  border:1px solid rgba(255,255,255,0.28);
+  color:#fff;
+  width:32px;
+  height:32px;
+  border-radius:8px;
+  cursor:pointer;
+  display:grid;
+  place-items:center;
+  font-size:15px;
+  line-height:1;
+}
+.theme-toggle:hover{background:rgba(255,255,255,0.18)}
+.menu{display:none;font-size:21px;cursor:pointer;color:#fff;padding:4px 6px}
 
-/* MOBILE NAV OVERLAY */
 @media(max-width:900px){
   .navlinks{
     display:none;
     flex-direction:column;
     position:absolute;
-    top:76px;
+    top:58px;
     left:0;
     width:100%;
     background:#041d39;
-    padding:15px 20px;
+    padding:10px 18px;
     box-shadow:0 10px 15px rgba(0,0,0,0.3);
-    border-top:1px solid #ffffff22;
+    border-top:1px solid rgba(255,255,255,0.14);
   }
   .navlinks.active{display:flex}
-  .navlinks a{padding:12px 0;border-bottom:1px solid #ffffff11}
+  .navlinks a{padding:10px 0;border-bottom:1px solid rgba(255,255,255,0.08)}
   .menu{display:block}
 }
 
-/* ULTRA PREMIUM HERO */
+/* COMPACT ULTRA PREMIUM HERO WITH LIGHT BLACK OVERLAY FOR TEXT READABILITY */
 .hero{
- min-height:440px;position:relative;overflow:hidden;color:white;
- background:
- radial-gradient(circle at 82% 22%,rgba(25,197,238,0.26),transparent 36%),
- radial-gradient(circle at 18% 85%,rgba(24,169,87,0.18),transparent 34%),
- linear-gradient(110deg,#03162b 0%,#062c4a 48%,#075e7c 100%);
+ min-height:310px;position:relative;overflow:visible;color:white;
+ background:linear-gradient(110deg,#03162b 0%,#062c4a 52%,#075e7c 100%);
 }
-.hero:before{content:"";position:absolute;inset:0;background:var(--hero-bg-url) no-repeat center center;background-size:cover;opacity:0.22;mix-blend-mode:luminosity;pointer-events:none}
-.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(4,23,44,0.35) 0%,rgba(4,23,44,0.72) 100%);pointer-events:none}
-.hero-content{position:relative;z-index:2;padding:50px 0 38px}
-.badge{display:inline-flex;align-items:center;gap:6px;background:linear-gradient(135deg,#16a85e,#128b50);border:1px solid rgba(255,255,255,0.28);padding:7px 16px;border-radius:20px;font-weight:700;font-size:13px;margin-bottom:14px;box-shadow:0 6px 18px rgba(18,139,80,0.35)}
-.hero h1{font-size:52px;line-height:1.06;max-width:660px;text-shadow:0 4px 18px rgba(0,0,0,0.35)}
-.hero h1 span{background:linear-gradient(90deg,#19c5ee,#38bdf8);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
-.hero p{font-size:18px;font-weight:600;max-width:540px;margin:12px 0 18px;color:#e6f4ff}
+.hero-bg-layer{
+ position:absolute;inset:0;overflow:hidden;border-radius:0;pointer-events:none;
+}
+.hero-bg-layer:before{
+ content:"";position:absolute;inset:0;
+ background:var(--hero-bg-url) no-repeat center center;background-size:cover;opacity:0.45;
+}
+.hero-bg-layer:after{
+ content:"";position:absolute;inset:0;
+ background:rgba(0,0,0,0.52);
+}
+.hero-content{position:relative;z-index:2;padding:24px 0 22px}
+.badge{display:inline-flex;align-items:center;gap:5px;background:rgba(22,168,94,0.92);border:1px solid rgba(255,255,255,0.22);padding:4px 11px;border-radius:16px;font-weight:700;font-size:11px;margin-bottom:8px}
+.hero h1{font-size:38px;line-height:1.08;max-width:620px;text-shadow:0 2px 10px rgba(0,0,0,0.55)}
+.hero h1 span{color:#19c5ee}
+.hero p{font-size:14px;font-weight:600;max-width:500px;margin:6px 0 10px;color:#f1f5f9;text-shadow:0 1px 6px rgba(0,0,0,0.5)}
 
-/* PREMIUM HERO STATS & INFO DESIGN */
-.hero-features{margin:14px 0 24px}
-.hero-tagline{font-size:17px;font-weight:700;color:#38bdf8;margin-bottom:12px;letter-spacing:.6px;text-shadow:0 2px 10px rgba(0,0,0,0.3)}
-.hero-stats-row{display:flex;gap:12px;flex-wrap:wrap}
-.hero-stat-pill{background:rgba(255,255,255,0.12);border:1px solid rgba(255,255,255,0.26);padding:7px 15px;border-radius:22px;display:flex;align-items:center;gap:8px;backdrop-filter:blur(8px);font-size:13px;font-weight:700;box-shadow:0 4px 12px rgba(0,0,0,0.18)}
-.hero-stat-pill span{color:#38bdf8;font-size:15px}
+/* HERO STATS & TAGLINE */
+.hero-features{margin:8px 0 14px}
+.hero-tagline{font-size:13px;font-weight:700;color:#38bdf8;margin-bottom:8px;letter-spacing:.4px;text-shadow:0 1px 6px rgba(0,0,0,0.5)}
+.hero-stats-row{display:flex;gap:8px;flex-wrap:wrap}
+.hero-stat-pill{background:rgba(0,0,0,0.38);border:1px solid rgba(255,255,255,0.22);padding:4px 11px;border-radius:16px;display:flex;align-items:center;gap:6px;backdrop-filter:blur(6px);font-size:11px;font-weight:700}
+.hero-stat-pill span{color:#38bdf8;font-size:13px}
 
-.searchbox{height:60px;width:min(690px,100%);background:#fff;border:4px solid rgba(255,255,255,0.92);border-radius:34px;display:flex;overflow:hidden;box-shadow:0 12px 28px rgba(0,0,0,0.32)}
-.searchbox span{font-size:26px;color:#557;display:grid;place-items:center;width:56px}
-.searchbox input{border:0;outline:0;flex:1;font-size:16px;min-width:0;color:#082b55;background:transparent}
-.searchbox button{border:0;background:linear-gradient(135deg,#087df5,#0560c4);color:#fff;font-weight:800;font-size:16px;padding:0 38px;border-radius:28px;cursor:pointer;box-shadow:0 4px 12px rgba(8,125,245,0.35)}
+/* IMPROVED SEARCH BOX */
+.search-wrap{position:relative;width:min(640px,100%)}
+.searchbox{
+ height:48px;width:100%;background:#fff;border:2px solid rgba(255,255,255,0.95);border-radius:26px;
+ display:flex;align-items:center;padding:3px 3px 3px 0;box-shadow:0 8px 22px rgba(0,0,0,0.35)
+}
+.searchbox .s-ico{font-size:20px;color:#52687e;display:grid;place-items:center;width:44px;flex:none}
+.searchbox input{border:0;outline:0;flex:1;font-size:14px;min-width:0;color:#082b55;background:transparent;padding-right:8px}
+.searchbox button{
+ border:0;background:linear-gradient(135deg,#087df5,#0560c4);color:#fff;font-weight:700;font-size:13px;
+ height:100%;padding:0 24px;border-radius:22px;cursor:pointer;flex:none
+}
 .searchbox button:hover{filter:brightness(1.06)}
+.search-suggest{
+ position:absolute;top:calc(100% + 5px);left:0;right:0;background:var(--card-bg);color:var(--text);
+ border:1px solid var(--border);border-radius:12px;box-shadow:0 10px 24px rgba(0,0,0,0.22);
+ z-index:40;display:none;overflow:hidden
+}
+.search-suggest.open{display:block}
+.search-suggest a{display:flex;justify-content:space-between;align-items:center;padding:9px 14px;font-size:12px;border-bottom:1px solid var(--border)}
+.search-suggest a:last-child{border-bottom:0}
+.search-suggest a:hover{background:var(--light)}
+.search-suggest small{color:var(--muted);font-size:10px}
 
 /* SECTIONS */
-section{padding:26px 0}
-.section-head{display:flex;align-items:center;gap:12px;margin-bottom:18px}
-.section-icon{width:44px;height:44px;border-radius:50%;background:#e0f4ff;display:grid;place-items:center;font-size:24px}
-.section-head h2{font-size:25px}
-.section-head p{color:var(--muted);font-size:14px}
-.view{margin-left:auto;color:#087df5;font-size:13px;font-weight:700}
-.grid{display:grid;gap:14px}
+section{padding:24px 0}
+.section-head{display:flex;align-items:center;gap:12px;margin-bottom:16px}
+.section-icon{width:42px;height:42px;border-radius:50%;background:#e0f4ff;display:grid;place-items:center;font-size:22px;flex:none}
+.section-head h2{font-size:23px}
+.section-head p{color:var(--muted);font-size:13px}
+.view{margin-left:auto;color:#087df5;font-size:12px;font-weight:700;white-space:nowrap}
+.grid{display:grid;gap:12px}
 .countries{grid-template-columns:repeat(6,1fr)}
-.country,.tool{border:1px solid var(--border);border-radius:10px;background:var(--card-bg);text-align:center;padding:17px 10px;box-shadow:0 3px 12px #0a447c0b;cursor:pointer;transition:transform 0.15s, border-color 0.15s}
+.country,.tool{border:1px solid var(--border);border-radius:10px;background:var(--card-bg);text-align:center;padding:15px 8px;box-shadow:0 3px 12px #0a447c0b;cursor:pointer;transition:transform 0.15s, border-color 0.15s}
 .country:hover,.tool:hover{transform:translateY(-2px);border-color:#087df5}
 .country.selected-country{border:2px solid #087df5;box-shadow:0 6px 16px rgba(8,125,245,0.16)}
-.country b{display:block;font-size:42px;margin-bottom:7px}
-.country strong{font-size:17px}
-.arrow{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:#e8f5ff;color:#087df5;margin:9px auto 0;font-weight:900}
+.country b{display:block;font-size:38px;margin-bottom:6px}
+.country strong{font-size:16px}
+.arrow{display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:#e8f5ff;color:#087df5;margin:8px auto 0;font-weight:900;font-size:13px}
 
 /* TOOLS */
 .tools-wrap{background:var(--light)}
 .tools{grid-template-columns:repeat(8,1fr)}
-.tool{padding:14px 5px;min-height:130px}
-.tool .ico{font-size:30px;margin-bottom:8px}
-.tool strong{font-size:13px;display:block}
+.tool{padding:12px 5px;min-height:122px}
+.tool .ico{font-size:28px;margin-bottom:6px}
+.tool strong{font-size:12px;display:block}
 
 /* COUNTRY REGIONAL SECTION */
 .india{background:var(--bg)}
-.state-box{display:grid;grid-template-columns:1.25fr .85fr;gap:20px;align-items:center}
-.trending-label{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:700;color:var(--text);padding:6px 12px;border-radius:9px;background:var(--light);border:1px solid var(--border)}
+.state-box{display:grid;grid-template-columns:1.25fr .85fr;gap:18px;align-items:center}
+.trending-label{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:700;color:var(--text);padding:5px 11px;border-radius:8px;background:var(--light);border:1px solid var(--border)}
 .state-pills{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
-.state-pills button,.state-pills a{padding:9px 14px;border:1px solid var(--border);border-radius:9px;font-size:12px;font-weight:600;background:var(--card-bg);color:var(--text);cursor:pointer;display:inline-block}
+.state-pills button,.state-pills a{padding:8px 13px;border:1px solid var(--border);border-radius:9px;font-size:12px;font-weight:600;background:var(--card-bg);color:var(--text);cursor:pointer;display:inline-block}
 .state-pills button.active-state{background:#087df5;color:white;border-color:#087df5}
 .state-pills a.more-link{background:var(--light);color:#087df5;border-color:#087df5;font-weight:700}
-.assam-tools-container{margin-top:15px;display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+.assam-tools-container{margin-top:14px;display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
 .assam-tool-card{background:var(--card-bg);border:1px solid var(--border);padding:10px 8px;border-radius:8px;text-align:center;font-size:11px;font-weight:600;box-shadow:0 2px 6px rgba(0,0,0,0.03)}
 .assam-tool-card:hover{border-color:#087df5}
 .assam-tool-card span{display:block;font-size:16px;margin-bottom:4px}
-.india-image{height:160px;border-radius:10px;background:linear-gradient(135deg,#9bd3a1,#eff7b8 55%,#5eb6e7);position:relative;overflow:hidden;display:grid;place-items:center}
-.india-image .map{font-size:85px;filter:drop-shadow(0 4px 6px rgba(0,0,0,0.2))}
-.india-image strong{position:absolute;bottom:12px;right:15px;color:#fff;text-shadow:0 2px 4px #000;font-style:italic;font-size:13px;text-align:right}
+.india-image{height:150px;border-radius:10px;background:linear-gradient(135deg,#9bd3a1,#eff7b8 55%,#5eb6e7);position:relative;overflow:hidden;display:grid;place-items:center}
+.india-image .map{font-size:78px;filter:drop-shadow(0 4px 6px rgba(0,0,0,0.2))}
+.india-image strong{position:absolute;bottom:10px;right:14px;color:#fff;text-shadow:0 2px 4px #000;font-style:italic;font-size:12px;text-align:right}
 
 /* INTERNATIONAL (COMING SOON ONLY) */
 .international{background:var(--light)}
 .int-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
-.int-card{background:var(--card-bg);border:1px solid var(--border);border-radius:10px;padding:12px;display:flex;gap:10px;min-height:112px;position:relative}
-.int-img{width:82px;border-radius:7px;background:linear-gradient(145deg,#8fc9ee,#e7d29a);display:grid;place-items:center;font-size:40px;flex:none}
+.int-card{background:var(--card-bg);border:1px solid var(--border);border-radius:10px;padding:12px;display:flex;gap:10px;min-height:108px;position:relative}
+.int-img{width:76px;border-radius:7px;background:linear-gradient(145deg,#8fc9ee,#e7d29a);display:grid;place-items:center;font-size:36px;flex:none}
 .int-card strong{font-size:13px;display:block}
 .coming-tag{display:inline-block;margin-top:3px;background:#fef3c7;color:#92400e;font-size:10px;font-weight:700;padding:2px 7px;border-radius:999px}
-.int-card li{font-size:11px;color:var(--muted);margin:4px 0;list-style:none}
+.int-card li{font-size:11px;color:var(--muted);margin:3px 0;list-style:none}
 
 /* GUIDES & HOW TO USE */
-.guides{grid-template-columns:repeat(4,1fr)}
+.guides{grid-template-columns:repeat(3,1fr)}
+.how-grid{grid-template-columns:repeat(4,1fr)}
 .guide{border:1px solid var(--border);border-radius:9px;padding:9px;display:flex;gap:10px;align-items:center;background:var(--card-bg)}
-.guide-img{width:70px;height:55px;border-radius:6px;background:linear-gradient(135deg,#d7b36d,#5c9fd1);display:grid;place-items:center;font-size:27px;flex:none}
-.guide strong{font-size:12px}.guide small{display:block;color:var(--muted);margin-top:4px;font-size:10px}
+.guide:hover{border-color:#087df5}
+.guide-img{width:64px;height:50px;border-radius:6px;background:linear-gradient(135deg,#d7b36d,#5c9fd1);display:grid;place-items:center;font-size:25px;flex:none}
+.guide strong{font-size:12px;display:block}.guide small{display:block;color:var(--muted);margin-top:3px;font-size:10px}
 
 /* TRUST + ULTRA PREMIUM FOOTER */
-.trust{background:#06284c;color:white;padding:20px 0;border-top:1px solid rgba(255,255,255,0.08)}
-.trust-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.trust{background:#06284c;color:white;padding:18px 0;border-top:1px solid rgba(255,255,255,0.08)}
+.trust-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
 .trust-item{display:flex;align-items:center;gap:10px;border-right:1px solid #ffffff38;padding-right:12px}
 .trust-item:last-child{border:0}
-.trust-icon{width:38px;height:38px;border-radius:50%;background:linear-gradient(135deg,#18b77a,#109b65);display:grid;place-items:center;font-size:19px;flex:none;box-shadow:0 4px 10px rgba(0,0,0,0.2)}
+.trust-icon{width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,#18b77a,#109b65);display:grid;place-items:center;font-size:17px;flex:none;box-shadow:0 4px 10px rgba(0,0,0,0.2)}
 .trust strong{font-size:12px}.trust small{display:block;color:#c5d7e8;font-size:10px}
 
 footer{
@@ -238,36 +276,40 @@ footer{
 /* MOBILE */
 @media(max-width:900px){
  .container{width:min(100% - 22px,600px)}
- .nav{height:65px}.logo{min-width:0}.logo img{width:40px;height:40px}.logo-text strong{font-size:17px}.logo-text small{font-size:11px}
- .hero{min-height:480px}
- .hero-content{padding:36px 0 32px}
- .hero h1{font-size:42px;max-width:100%}.hero p{font-size:18px}
- .searchbox{height:54px}.searchbox button{padding:0 24px}
- section{padding:24px 0}
- .section-head h2{font-size:21px}.section-head p{font-size:12px}
+ .nav{height:52px;gap:12px}.logo{min-width:0}.logo img{width:30px;height:30px}.logo-text strong{font-size:15px}.logo-text small{font-size:10px}
+ .theme-toggle{width:28px;height:28px;font-size:13px;border-radius:6px}
+ .menu{font-size:19px}
+ .hero{min-height:255px}
+ .hero-content{padding:18px 0 18px}
+ .hero h1{font-size:30px;max-width:100%}.hero p{font-size:13px;margin:5px 0 8px}
+ .hero-features{margin:6px 0 10px}
+ .hero-tagline{font-size:12px;margin-bottom:6px}
+ .searchbox{height:44px}.searchbox button{padding:0 18px;font-size:12px}
+ section{padding:20px 0}
+ .section-head h2{font-size:20px}.section-head p{font-size:12px}
  .view{font-size:11px}
  .countries{grid-template-columns:repeat(3,1fr)}
- .country{padding:13px 5px}.country b{font-size:34px}.country strong{font-size:15px}
+ .country{padding:12px 5px}.country b{font-size:32px}.country strong{font-size:14px}
  .tools{grid-template-columns:repeat(4,1fr)}
- .tool{min-height:120px}.tool strong{font-size:11px}
+ .tool{min-height:114px}.tool strong{font-size:11px}
  .state-box{grid-template-columns:1fr}
- .india-image{height:120px}
+ .india-image{height:115px}
  .assam-tools-container{grid-template-columns:repeat(3,1fr)}
  .int-grid{grid-template-columns:1fr 1fr}
- .int-card{min-height:100px}.int-img{width:65px;font-size:31px}
- .guides{grid-template-columns:1fr 1fr}
+ .int-card{min-height:100px}.int-img{width:62px;font-size:30px}
+ .guides,.how-grid{grid-template-columns:1fr 1fr}
  .trust-grid{grid-template-columns:1fr 1fr}.trust-item:nth-child(2){border-right:0}
- .footer-top{grid-template-columns:1fr;gap:18px}
+ .footer-top{grid-template-columns:1fr;gap:16px}
  .footer-bottom{justify-content:center;text-align:center}
 }
 @media(max-width:480px){
- .hero h1{font-size:36px}.hero p{font-size:16px}
- .countries{gap:8px}.country{padding:12px 3px}.country b{font-size:30px}
- .tools{gap:8px}.tool{padding:12px 3px;min-height:112px}.tool .ico{font-size:26px}
- .int-grid,.guides{grid-template-columns:1fr}
+ .hero h1{font-size:27px}.hero p{font-size:12px}
+ .countries{gap:8px}.country{padding:11px 3px}.country b{font-size:28px}
+ .tools{gap:8px}.tool{padding:11px 3px;min-height:108px}.tool .ico{font-size:24px}
+ .int-grid,.guides,.how-grid{grid-template-columns:1fr}
  .trust-grid{grid-template-columns:1fr}
  .trust-item{border-right:0;border-bottom:1px solid #ffffff33;padding-bottom:10px}
- .searchbox input{font-size:13px}.searchbox button{font-size:14px;padding:0 18px}
+ .searchbox input{font-size:13px}.searchbox button{font-size:12px;padding:0 16px}
  .assam-tools-container{grid-template-columns:repeat(2,1fr)}
 }
 </style>
@@ -283,10 +325,11 @@ footer{
     <nav class="navlinks" id="navLinks">
       <a class="active" href="#top">Home</a>
       <a href="#tools">Tools</a>
+      <a href="#guides">Guides</a>
       <a href="#about">About</a>
     </nav>
     <div class="nav-controls">
-      <button class="theme-toggle" id="themeToggle" onclick="toggleTheme()" title="Toggle Dark/Light Mode">🌙</button>
+      <button type="button" class="theme-toggle" id="themeToggle" onclick="toggleTheme()" title="Toggle Dark/Light Mode" aria-label="Toggle Dark/Light Mode">🌙</button>
       <div class="menu" onclick="toggleMenu()">☰</div>
     </div>
   </div>
@@ -294,6 +337,7 @@ footer{
 
 <main id="top">
 <section class="hero">
+  <div class="hero-bg-layer" aria-hidden="true"></div>
   <div class="container hero-content">
     <div class="badge">🌐 Global Platform &bull; 2,000+ Live Tools</div>
     <h1>World <span>Land Calculator</span></h1>
@@ -310,11 +354,14 @@ footer{
       </div>
     </div>
 
-    <form class="searchbox" onsubmit="handleSearch(event)">
-      <span>⌕</span>
-      <input id="searchInput" type="search" placeholder="Search country, land unit or calculator...">
-      <button type="submit">Search</button>
-    </form>
+    <div class="search-wrap">
+      <form class="searchbox" onsubmit="handleSearch(event)">
+        <span class="s-ico">⌕</span>
+        <input id="searchInput" type="search" placeholder="Search country, state, land unit or calculator..." autocomplete="off" oninput="renderSearchSuggest()">
+        <button type="submit">Search</button>
+      </form>
+      <div class="search-suggest" id="searchSuggest"></div>
+    </div>
   </div>
 </section>
 
@@ -388,14 +435,17 @@ footer{
  </div>
 </section>
 
+<!-- SEPARATE GUIDE BUTTON FOR EACH COUNTRY -->
 <section id="guides">
  <div class="container">
   <div class="section-head"><div class="section-icon">📖</div><div><h2>Land Measurement Guides</h2><p>Learn about land units, conversions and country-specific rules.</p></div><a class="view" href="/guides">View All Guides →</a></div>
   <div class="grid guides">
-   <a class="guide" href="/guides/india"><div class="guide-img">🇮🇳</div><div><strong>India Land Measurement Guide</strong><small>Units · Conversion · Rules</small></div><div class="arrow">→</div></a>
-   <a class="guide" href="/guides/nepal"><div class="guide-img">🇳🇵</div><div><strong>Nepal Land Measurement Guide</strong><small>Ropani · Aana · Bigha</small></div><div class="arrow">→</div></a>
-   <a class="guide" href="/guides/usa"><div class="guide-img">🇺🇸</div><div><strong>USA Land Measurement Guide</strong><small>Acres · Sq ft · Rules</small></div><div class="arrow">→</div></a>
-   <a class="guide" href="/guides/uk-srilanka"><div class="guide-img">🇬🇧</div><div><strong>UK &amp; Sri Lanka Guide</strong><small>Acres · Perch · Rules</small></div><div class="arrow">→</div></a>
+   <a class="guide" href="/guides/india"><div class="guide-img">🇮🇳</div><div><strong>India Land Measurement Guide</strong><small>Bigha · Katha · Guntha · Cent</small></div><div class="arrow">→</div></a>
+   <a class="guide" href="/guides/usa"><div class="guide-img">🇺🇸</div><div><strong>USA Land Measurement Guide</strong><small>Acres · Sq ft · PLSS Rules</small></div><div class="arrow">→</div></a>
+   <a class="guide" href="/guides/nepal"><div class="guide-img">🇳🇵</div><div><strong>Nepal Land Measurement Guide</strong><small>Ropani · Aana · Terai Bigha</small></div><div class="arrow">→</div></a>
+   <a class="guide" href="/guides/srilanka"><div class="guide-img">🇱🇰</div><div><strong>Sri Lanka Land Measurement Guide</strong><small>Acre · Rood · Perch Rules</small></div><div class="arrow">→</div></a>
+   <a class="guide" href="/guides/bangladesh"><div class="guide-img">🇧🇩</div><div><strong>Bangladesh Land Measurement Guide</strong><small>Shotok · Katha · Kani Units</small></div><div class="arrow">→</div></a>
+   <a class="guide" href="/guides/uk"><div class="guide-img">🇬🇧</div><div><strong>UK Land Measurement Guide</strong><small>Acres · Hectares · Sq m Rules</small></div><div class="arrow">→</div></a>
   </div>
  </div>
 </section>
@@ -404,7 +454,7 @@ footer{
 <section id="how-to-use">
  <div class="container">
   <div class="section-head"><div class="section-icon">💡</div><div><h2>How to Use Land Calculator</h2><p>Step-by-step instructions on how to measure and convert land units easily.</p></div><a class="view" href="/how-to-use">View All Guides →</a></div>
-  <div class="grid guides">
+  <div class="grid how-grid">
    <a class="guide" href="/how-to-use/india-states"><div class="guide-img">💡</div><div><strong>India State Tools Guide</strong><small>Step-by-step instructions</small></div><div class="arrow">→</div></a>
    <a class="guide" href="/how-to-use/land-area"><div class="guide-img">💡</div><div><strong>General Land Area Guide</strong><small>Length, Width &amp; Units</small></div><div class="arrow">→</div></a>
    <a class="guide" href="/how-to-use/unit-converter"><div class="guide-img">💡</div><div><strong>Unit Converter Guide</strong><small>Feet, Yards &amp; Meters</small></div><div class="arrow">→</div></a>
@@ -920,6 +970,16 @@ const COUNTRY_DATA = {
   }
 };
 
+const QUICK_ITEMS = [
+  { label: "India States & Tools", meta: "Assam, WB, Bihar, UP, MH", href: "/india/states", country: "india" },
+  { label: "Assam Bigha-Lessa", meta: "India State Tool", href: "/states/assam/bigha-lessa", country: "india" },
+  { label: "Nepal Provinces & Ropani", meta: "Bagmati, Koshi, Lumbini, Gandaki, Madhesh", href: "/nepal/provinces", country: "nepal" },
+  { label: "USA Acres & PLSS", meta: "Lot Area, Acre to Sq ft", href: "/usa/tools", country: "usa" },
+  { label: "Sri Lanka A-R-P", meta: "Perch, Rood, Acre", href: "/srilanka/tools", country: "srilanka" },
+  { label: "Bangladesh Shotok & Divisions", meta: "Dhaka, Chattogram, Rajshahi, Sylhet, Khulna", href: "/bangladesh/tools", country: "bangladesh" },
+  { label: "UK Acres & Hectares", meta: "UK Land & Acreage Hub", href: "/uk/tools", country: "uk" }
+];
+
 let activeCountryKey = "india";
 let activeRegionKey = "assam";
 
@@ -980,9 +1040,32 @@ function selectRegion(countryKey, regionKey) {
   renderRegionalSection(countryKey, regionKey);
 }
 
+function renderSearchSuggest() {
+  const input = document.getElementById("searchInput");
+  const box = document.getElementById("searchSuggest");
+  const q = input.value.trim().toLowerCase();
+  if (!q) {
+    box.classList.remove("open");
+    box.innerHTML = "";
+    return;
+  }
+  const matches = QUICK_ITEMS.filter(item =>
+    item.label.toLowerCase().includes(q) || item.meta.toLowerCase().includes(q)
+  );
+  if (!matches.length) {
+    box.classList.remove("open");
+    return;
+  }
+  box.innerHTML = matches.slice(0, 5).map(m =>
+    `<a href="${m.href}" onclick="handleCountryClick(event, '${m.country}')"><div><strong>${m.label}</strong><br><small>${m.meta}</small></div><span>Open →</span></a>`
+  ).join("");
+  box.classList.add("open");
+}
+
 function handleSearch(event) {
   event.preventDefault();
   const q = document.getElementById("searchInput").value.trim().toLowerCase();
+  document.getElementById("searchSuggest").classList.remove("open");
   if (!q) return;
   if (q.includes("nepal") || q.includes("ropani") || q.includes("aana") || q.includes("bagmati") || q.includes("koshi") || q.includes("lumbini") || q.includes("gandaki") || q.includes("madhesh")) {
     handleCountryClick(null, "nepal");
@@ -1004,6 +1087,13 @@ function handleSearch(event) {
     document.getElementById("country-regional").scrollIntoView({ behavior: "smooth" });
   }
 }
+
+document.addEventListener("click", function (e) {
+  const wrap = document.querySelector(".search-wrap");
+  if (wrap && !wrap.contains(e.target)) {
+    document.getElementById("searchSuggest").classList.remove("open");
+  }
+});
 
 // Mobile Menu Toggle Fix
 function toggleMenu() {
