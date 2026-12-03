@@ -225,18 +225,13 @@ section{padding:24px 0}
 .state-pills button.active-state{background:#087df5;color:white;border-color:#087df5}
 .state-pills a.more-link{background:var(--light);color:#087df5;border-color:#087df5;font-weight:700}
 
-/* 6-ITEM GRID: 5 REGION TOOLS + 6TH "ALL TOOLS ->" LANDING PAGE BUTTON */
+/* 6-ITEM GRID: 5 REGION TOOLS + 6TH SIMPLE "ALL TOOLS ->" CARD */
 .assam-tools-container{margin-top:14px;display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
 .assam-tool-card{background:var(--card-bg);border:1px solid var(--border);padding:10px 8px;border-radius:8px;text-align:center;font-size:11px;font-weight:600;box-shadow:0 2px 6px rgba(0,0,0,0.03);transition:transform 0.15s, border-color 0.15s}
 .assam-tool-card:hover{transform:translateY(-2px);border-color:#087df5}
 .assam-tool-card span{display:block;font-size:16px;margin-bottom:4px}
-.assam-tool-card.all-tools-card{
-  background:linear-gradient(135deg,#087df5,#0560c4);
-  color:#fff;
-  border-color:#087df5;
-  font-weight:700;
-}
-.assam-tool-card.all-tools-card:hover{filter:brightness(1.06)}
+.assam-tool-card.all-tools-card{color:#087df5;font-weight:700}
+[data-theme="dark"] .assam-tool-card.all-tools-card{color:#38bdf8}
 
 .india-image{height:150px;border-radius:10px;background:linear-gradient(135deg,#9bd3a1,#eff7b8 55%,#5eb6e7);position:relative;overflow:hidden;display:grid;place-items:center}
 .india-image .map{font-size:78px;filter:drop-shadow(0 4px 6px rgba(0,0,0,0.2))}
@@ -1032,7 +1027,7 @@ let activeRegionKey = "assam";
 function renderCountryGrid() {
   const grid = document.getElementById("countryGrid");
   const keys = Object.keys(COUNTRY_DATA);
-  grid.style.gridTemplateColumns = keys.length <= 6 ? `repeat(${keys.length}, 1fr)` : "repeat(6, 1fr)";
+  grid.style.gridTemplateColumns = "";
   grid.innerHTML = keys.map(key => {
     const c = COUNTRY_DATA[key];
     const selectedClass = key === activeCountryKey ? "selected-country" : "";
@@ -1079,12 +1074,12 @@ function renderRegionalSection(countryKey, regionKey) {
   const moreLinkHtml = `<a class="more-link" href="${cfg.moreLink.href}">${cfg.moreLink.label}</a>`;
   pillsContainer.innerHTML = pillButtonsHtml + moreLinkHtml;
 
-  // 5 tools + 6th "All Tools ->" card redirecting to that state/province/division landing page
+  // 5 tools + 6th simple "All Tools ->" card redirecting to that state/province/division landing page
   const toolsDisplay = document.getElementById("stateToolsDisplay");
   const fiveToolsHtml = region.tools.slice(0, 5).map(t =>
     `<a href="${t.href}" class="assam-tool-card"><span>${t.ico}</span>${t.title}</a>`
   ).join("");
-  const sixthAllToolsHtml = `<a href="${region.allRegionToolsHref}" class="assam-tool-card all-tools-card"><span>➡️</span>All Tools →</a>`;
+  const sixthAllToolsHtml = `<a href="${region.allRegionToolsHref}" class="assam-tool-card all-tools-card"><span>→</span>All Tools</a>`;
   toolsDisplay.innerHTML = fiveToolsHtml + sixthAllToolsHtml;
 }
 
@@ -1151,7 +1146,6 @@ function renderSearchSuggest() {
     box.classList.remove("open");
     return;
   }
-  // Direct landing page navigation on click (no event.preventDefault())
   box.innerHTML = matches.slice(0, 5).map(m =>
     `<a href="${m.href}"><div><strong>${m.label}</strong><br><small>${m.meta}</small></div><span class="search-open-link">Open →</span></a>`
   ).join("");
@@ -1189,7 +1183,7 @@ function toggleMenu() {
 function toggleTheme() {
   const html = document.documentElement;
   const toggleBtn = document.getElementById("themeToggle");
-  if(html.getAttribute("data-theme") === "dark") {
+  if (html.getAttribute("data-theme") === "dark") {
     html.removeAttribute("data-theme");
     toggleBtn.textContent = "🌙";
   } else {
