@@ -557,7 +557,7 @@
     <div class="input-section">
         <div class="field" style="margin-bottom:0;">
             <label id="lInputValue">Perches Quantity (1 Perch = 272.25 Sq. Feet)</label>
-            <input type="number" id="inputValue" step="any" placeholder="Example: 10" oninput="drawVisualizer()">
+            <input type="number" id="inputValue" step="any" min="0" placeholder="Example: 10" oninput="drawVisualizer()">
         </div>
 
         <label id="lblQuickTitleBox" style="font-size: 11px; color: #475569; margin-top: 14px; text-transform: uppercase;">⚡ QUICK SELECT PRESETS:</label>
@@ -714,8 +714,8 @@
 
         <section>
             <h2 id="sec2Head">Conversion Formulas from Perches to Square Feet</h2>
-            <p id="sec2Desc">Total Square Feet is obtained by multiplying Perches by 272.25 ($\text{Total Sq. Feet} = \text{Perches} \times 272.25$):</p>
-            <p><strong>1. Sri Lanka Standard Units (A-R-P System):</strong> 1 Perch = 272.25 Sq. Feet; 1 Rood = 40 Perches = 10,890 Sq. Feet; 1 Acre = 4 Roods = 160 Perches = 43,560 Sq. Feet. Compound format extracts whole Acres first, then whole Roods from the remainder, and finally Perches (to 2 decimals) as <strong>"X Acre, Y Rood, Z Perch (XA - YR - ZP)"</strong>.</p>
+            <p id="sec2Desc">Total Square Feet is obtained by multiplying Perches by 272.25 (Total Sq. Feet = Perches × 272.25):</p>
+            <p><strong>1. Sri Lanka Standard Units (A-R-P System):</strong> 1 Perch = 272.25 Sq. Feet; 1 Rood = 40 Perches = 10,890 Sq. Feet; 1 Acre = 4 Roods = 160 Perches = 43,560 Sq. Feet. Compound format extracts whole Acres first, then whole Roods from the remainder, and finally Perches (to 2 decimal places) as <strong>"X Acre, Y Rood, Z Perch (XA - YR - ZP)"</strong>.</p>
             <p><strong>2. Official Metric Units:</strong> 1 Sq. Meter = 10.7639104 Sq. Feet (sq_meter = sq_feet × 0.09290304); 1 Hectare = 10,000 Sq. Meter (395.3686 Perches).</p>
             <p><strong>3. Northern Sri Lanka (Jaffna/Tamil) Local Units:</strong> 1 Parappu = 10 Perches (2,722.5 Sq. Feet); 1 Lacham = 10 Perches (equal to 1 Parappu).</p>
         </section>
@@ -1218,7 +1218,7 @@
         });
     }
 
-    function setLang(lang) {
+    function setLang(lang, silent = false) {
         currentLang = lang;
         document.documentElement.lang = lang;
         const t = dict[lang];
@@ -1290,7 +1290,7 @@
 
         if (document.getElementById('resPanel').style.display === "block") {
             convertWesternPerchToSqft(true);
-        } else {
+        } else if (!silent) {
             showToast(t.toastLang);
         }
     }
@@ -1520,9 +1520,10 @@
             currentLang = 'en';
         }
 
-        setLang(currentLang);
+        const hasQueryVal = Boolean(valParam);
+        setLang(currentLang, hasQueryVal);
 
-        if (valParam) {
+        if (hasQueryVal) {
             document.getElementById('inputValue').value = valParam;
             drawVisualizer();
             convertWesternPerchToSqft(true);
