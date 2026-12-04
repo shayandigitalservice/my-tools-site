@@ -113,7 +113,7 @@
         },
         {
           "@type": "Question",
-          "name": "How is the A-R-P compound format calculated?",
+          "name": "How is the A-R-P compound breakdown calculated?",
           "acceptedAnswer": { "@type": "Answer", "text": "From Total Sq. Feet, whole Acres are extracted first, then whole Roods from the remainder, and finally Perches (to 2 decimal places) as 'X Acre, Y Rood, Z Perch (XA - YR - ZP)'." }
         },
         {
@@ -556,23 +556,23 @@
         <div class="input-section">
             <div class="field">
                 <label id="lSideA">North / Side A</label>
-                <input type="number" id="sideA" step="any" placeholder="Side A" oninput="drawVisualizer()">
+                <input type="number" id="sideA" step="any" min="0" placeholder="Side A" oninput="drawVisualizer()">
             </div>
             <div class="field">
                 <label id="lSideB">South / Side B</label>
-                <input type="number" id="sideB" step="any" placeholder="Side B" oninput="drawVisualizer()">
+                <input type="number" id="sideB" step="any" min="0" placeholder="Side B" oninput="drawVisualizer()">
             </div>
             <div class="field">
                 <label id="lSideC">East / Side C</label>
-                <input type="number" id="sideC" step="any" placeholder="Side C" oninput="drawVisualizer()">
+                <input type="number" id="sideC" step="any" min="0" placeholder="Side C" oninput="drawVisualizer()">
             </div>
             <div class="field">
                 <label id="lSideD">West / Side D</label>
-                <input type="number" id="sideD" step="any" placeholder="Side D" oninput="drawVisualizer()">
+                <input type="number" id="sideD" step="any" min="0" placeholder="Side D" oninput="drawVisualizer()">
             </div>
             <div class="field">
                 <label id="lDiag">Diagonal (Optional)</label>
-                <input type="number" id="diagonal" step="any" placeholder="Corner to Corner" oninput="drawVisualizer()">
+                <input type="number" id="diagonal" step="any" min="0" placeholder="Corner to Corner" oninput="drawVisualizer()">
             </div>
             <div class="field">
                 <label id="lUni">Unit</label>
@@ -733,8 +733,8 @@
         <section>
             <h2 id="sec2Head">Irregular Quadrilateral & Sri Lanka Conversion Formulas</h2>
             <p id="sec2Desc">All four sides (Side A, Side B, Side C, Side D) and optional Diagonal are first converted to Feet:</p>
-            <p><strong>1. Heron's Triangulation (When Diagonal D is provided):</strong> The quadrilateral is split into Triangle 1 (Sides A, C, D) and Triangle 2 (Sides B, D_side, D). For each triangle with semi-perimeter $s = (x + y + z) / 2$, Area = $\sqrt{s(s-x)(s-y)(s-z)}$, and Total Sq. Feet = Area 1 + Area 2. Without a diagonal, Average Method computes Total Sq. Feet = $((A + B) / 2) \times ((C + D) / 2)$.</p>
-            <p><strong>2. Sri Lanka Standard Units (A-R-P System):</strong> 1 Perch = 272.25 Sq. Feet; 1 Rood = 40 Perches = 10,890 Sq. Feet; 1 Acre = 4 Roods = 160 Perches = 43,560 Sq. Feet. Compound format extracts whole Acres first, then whole Roods from the remainder, and finally Perches (to 2 decimals) as <strong>"X Acre, Y Rood, Z Perch (XA - YR - ZP)"</strong>.</p>
+            <p><strong>1. Heron's Triangulation (When Diagonal D is provided):</strong> The quadrilateral is split into Triangle 1 (Sides A, C, D) and Triangle 2 (Sides B, D_side, D). For each triangle with semi-perimeter s = (x + y + z) / 2, Area = √(s × (s − x) × (s − y) × (s − z)), and Total Sq. Feet = Area 1 + Area 2. Without a diagonal, Average Method computes Total Sq. Feet = ((A + B) / 2) × ((C + D) / 2).</p>
+            <p><strong>2. Sri Lanka Standard Units (A-R-P System):</strong> 1 Perch = 272.25 Sq. Feet; 1 Rood = 40 Perches = 10,890 Sq. Feet; 1 Acre = 4 Roods = 160 Perches = 43,560 Sq. Feet. Compound format extracts whole Acres first, then whole Roods from the remainder, and finally Perches (to 2 decimal places) as <strong>"X Acre, Y Rood, Z Perch (XA - YR - ZP)"</strong>.</p>
             <p><strong>3. Official Metric & Northern Units:</strong> 1 Sq. Meter = 10.7639104 Sq. Feet (sq_meter = sq_feet × 0.09290304); 1 Hectare = 10,000 Sq. Meter (395.3686 Perches); 1 Parappu = 10 Perches (2,722.5 Sq. Feet); 1 Lacham = 10 Perches (same as 1 Parappu).</p>
         </section>
 
@@ -816,12 +816,12 @@
                 <div class="sst-step-card">
                     <span class="sst-step-number">Step 2</span>
                     <h5 id="st2Title">Enter 4 Sides</h5>
-                    <p id="st2Desc">Enter North (A), South (B), East (C), and West (D) side lengths.</p>
+                    <p id="st2Desc">Enter North (A), South (B), East (C), and West (D) lengths.</p>
                 </div>
                 <div class="sst-step-card">
                     <span class="sst-step-number">Step 3</span>
                     <h5 id="st3Title">Add Diagonal & Unit</h5>
-                    <p id="st3Desc">Enter Diagonal (for Heron's accuracy) and select Feet, Meter, or Yard.</p>
+                    <p id="st3Desc">Enter Diagonal (optional) and choose Feet, Meter, or Yard.</p>
                 </div>
                 <div class="sst-step-card">
                     <span class="sst-step-number">Step 4</span>
@@ -1036,7 +1036,7 @@
             unitFt: "Feet",
             unitMt: "Meter",
             unitYard: "Yard",
-            lblMethodMode: "📐 Method: Enter Diagonal for Heron's Triangulation, or leave blank for Average Method.",
+            lblMethodMode: "📐 Method: Enter Diagonal for exact Heron's Triangulation, or leave blank for Average Sides Method.",
             methodHeron: "Heron's Triangulation",
             methodAvg: "Average Sides Method",
             sf: "Sri Lanka Standard Format (A-R-P):",
@@ -1263,7 +1263,7 @@
         });
     }
 
-    function setLang(lang) {
+    function setLang(lang, silent = false) {
         currentLang = lang;
         document.documentElement.lang = lang;
         const t = dict[lang];
@@ -1345,7 +1345,7 @@
 
         if (document.getElementById('resPanel').style.display === "block") {
             calculateWesternIrregularLand(true);
-        } else {
+        } else if (!silent) {
             showToast(t.toastLang);
         }
     }
@@ -1687,9 +1687,10 @@
             currentLang = 'en';
         }
 
-        setLang(currentLang);
+        const hasQueryDims = Boolean(a && b && c && d);
+        setLang(currentLang, hasQueryDims);
 
-        if (a && b && c && d) {
+        if (hasQueryDims) {
             document.getElementById('sideA').value = a;
             document.getElementById('sideB').value = b;
             document.getElementById('sideC').value = c;
