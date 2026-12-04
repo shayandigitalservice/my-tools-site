@@ -93,7 +93,7 @@
             {
               "@type": "Question",
               "name": "How are stamp duty estimates calculated across buyer categories?",
-              "acceptedAnswer": { "@type": "Answer", "text": "Local Citizen uses a slab estimate (3% on first LKR 100,000 and 4% on balance), Gift Deed uses an estimate (3% on first LKR 50,000 and 2% on balance), and Foreign/Non-Citizen uses a configurable/custom tax percentage estimate." }
+              "acceptedAnswer": { "@type": "Answer", "text": "Local Citizen uses a slab estimate (3% on first LKR 100,000 and 4% on balance), Gift Deed uses an estimate (3% on first LKR 50,000 and 2% on balance), and Foreign/Non-Citizen uses a configurable custom/estimated tax percentage." }
             },
             {
               "@type": "Question",
@@ -473,15 +473,15 @@
 
     <!-- 3 LANGUAGE TOGGLE BUTTONS -->
     <div class="lang-switch">
-        <button class="l-btn active" id="enBtn" onclick="setLang('en')">English</button>
-        <button class="l-btn" id="siBtn" onclick="setLang('si')">සිංහල (Sinhala)</button>
-        <button class="l-btn" id="taBtn" onclick="setLang('ta')">தமிழ் (Tamil)</button>
+        <button type="button" class="l-btn active" id="enBtn" onclick="setLang('en')">English</button>
+        <button type="button" class="l-btn" id="siBtn" onclick="setLang('si')">සිංහල (Sinhala)</button>
+        <button type="button" class="l-btn" id="taBtn" onclick="setLang('ta')">தமிழ் (Tamil)</button>
     </div>
 
     <!-- LAND INPUT MODE TOGGLE: COMPOUND A-R-P OR DIRECT UNIT -->
     <div class="mode-switch">
-        <button class="m-btn active" id="arpModeBtn" onclick="setInputMode('arp')">Acre - Rood - Perch</button>
-        <button class="m-btn" id="directModeBtn" onclick="setInputMode('direct')">Direct Perches / Sq. Ft. / Sq. M.</button>
+        <button type="button" class="m-btn active" id="arpModeBtn" onclick="setInputMode('arp')">Acre - Rood - Perch</button>
+        <button type="button" class="m-btn" id="directModeBtn" onclick="setInputMode('direct')">Direct Perches / Sq. Ft. / Sq. M.</button>
     </div>
 
     <div class="input-card">
@@ -547,8 +547,8 @@
     </div>
 
     <div class="btn-action-group">
-        <button class="btn-convert" onclick="calculateWesternCost()" id="btnText">CALCULATE NOW</button>
-        <button class="btn-reset" onclick="resetCalculator()" id="btnReset">RESET</button>
+        <button type="button" class="btn-convert" onclick="calculateWesternCost()" id="btnText">CALCULATE NOW</button>
+        <button type="button" class="btn-reset" onclick="resetCalculator()" id="btnReset">RESET</button>
     </div>
 
     <!-- LIVE SVG COST PREVIEW -->
@@ -556,7 +556,7 @@
         <h4 id="visTitle">📐 Live Land & Cost Breakdown Preview (SVG Visualizer)</h4>
         <div class="canvas-box" id="canvasBox">
             <svg id="plotSvg" width="100%" height="100%" viewBox="0 0 320 180" style="overflow:visible;">
-                <text x="50%" y="50%" dominant-baseline="middle" text-anchor="middle" fill="#94a3b8" font-size="13" font-weight="bold">Enter Land Area & Price per Perch</text>
+                <text x="50%" y="50%" dominant-baseline="middle" text-anchor="middle" fill="#94a3b8" font-size="13" font-weight="bold" id="svgPlaceholder">Enter Land Area & Price per Perch</text>
             </svg>
         </div>
         <div class="vis-metrics">
@@ -658,9 +658,9 @@
         </div>
 
         <div class="util-btns">
-            <button class="u-btn c-btn" onclick="copyData()" id="btnCopy">📋 Copy Result</button>
-            <button class="u-btn w-btn" onclick="shareWA()" id="btnWa">📲 Share on WhatsApp</button>
-            <button class="u-btn p-btn" onclick="printLandReport()" id="btnPrint">🖨️ Print</button>
+            <button type="button" class="u-btn c-btn" onclick="copyData()" id="btnCopy">📋 Copy Result</button>
+            <button type="button" class="u-btn w-btn" onclick="shareWA()" id="btnWa">📲 Share on WhatsApp</button>
+            <button type="button" class="u-btn p-btn" onclick="printLandReport()" id="btnPrint">🖨️ Print</button>
         </div>
     </div>
 
@@ -668,7 +668,7 @@
     <div class="history-card" id="historyCardContainer" style="display:none;">
         <h4>
             <span id="histTitle">🕒 Recent Calculation History (Last 5)</span>
-            <button class="clear-hist-btn" onclick="clearHistory()" id="btnClearHist">Clear History</button>
+            <button type="button" class="clear-hist-btn" onclick="clearHistory()" id="btnClearHist">Clear History</button>
         </h4>
         <ul class="history-list" id="historyListElement"></ul>
     </div>
@@ -987,8 +987,189 @@
         }
     ];
 
+    const dict = {
+        en: {
+            mTitle: "WESTERN PROVINCE LAND COST & REGISTRY CALCULATOR",
+            sTitle: "Sri Lanka Land Valuation, Stamp Duty Estimate, Notary/Lawyer Fee & Survey Fee Calculator (LKR) — Shayan Smart Tools",
+            arpModeBtn: "Acre - Rood - Perch",
+            directModeBtn: "Direct Perches / Sq. Ft. / Sq. M.",
+            lAcre: "Acres",
+            lRood: "Roods",
+            lPerch: "Perches",
+            lDirectArea: "Total Area",
+            lDirectUnit: "Area Unit",
+            unitPerch: "Perches",
+            unitSqft: "Sq. Feet",
+            unitSqm: "Sq. Meter",
+            lRatePerPerch: "Price per Perch (LKR)",
+            lBuyerCat: "Buyer Category",
+            catCitizen: "Local Sri Lankan Citizen (Slab Estimate)",
+            catForeign: "Foreign / Non-Citizen (Custom / Est. Tax %)",
+            catGift: "Gift Deed / Family Transfer (Slab Estimate)",
+            lForeignTaxRate: "Foreign / Custom Tax Rate (%)",
+            lNotaryPct: "Notary / Lawyer Fee (%)",
+            lSurveyFee: "Survey / Plan Fee (LKR - Optional)",
+            btnText: "CALCULATE NOW",
+            btnReset: "RESET",
+            rh: "Cost & Registry Estimate",
+            sf: "Grand Total Payable (LKR):",
+            secValTitle: "💰 1. Land Valuation Breakdown",
+            secFeeTitle: "🏛️ 2. Sri Lanka Stamp Duty & Legal Fees",
+            lblSource: "Input Summary",
+            lblBasePrice: "Total Land Price (Base Price)",
+            lblPricePerPerch: "Price per Perch",
+            lblPricePerAcre: "Price per Acre",
+            lblPricePerSqft: "Price per Sq. Ft.",
+            lblStampDuty: "Stamp Duty (Estimate)",
+            lblNotaryFee: "Notary / Lawyer Fee",
+            lblSurveyFeeRes: "Survey / Plan Fee",
+            lblTotalExtraCost: "Total Extra Cost",
+            resNoteText: "Note: Stamp duty rates in Sri Lanka vary by Provincial Council slabs and property valuation by the Valuation Department.",
+            btnCopy: "📋 Copy Result",
+            btnWa: "📲 Share on WhatsApp",
+            btnPrint: "🖨️ Print",
+            lnkBack: "⬅ Back to All Tools Dashboard",
+            gTitle: "Official Sri Lanka Land Portals",
+            gl1: "🗺️ Survey Department of Sri Lanka",
+            gl2: "🏛️ Ministry of Land Management",
+            visTitle: "📐 Live Land & Cost Breakdown Preview (SVG Visualizer)",
+            lblVisPerches: "Total Perches",
+            lblVisGrand: "Grand Total Payable",
+            histTitle: "🕒 Recent Calculation History (Last 5)",
+            clearHist: "Clear History",
+            seoTitle: "Western Province Land Cost & Registry Guide (Sri Lanka)",
+            seoDesc: "Estimate land valuation, stamp duty slab approximations, notary/lawyer fees, and survey plan expenses in Sri Lankan Rupees (LKR) for plots measured in Acre-Rood-Perch (1 Perch = 272.25 Sq. Ft., 1 Rood = 40 Perches, 1 Acre = 160 Perches), Perches, Sq. Feet, or Sq. Meter.",
+            toastLang: "🌐 Language switched to English!",
+            toastReset: "🔄 Calculator Reset Successful!",
+            toastCalc: "✨ Land Cost & Registry Estimate Ready!",
+            toastCopy: "📋 Result Copied to Clipboard!",
+            toastCleared: "🗑️ History Cleared!",
+            toastHistory: "🔄 Calculation Restored from History!",
+            alertEmpty: "⚠️ Please enter valid positive land area and price per perch!"
+        },
+        si: {
+            mTitle: "බස්නාහිර පළාත් ඉඩම් පිරිවැය සහ ලියාපදිංචි ගණකය",
+            sTitle: "ශ්‍රී ලංකා ඉඩම් වටිනාකම, මුද්දර ගාස්තු ඇස්තමේන්තුව, නීතිඥ/නොතාරිස් සහ මිනින්දෝරු ගාස්තු ගණකය (LKR)",
+            arpModeBtn: "අක්කර - රූඩ් - පර්චස්",
+            directModeBtn: "සෘජු පර්චස් / වර්ග අඩි / වර්ග මීටර",
+            lAcre: "අක්කර (Acres)",
+            lRood: "රූඩ් (Roods)",
+            lPerch: "පර්චස් (Perches)",
+            lDirectArea: "මුළු ප්‍රමාණය",
+            lDirectUnit: "ඒකකය",
+            unitPerch: "පර්චස්",
+            unitSqft: "වර්ග අඩි",
+            unitSqm: "වර්ග මීටර",
+            lRatePerPerch: "පර්චසයක මිල (LKR)",
+            lBuyerCat: "ගැනුම්කරු වර්ගය",
+            catCitizen: "දේශීය ශ්‍රී ලාංකික පුරවැසියා (ස්ලැබ් ඇස්තමේන්තුව)",
+            catForeign: "විදේශීය ගැනුම්කරු / අභිරුචි බදු %",
+            catGift: "තෑගි ඔප්පු / පවුලේ මාරු කිරීම (ස්ලැබ් ඇස්තමේන්තුව)",
+            lForeignTaxRate: "විදේශීය / අභිරුචි බදු අනුපාතය (%)",
+            lNotaryPct: "නොතාරිස් / නීතිඥ ගාස්තුව (%)",
+            lSurveyFee: "මිනින්දෝරු / සැලසුම් ගාස්තුව (LKR - විකල්ප)",
+            btnText: "දැන් ගණනය කරන්න",
+            btnReset: "යළි සකසන්න",
+            rh: "පිරිවැය සහ ලියාපදිංචි ඇස්තමේන්තුව",
+            sf: "ගෙවිය යුතු මුළු මුදල (Grand Total Payable - LKR):",
+            secValTitle: "💰 1. ඉඩම් වටිනාකම් විස්තරය",
+            secFeeTitle: "🏛️ 2. ශ්‍රී ලංකා මුද්දර ගාස්තු සහ නීතිමය ගාස්තු",
+            lblSource: "ආදාන සාරාංශය",
+            lblBasePrice: "මුළු ඉඩම් මිල (Base Land Price)",
+            lblPricePerPerch: "පර්චසයක මිල",
+            lblPricePerAcre: "අක්කරයක මිල",
+            lblPricePerSqft: "වර්ග අඩියක මිල",
+            lblStampDuty: "මුද්දර ගාස්තුව (ඇස්තමේන්තුව)",
+            lblNotaryFee: "නොතාරිස් / නීතිඥ ගාස්තුව",
+            lblSurveyFeeRes: "මිනින්දෝරු / සැලසුම් ගාස්තුව",
+            lblTotalExtraCost: "මුළු අමතර වියදම",
+            resNoteText: "Note: Stamp duty rates in Sri Lanka vary by Provincial Council slabs and property valuation by the Valuation Department.",
+            btnCopy: "📋 ප්‍රතිඵලය පිටපත් කරන්න",
+            btnWa: "📲 WhatsApp හි බෙදා ගන්න",
+            btnPrint: "🖨️ මුද්‍රණය කරන්න",
+            lnkBack: "⬅ සියලුම මෙවලම් වෙත ආපසු යන්න",
+            gTitle: "ශ්‍රී ලංකාවේ නිල භූමි ද්වාර",
+            gl1: "🗺️ ශ්‍රී ලංකා මිනින්දෝරු දෙපාර්තමේන්තුව",
+            gl2: "🏛️ ඉඩම් කළමනාකරණ අමාත්‍යාංශය",
+            visTitle: "📐 සජීවී ඉඩම් සහ පිරිවැය පෙරදසුන (SVG Visualizer)",
+            lblVisPerches: "මුළු පර්චස්",
+            lblVisGrand: "ගෙවිය යුතු මුළු මුදල",
+            histTitle: "🕒 මෑත කාලීන ගණනය කිරීම් (අවසන් 5)",
+            clearHist: "ඉතිහාසය මකන්න",
+            seoTitle: "බස්නාහිර පළාත් ඉඩම් පිරිවැය සහ ලියාපදිංචි මාර්ගෝපදේශය",
+            seoDesc: "ශ්‍රී ලංකා රුපියල් (LKR) වලින් ඉඩම් වටිනාකම, මුද්දර ගාස්තු ඇස්තමේන්තුව, නොතාරිස්/නීතිඥ ගාස්තු සහ මිනින්දෝරු ගාස්තු ගණනය කරන්න.",
+            toastLang: "🌐 භාෂාව සිංහලට වෙනස් කරන ලදී!",
+            toastReset: "🔄 ගණකය සාර්ථකව යළි සකසන ලදී!",
+            toastCalc: "✨ පිරිවැය ඇස්තමේන්තුව සූදානම්!",
+            toastCopy: "📋 ප්‍රතිඵලය පිටපත් කරන ලදී!",
+            toastCleared: "🗑️ ඉතිහාසය මකා දමන ලදී!",
+            toastHistory: "🔄 ඉතිහාසයෙන් ගණනය නැවත පූරණය විය!",
+            alertEmpty: "⚠️ කරුණාකර වලංගු භූමි ප්‍රමාණයක් සහ පර්චසයක මිලක් ඇතුළත් කරන්න!"
+        },
+        ta: {
+            mTitle: "மேல் மாகாண நிலச் செலவு & பதிவுக் கணிப்பான்",
+            sTitle: "இலங்கை நில மதிப்பீடு, முத்திரைத் தீர்வை மதிப்பீடு, நோட்டரி/வழக்கறிஞர் கட்டணம் & நில அளவைக் கட்டணம் (LKR)",
+            arpModeBtn: "ஏக்கர் - ரூட் - பேர்ச்ச்",
+            directModeBtn: "நேரடி பேர்ச்ச் / ச.அடி / ச.மீ",
+            lAcre: "ஏக்கர் (Acres)",
+            lRood: "ரூட் (Roods)",
+            lPerch: "பேர்ச்ச் (Perches)",
+            lDirectArea: "மொத்த பரப்பளவு",
+            lDirectUnit: "அலகு",
+            unitPerch: "பேர்ச்ச்",
+            unitSqft: "சதுர அடி",
+            unitSqm: "சதுர மீட்டர்",
+            lRatePerPerch: "ஒரு பேர்ச்ச் விலை (LKR)",
+            lBuyerCat: "வாங்குபவர் வகை",
+            catCitizen: "உள்ளூர் இலங்கைப் பிரஜை (ஸ்லாப் மதிப்பீடு)",
+            catForeign: "வெளிநாட்டவர் / தனிப்பயன் வரி %",
+            catGift: "தானப் பத்திரம் / குடும்பப் பரிமாற்றம் (ஸ்லாப் மதிப்பீடு)",
+            lForeignTaxRate: "வெளிநாட்டு / தனிப்பயன் வரி விகிதம் (%)",
+            lNotaryPct: "நோட்டரி / வழக்கறிஞர் கட்டணம் (%)",
+            lSurveyFee: "நில அளவை / வரைபடக் கட்டணம் (LKR - விருப்பம்)",
+            btnText: "இப்போது கணக்கிடவும்",
+            btnReset: "மீட்டமை",
+            rh: "செலவு & பதிவு மதிப்பீடு",
+            sf: "செலுத்த வேண்டிய மொத்தத் தொகை (Grand Total Payable - LKR):",
+            secValTitle: "💰 1. நில மதிப்பீட்டு விவரம்",
+            secFeeTitle: "🏛️ 2. இலங்கை முத்திரைத் தீர்வை & சட்டக் கட்டணங்கள்",
+            lblSource: "உள்ளீட்டுச் சுருக்கம்",
+            lblBasePrice: "மொத்த நில விலை (Base Price)",
+            lblPricePerPerch: "ஒரு பேர்ச்ச் விலை",
+            lblPricePerAcre: "ஒரு ஏக்கர் விலை",
+            lblPricePerSqft: "ஒரு சதுர அடி விலை",
+            lblStampDuty: "முத்திரைத் தீர்வை (மதிப்பீடு)",
+            lblNotaryFee: "நோட்டரி / வழக்கறிஞர் கட்டணம்",
+            lblSurveyFeeRes: "நில அளவைக் கட்டணம்",
+            lblTotalExtraCost: "மொத்த கூடுதல் செலவு",
+            resNoteText: "Note: Stamp duty rates in Sri Lanka vary by Provincial Council slabs and property valuation by the Valuation Department.",
+            btnCopy: "📋 முடிவை நகலெடுக்கவும்",
+            btnWa: "📲 WhatsApp இல் பகிரவும்",
+            btnPrint: "🖨️ அச்சிடுக",
+            lnkBack: "⬅ முகப்பு டாஷ்போர்டுக்குத் திரும்புக",
+            gTitle: "இலங்கையின் அதிகாரப்பூர்வ நில இணையதளங்கள்",
+            gl1: "🗺️ இலங்கை நில அளவைத் திணைக்களம்",
+            gl2: "🏛️ காணி முகாமைத்துவ அமைச்சு",
+            visTitle: "📐 நேரடி நிலம் & செலவு முன்னோட்டம் (SVG Visualizer)",
+            lblVisPerches: "மொத்த பேர்ச்ச்",
+            lblVisGrand: "செலுத்த வேண்டிய மொத்தம்",
+            histTitle: "🕒 சமீபத்திய கணக்கீடுகள் (கடைசி 5)",
+            clearHist: "வரலாற்றை அழி",
+            seoTitle: "மேல் மாகாண நிலச் செலவு & பதிவு வழிகாட்டி (இலங்கை)",
+            seoDesc: "இலங்கை ரூபாயில் (LKR) நில மதிப்பு, முத்திரைத் தீர்வை மதிப்பீடு, நோட்டரி/வழக்கறிஞர் கட்டணம் மற்றும் நில அளவைக் கட்டணத்தை மதிப்பிடுங்கள்.",
+            toastLang: "🌐 மொழி தமிழுக்கு மாற்றப்பட்டது!",
+            toastReset: "🔄 கணிப்பான் வெற்றிகரமாக மீட்டமைக்கப்பட்டது!",
+            toastCalc: "✨ செலவு மதிப்பீடு தயார்!",
+            toastCopy: "📋 முடிவு கிளிப்போர்டில் நகலெடுக்கப்பட்டது!",
+            toastCleared: "🗑️ வரலாறு அழிக்கப்பட்டது!",
+            toastHistory: "🔄 வரலாற்றிலிருந்து கணக்கீடு மீட்டமைக்கப்பட்டது!",
+            alertEmpty: "⚠️ செல்லுபடியான நிலப் பரப்பளவு மற்றும் ஒரு பேர்ச்ச் விலையை உள்ளிடவும்!"
+        }
+    };
+
     function renderFAQs() {
         const listContainer = document.getElementById('faqList');
+        if (!listContainer) return;
         listContainer.innerHTML = '';
         faqsData.forEach((faq, index) => {
             const q = currentLang === 'si' ? faq.q_si : (currentLang === 'ta' ? faq.q_ta : faq.q_en);
@@ -1060,7 +1241,6 @@
             const pct = Math.max(0, parseFloat(customForeignPct) || 0);
             return basePrice * (pct / 100);
         }
-        // Local Sri Lankan Citizen slab estimate: 3% on first LKR 100,000 and 4% on balance
         const firstSlab = Math.min(basePrice, 100000);
         const remSlab = Math.max(0, basePrice - 100000);
         return (firstSlab * 0.03) + (remSlab * 0.04);
