@@ -122,9 +122,9 @@
           "acceptedAnswer": { "@type": "Answer", "text": "1 Sq. Meter = 10.7639104 Sq. Feet (sq_meter = sq_feet × 0.09290304) and 1 Hectare = 10,000 Sq. Meter (395.3686 Perches)." }
         },
         {
-            "@type": "Question",
-            "name": "What are Parappu and Lacham in Northern Sri Lanka?",
-            "acceptedAnswer": { "@type": "Answer", "text": "In Northern Sri Lanka (Jaffna/Tamil), 1 Parappu = 10 Perches (2,722.5 Sq. Feet) and 1 Lacham = 10 Perches (equal to 1 Parappu)." }
+          "@type": "Question",
+          "name": "What are Parappu and Lacham in Northern Sri Lanka?",
+          "acceptedAnswer": { "@type": "Answer", "text": "In Northern Sri Lanka (Jaffna/Tamil), 1 Parappu = 10 Perches (2,722.5 Sq. Feet) and 1 Lacham = 10 Perches (equal to 1 Parappu)." }
         },
         {
           "@type": "Question",
@@ -559,7 +559,7 @@
         </div>
         <div class="field">
             <label id="lDimValue">Radius Value</label>
-            <input type="number" id="dimValue" step="any" placeholder="Enter value" oninput="drawVisualizer()">
+            <input type="number" id="dimValue" step="any" min="0" placeholder="Enter value" oninput="drawVisualizer()">
         </div>
         <div class="field">
             <label id="lUni">Unit</label>
@@ -714,9 +714,9 @@
 
         <section>
             <h2 id="sec2Head">Circle Area & Sri Lanka Conversion Formulas</h2>
-            <p id="sec2Desc">First, Radius ($r$) in Feet is obtained (if Diameter $d$ is selected, $r = d / 2$), then converted to Feet:</p>
-            <p><strong>1. Circle Area in Square Feet:</strong> $\text{Total Sq. Feet} = \pi \times r^2$, where $\pi \approx 3.141592653589793$ and circumference is $2\pi r$.</p>
-            <p><strong>2. Sri Lanka Standard Units (A-R-P System):</strong> 1 Perch = 272.25 Sq. Feet; 1 Rood = 40 Perches = 10,890 Sq. Feet; 1 Acre = 4 Roods = 160 Perches = 43,560 Sq. Feet. Compound format extracts whole Acres first, then whole Roods from the remainder, and finally Perches (to 2 decimals) as <strong>"X Acre, Y Rood, Z Perch (XA - YR - ZP)"</strong>.</p>
+            <p id="sec2Desc">First, Radius (r) in Feet is obtained (if Diameter d is selected, r = d / 2), then converted to Feet:</p>
+            <p><strong>1. Circle Area in Square Feet:</strong> Total Sq. Feet = π × r², where π ≈ 3.141592653589793 and circumference is 2πr.</p>
+            <p><strong>2. Sri Lanka Standard Units (A-R-P System):</strong> 1 Perch = 272.25 Sq. Feet; 1 Rood = 40 Perches = 10,890 Sq. Feet; 1 Acre = 4 Roods = 160 Perches = 43,560 Sq. Feet. Compound format extracts whole Acres first, then whole Roods from the remainder, and finally Perches (to 2 decimal places) as <strong>"X Acre, Y Rood, Z Perch (XA - YR - ZP)"</strong>.</p>
             <p><strong>3. Official Metric & Northern Units:</strong> 1 Sq. Meter = 10.7639104 Sq. Feet (sq_meter = sq_feet × 0.09290304); 1 Hectare = 10,000 Sq. Meter (395.3686 Perches); 1 Parappu = 10 Perches (2,722.5 Sq. Feet); 1 Lacham = 10 Perches (same as 1 Parappu).</p>
         </section>
 
@@ -1238,7 +1238,7 @@
         });
     }
 
-    function setLang(lang) {
+    function setLang(lang, silent = false) {
         currentLang = lang;
         document.documentElement.lang = lang;
         const t = dict[lang];
@@ -1321,7 +1321,7 @@
 
         if (document.getElementById('resPanel').style.display === "block") {
             calculateWesternCircle(true);
-        } else {
+        } else if (!silent) {
             showToast(t.toastLang);
         }
     }
@@ -1610,9 +1610,10 @@
             document.getElementById('unitType').value = u;
         }
 
-        setLang(currentLang);
+        const hasQueryVal = Boolean(v);
+        setLang(currentLang, hasQueryVal);
 
-        if (v) {
+        if (hasQueryVal) {
             document.getElementById('dimValue').value = v;
             drawVisualizer();
             calculateWesternCircle(true);
