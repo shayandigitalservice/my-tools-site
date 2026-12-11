@@ -144,7 +144,7 @@
         {
           "@type": "Question",
           "name": "Does Arabic mode support RTL layout and translated labels?",
-          "acceptedAnswer": { "@type": "Answer", "text": "Yes, selecting العربية switches the page to RTL and updates UI labels and summaries into Arabic." }
+          "acceptedAnswer": { "@type": "Answer", "text": "Yes, selecting العربية switches the page to RTL and updates UI labels, compound units, and summaries into Arabic." }
         },
         {
           "@type": "Question",
@@ -171,7 +171,7 @@
     </script>
 
     <style>
-        /* Fresh Deep Royal Indigo & Warm Coral-Gold Theme for UAE to Bangladesh Land Area Converter */
+        /* Deep Royal Indigo & Warm Rose-Gold Theme for UAE to Bangladesh Land Area Converter */
         :root {
             --bd-blue: #3730a3;
             --bd-dark: #1e1b4b;
@@ -539,7 +539,6 @@
             .print-header-block { display: block !important; text-align: center; border-bottom: 2px solid var(--bd-blue) !important; padding-bottom: 6px; margin-bottom: 8px; }
             .bkl-special { background: #eef2ff !important; border: 1px dashed var(--bd-blue) !important; color: #000 !important; padding: 6px !important; margin-bottom: 8px !important; }
             .bkl-special strong { color: var(--bd-dark) !important; font-size: 15px !important; }
-            .bkl-sub { color: var(--bd-blue) !important; font-size: 11px !important; }
             .res-lalpurja-note { background: #eef2ff !important; color: var(--bd-dark) !important; border-color: var(--bd-blue) !important; font-size: 9px !important; padding: 5px !important; margin-top: 8px !important; }
             
             .res-grid { display: grid !important; grid-template-columns: 1fr 1fr !important; gap: 4px !important; margin-top: 6px; }
@@ -624,7 +623,7 @@
                 <input type="number" id="rateAed" step="any" min="0" placeholder="e.g. 500" oninput="drawVisualizer()">
             </div>
             <div class="field">
-                <label id="lblRateBdt">BDT Rate (per Shotok / Katha / Bigha)</label>
+                <label id="lblRateBdt">BDT Rate (per Selected Unit)</label>
                 <input type="number" id="rateBdt" step="any" min="0" placeholder="e.g. 500000" oninput="drawVisualizer()">
             </div>
             <div class="field">
@@ -923,7 +922,7 @@
     }
 
     let currentLang = 'en';
-    let isReversed = false; // false = UAE (m²/sq ft) -> Bangladesh (BD first), true = Bangladesh -> UAE (UAE first)
+    let isReversed = false;
 
     const SQFT_PER_SQM = 10.7639104;
     const SQM_PER_SQFT = 0.09290304;
@@ -943,6 +942,15 @@
         hectare: SQFT_PER_HECTARE
     };
 
+    const bdUnitArMap = {
+        "Shotok": "شوتوك",
+        "Katha": "كاثا",
+        "Bigha": "بيغا",
+        "Ojutangsho": "أوجوتانغشو",
+        "Acre": "أكر",
+        "Hectare": "هكتار"
+    };
+
     const faqsData = [
         { q_en: "How does UAE Square Meter (m²) or Square Feet (sq ft) convert into Total Square Feet first?", q_ar: "كيف يتم تحويل المتر المربع (m²) أو القدم المربع (sq ft) الإماراتي إلى إجمالي القدم المربع؟", a_en: "If input is in m², total_sq_ft = input_value × 10.7639104. If input is in sq ft, total_sq_ft = input_value.", a_ar: "إذا كان الإدخال بالمتر المربع فـ total_sq_ft = القيمة × 10.7639104، وإذا كان بالقدم المربع فـ total_sq_ft = القيمة." },
         { q_en: "How do the blocks order change when I swap between UAE → Bangladesh and Bangladesh → UAE?", q_ar: "كيف يتغير ترتيب الكتل عند التبديل بين الإمارات ← بنغلاديش وبنغلاديش ← الإمارات؟", a_en: "When converting UAE → Bangladesh, Bangladesh Local Units and Official/International Units appear first, followed by the UAE Area Summary. When swapped to Bangladesh → UAE, UAE Area Summary appears first, followed by Bangladesh Local Units and Official/International Units.", a_ar: "عند التحويل من الإمارات إلى بنغلاديش تظهر وحدات بنغلاديش أولاً ثم ملخص الإمارات، وعند عكس الاتجاه يظهر ملخص الإمارات أولاً." },
@@ -954,7 +962,7 @@
         { q_en: "How do reverse presets adapt in Bangladesh → UAE mode?", q_ar: "كيف تتكيف الاختصارات السريعة في وضع بنغلاديش ← الإمارات؟", a_en: "When swapped to Bangladesh → UAE mode, presets adapt to Bangladesh units such as 1 Shotok, 1 Katha, 10 Katha, 1 Bigha, and 1 Acre.", a_ar: "عند التبديل إلى وضع بنغلاديش ← الإمارات تتغير الاختصارات إلى وحدات مثل 1 شوتوك، 1 كاثا، 10 كاثا، 1 بيغا، و1 أكر." },
         { q_en: "How does the optional AED / BDT cross-border valuation work?", q_ar: "كيف يعمل تقدير القيمة الاختياري بالدرهم الإماراتي والتاكا البنغلاديشية؟", a_en: "Expand Optional AED / BDT Valuation and enter an AED rate per m²/sq ft or BDT rate per Bangladesh unit along with the 1 AED in BDT exchange rate.", a_ar: "افتح خيار التقدير بالدرهم والتاكا وأدخل الأسعار وسعر الصرف." },
         { q_en: "What does the live SVG diagram show?", q_ar: "ماذا يعرض المخطط التفاعلي المباشر (SVG)؟", a_en: "It renders a live visual comparison between the UAE area (m² & sq ft) and the Bangladesh area breakdown.", a_ar: "يعرض مقارنة بصرية بين المساحة في الإمارات وتفصيل بنغلاديش." },
-        { q_en: "Does Arabic mode support RTL layout and translated labels?", q_ar: "هل يدعم الوضع العربي RTL والترجمة؟", a_en: "Yes, selecting العربية switches the page to RTL and updates UI labels and summaries into Arabic.", a_ar: "نعم، عند اختيار العربية يتم تفعيل RTL وتحديث النصوص." },
+        { q_en: "Does Arabic mode support RTL layout and translated labels?", q_ar: "هل يدعم الوضع العربي RTL والترجمة؟", a_en: "Yes, selecting العربية switches the page to RTL and updates UI labels, compound units, and summaries into Arabic.", a_ar: "نعم، عند اختيار العربية يتم تفعيل RTL وتحديث النصوص والوحدات المركبة." },
         { q_en: "Does this tool save calculation history?", q_ar: "هل يحفظ المحول سجل العمليات الحسابية الأخيرة؟", a_en: "Yes, your last 5 calculations are stored in LocalStorage with timestamp and a Clear History option.", a_ar: "نعم، يتم حفظ آخر 5 عمليات حسابية في LocalStorage." },
         { q_en: "Can I copy, share on WhatsApp, or print a PDF?", q_ar: "هل يمكنني نسخ النتيجة أو مشاركتها أو طباعتها؟", a_en: "Yes, Copy Result, Share on WhatsApp, and Print / Save PDF buttons are provided.", a_ar: "نعم، تتوفر أزرار النسخ والمشاركة عبر واتساب والطباعة." },
         { q_en: "Which units are standard across Bangladesh?", q_ar: "ما هي الوحدات القياسية المعتمدة في بنغلاديش؟", a_en: "1 Shotok = 435.6 sq ft, 1 Standard Katha = 720 sq ft, and 1 Bigha = 14,400 sq ft are used as standard national references.", a_ar: "1 شوتوك = 435.6 قدم²، 1 كاثا قياسي = 720 قدم²، و1 بيغا = 14,400 قدم²." },
@@ -1068,7 +1076,7 @@
             btnCopy: "📋 نسخ النتيجة",
             btnWa: "📲 مشاركة عبر واتساب",
             btnPrint: "🖨️ طباعة / حفظ PDF",
-            histTitle: "🕒 سجل العمليات الحسابية الأخيرة (آخر 5)",
+            histTitle: "🕒 سجل الحسابات الأخيرة (آخر 5)",
             clearHist: "مسح السجل",
             lnkBack: "⬅ العودة إلى لوحة جميع الأدوات",
             seot: "محول الأراضي من الإمارات إلى بنغلاديش: دليل التحويل 2027",
@@ -1111,7 +1119,7 @@
         const remAfterKatha = remAfterBigha - (katha * SQFT_PER_KATHA);
         const shotokRem = remAfterKatha / SQFT_PER_SHOTOK;
         if (currentLang === 'ar') {
-            return `${bigha} بيغا، ${katha} كاثا، ${shotokRem.toFixed(2)} شوتوك`;
+            return `${bigha} ${bdUnitArMap.Bigha}، ${katha} ${bdUnitArMap.Katha}، ${shotokRem.toFixed(2)} ${bdUnitArMap.Shotok}`;
         }
         return `${bigha} Bigha, ${katha} Katha, ${shotokRem.toFixed(2)} Shotok`;
     }
@@ -1144,11 +1152,11 @@
             });
         } else {
             const bdPresets = [
-                { val: 1, unit: 'shotok', label: '1 Shotok' },
-                { val: 1, unit: 'katha', label: '1 Katha' },
-                { val: 10, unit: 'katha', label: '10 Katha' },
-                { val: 1, unit: 'bigha', label: '1 Bigha' },
-                { val: 1, unit: 'acre', label: '1 Acre' }
+                { val: 1, unit: 'shotok', label: currentLang === 'ar' ? '1 شوتوك' : '1 Shotok' },
+                { val: 1, unit: 'katha', label: currentLang === 'ar' ? '1 كاثا' : '1 Katha' },
+                { val: 10, unit: 'katha', label: currentLang === 'ar' ? '10 كاثا' : '10 Katha' },
+                { val: 1, unit: 'bigha', label: currentLang === 'ar' ? '1 بيغا' : '1 Bigha' },
+                { val: 1, unit: 'acre', label: currentLang === 'ar' ? '1 أكر' : '1 Acre' }
             ];
             bdPresets.forEach(p => {
                 const btn = document.createElement('button');
@@ -1343,7 +1351,7 @@
             <text x="170" y="102" text-anchor="middle" fill="#e11d48" font-size="18" font-weight="900">${arrowChar}</text>
             <rect x="186" y="54" width="112" height="92" fill="rgba(225, 29, 72, 0.14)" stroke="#be123c" stroke-width="2.5" rx="6" />
             <text x="242" y="90" text-anchor="middle" fill="#881337" font-size="10" font-weight="800">${currentLang === 'ar' ? 'بنغلاديش' : 'Bangladesh'}</text>
-            <text x="242" y="112" text-anchor="middle" fill="#0f172a" font-size="9.5" font-weight="bold">${shotok.toFixed(3)} Shotok</text>
+            <text x="242" y="112" text-anchor="middle" fill="#0f172a" font-size="9.5" font-weight="bold">${shotok.toFixed(3)} ${currentLang === 'ar' ? 'شوتوك' : 'Shotok'}</text>
         `;
     }
 
@@ -1380,7 +1388,8 @@
         const hectare = totalSqft / SQFT_PER_HECTARE;
         const compoundBanner = getCompoundBreakdown(totalSqft);
 
-        document.getElementById('shotokBannerText').innerText = `${shotok.toFixed(4)} Shotok (Decimal)`;
+        document.getElementById('fmtText').innerText = t.fmtText;
+        document.getElementById('shotokBannerText').innerText = `${shotok.toFixed(4)} ${currentLang === 'ar' ? 'شوتوك (ديسيمال)' : 'Shotok (Decimal)'}`;
         document.getElementById('compoundBannerVal').innerText = compoundBanner;
 
         const blockBdLocal = `
