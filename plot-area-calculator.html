@@ -988,7 +988,7 @@
     }
 
     let currentLang = 'bn';
-    let isReversed = false; // false = Bangladesh -> Saudi Arabia (Saudi first), true = Saudi Arabia -> Bangladesh (Bangladesh first)
+    let isReversed = false;
 
     const SQFT_PER_SQM = 10.7639104;
     const SQM_PER_SQFT = 0.09290304;
@@ -1018,7 +1018,7 @@
     };
 
     const ksaUnitMeta = {
-        sqm: { bn: "বর্গ মিটার (m²)", en: "Square Meter (m²)", sub: "১ m² = ১০.৭৬৩৯ sq ft" },
+        sqm: { bn: "বর্গমিটার (m²)", en: "Square Meter (m²)", sub: "১ m² = ১০.৭৬৩৯ sq ft" },
         sqft: { bn: "বর্গফুট (sq ft)", en: "Square Feet (sq ft)", sub: "১ sq ft = ০.০৯২৯ m²" },
         acre: { bn: "একর (Acre)", en: "Acre", sub: "১ একর = ৪৩,৫৬০ sq ft" },
         hectare: { bn: "হেক্টর (Hectare)", en: "Hectare", sub: "১ হেক্টর = ১০৭,৬৩৯.১০৪ sq ft" },
@@ -1178,6 +1178,10 @@
             secKsaFee: "সৌদি আরব RETT ও রেজিস্ট্রি ব্রেকডাউন",
             secVal: "জমি মূল্যায়ন ব্রেকডাউন (Valuation Breakdown)",
             secSplit: "ক্রেতা বনাম বিক্রেতা সারসংক্ষেপ (Buyer vs Seller)",
+            resLalpurjaNote: "নোট: বাংলাদেশে ১ শতক = ৪৩৫.৬ sq ft, ১ আদর্শ কাঠা = ৭২০ sq ft এবং ১ বিঘা = ১৪,৪০০ sq ft; সৌদি আরবে RETT (৫%) ও রেজিস্ট্রি ফি (SAR ১,৬০০) জাতীয় আইনে প্রযোজ্য।",
+            btnCopy: "📋 Copy Result",
+            btnWa: "📲 Share on WhatsApp",
+            btnPrint: "🖨️ Print / Save PDF",
             histTitle: "🕒 সাম্প্রতিক হিসাবের তালিকা (সর্বশেষ ৫টি)",
             histEmpty: "এখনও কোনো হিসাব সংরক্ষিত নেই — উপরে মান ও দর লিখে এখনই হিসাব করুন।",
             clearHist: "হিস্ট্রি মুছুন",
@@ -1191,6 +1195,11 @@
             toc4: "৪. ধাপে ধাপে বাস্তব উদাহরণ",
             toc5: "৫. ক্যালকুলেটর ব্যবহারের নিয়ম",
             toc6: "৬. ১৫টি সাধারণ প্রশ্নোত্তর (FAQs)",
+            tblQuickTitle: "বাংলাদেশের ৮ বিভাগের জমি রেজিস্ট্রেশন ও ট্যাক্স টেবিল (২০২৭)",
+            tblQuickSub: "মার্কেট মূল্য বা নির্ধারিত ন্যূনতম দরের ভিত্তিতে প্রযোজ্য প্রধান ফি ও ট্যাক্সসমূহ:",
+            thQ1: "ফি / ট্যাক্সের নাম",
+            thQ2: "সিটি কর্পোরেশন / ক্যান্টনমেন্ট",
+            thQ3: "পৌরসভা / গ্রাম",
             guideHeading: "💡 বাংলাদেশ থেকে সৌদি আরব ল্যান্ড কস্ট ক্যালকুলেটর ব্যবহারের নিয়ম",
             st1Title: "এলাকা ও পরিমাণ লিখুন", st1Desc: "জমির মান, একক ও বিভাগ/প্রান্ত বেছে নিন।",
             st2Title: "দর ও FX হার দিন", st2Desc: "BDT বা SAR দর এবং বিনিময় হার লিখুন।",
@@ -1259,6 +1268,10 @@
             secKsaFee: "Saudi Arabia RETT & Registry Breakdown",
             secVal: "Land Valuation Breakdown",
             secSplit: "Buyer vs Seller Summary",
+            resLalpurjaNote: "Note: Bangladesh uses 1 Shotok = 435.6 sq ft, 1 Standard Katha = 720 sq ft, and 1 Bigha = 14,400 sq ft; Saudi RETT (5%) and registry fee (SAR 1,600) follow national rules.",
+            btnCopy: "📋 Copy Result",
+            btnWa: "📲 Share on WhatsApp",
+            btnPrint: "🖨️ Print / Save PDF",
             histTitle: "🕒 Recent Calculation History (Last 5)",
             histEmpty: "No recent calculations yet — enter area and rate above and click Calculate Now.",
             clearHist: "Clear History",
@@ -1272,6 +1285,11 @@
             toc4: "4. Step-by-Step Practical Example",
             toc5: "5. How to Use This Calculator",
             toc6: "6. 15 Frequently Asked Questions (FAQs)",
+            tblQuickTitle: "Bangladesh 8 Divisions Land Registration & Tax Table (2027)",
+            tblQuickSub: "Key registration, stamp duty, local tax, AIT, and mutation charges:",
+            thQ1: "Tax / Fee Name",
+            thQ2: "City Corp / Cantonment",
+            thQ3: "Pourashava / Rural",
             guideHeading: "💡 How to Use Bangladesh to Saudi Arabia Land Cost Calculator",
             st1Title: "Area & Jurisdiction", st1Desc: "Enter area, pick unit and Division/Province.",
             st2Title: "Rate & FX Rate", st2Desc: "Enter BDT or SAR rate and FX rate.",
@@ -1371,6 +1389,14 @@
             : `প্রতি ${uName} জমির দর (SAR)`;
     }
 
+    function onReverseUnitChange() {
+        updateSarRateLabel();
+        drawVisualizer();
+        if (document.getElementById('resPanel').style.display === 'block') {
+            calculateCrossBorder(true);
+        }
+    }
+
     function updateDirectionUI() {
         const t = dict[currentLang];
         populateJurisdictionDropdowns();
@@ -1409,7 +1435,7 @@
 
     function computeFullCalculation() {
         const rawArea = parseFloat(document.getElementById('areaInput').value) || 0;
-        const fx = parseFloat(document.getElementById('fxRate').value) || 32.25; // 1 SAR in BDT
+        const fx = parseFloat(document.getElementById('fxRate').value) || 32.25;
         const includeDevVat = document.getElementById('includeDevVatChk').checked;
 
         if (rawArea <= 0 || fx <= 0) return null;
@@ -1440,7 +1466,6 @@
         const katha = totalSqft / SQFT_PER_KATHA;
         const bigha = totalSqft / SQFT_PER_BIGHA;
 
-        // Bangladesh fees (BDT)
         const bdZone = document.getElementById('bdAreaZoneSelect').value;
         const bdLocalPct = (bdZone === 'city_corp') ? 0.02 : 0.03;
         const bdSourcePct = Math.max(0, parseFloat(document.getElementById('bdSourceTaxPct').value) || 0) / 100;
@@ -1455,7 +1480,6 @@
         const bdGrandTotalBdt = baseBdt + bdBuyerFeesBdt;
         const bdGrandTotalSar = bdGrandTotalBdt / fx;
 
-        // Saudi Arabia fees (SAR)
         const ksaRule = document.getElementById('ksaBuyerRuleSelect').value;
         const ksaRegSar = Math.max(0, parseFloat(document.getElementById('ksaRegFeeSar').value) || 0);
         const ksaDispYes = (document.getElementById('ksaDisposalSelect').value === 'yes');
@@ -1700,7 +1724,6 @@
         const ksaMeta = ksaProvMap[ksaKey] || ksaProvMap.riyadh;
         const ksaName = isEn ? ksaMeta.en : ksaMeta.bn;
 
-        // 1) Top Banner: Saudi Arabia first for Bangladesh -> Saudi Arabia; Bangladesh first for Saudi Arabia -> Bangladesh
         if (!isReversed) {
             document.getElementById('fmtText').innerText = `${ksaName} — ${t.fmtText}`;
             document.getElementById('grandTotalBanner').innerText = `${formatSAR(c.ksaGrandTotalSar)} (≈ ${formatBDT(c.ksaGrandTotalBdt)})`;
@@ -1713,7 +1736,6 @@
             document.getElementById('pDocJuris').innerText = bdName;
         }
 
-        // Section: Saudi RETT & Registry Breakdown
         const ksaSectionHtml = `
             <div class="res-section-title">${t.secKsaFee} (${ksaName})</div>
             <div class="res-grid">
@@ -1723,7 +1745,6 @@
             </div>
         `;
 
-        // Section: Bangladesh Registration, Stamp & Fee Breakdown
         const localTaxLabel = isEn
             ? `Local Govt. Tax (${(c.bdLocalPct * 100).toFixed(0)}%)`
             : `লোকাল গভর্নমেন্ট ট্যাক্স (${(c.bdLocalPct * 100).toFixed(0)}%)`;
@@ -1740,7 +1761,6 @@
             </div>
         `;
 
-        // Section: Land Valuation Breakdown
         const valSectionHtml = `
             <div class="res-section-title">${t.secVal}</div>
             <div class="res-grid">
@@ -1750,7 +1770,6 @@
             </div>
         `;
 
-        // Section: Buyer vs Seller Summary
         const splitSectionHtml = `
             <div class="res-section-title">${t.secSplit}</div>
             <div class="res-grid">
@@ -1941,4 +1960,4 @@
 </script>
 
 </body>
-</html>
+                </html>
