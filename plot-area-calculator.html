@@ -79,7 +79,7 @@
         {
           "@type": "HowToStep",
           "name": "Step 4",
-          "text": "Click 'Calculate Valuation' to view Grand Total Payable, Land Valuation Breakdown, Registry/Tax Breakdown, and Buyer vs Seller Summary, or click any item in Recent History to reload it."
+          "text": "Click 'Calculate Valuation' to view Grand Total Payable, Land Valuation Breakdown, Registry/Tax Breakdown, and Buyer vs Seller Summary, or click any item in Recent Valuation History to reload it."
         }
       ]
     }
@@ -324,10 +324,12 @@
 
         .history-card { background: #ffffff; border: 1px solid #bfdbfe; border-radius: 16px; padding: 20px; margin-top: 30px; box-shadow: 0 4px 15px rgba(0,0,0,0.02); }
         .history-card h4 { margin: 0 0 12px 0; color: var(--bd-corporate); font-size: 16px; display: flex; justify-content: space-between; align-items: center; font-weight: 800; }
-        .history-list { list-style: none; padding: 0; margin: 0; max-height: 210px; overflow-y: auto; }
+        .history-list { list-style: none; padding: 0; margin: 0; max-height: 220px; overflow-y: auto; }
         .history-list li { font-size: 13px; padding: 10px 14px; background: #eff6ff; border: 1px solid #bfdbfe; display: flex; justify-content: space-between; align-items: center; border-radius: 8px; margin-bottom: 8px; color: #334155; transition: 0.2s; cursor: pointer; gap: 8px; flex-wrap: wrap; }
         .history-list li:hover { background: #dbeafe; border-color: var(--bd-blue); transform: translateX(3px); }
         .history-list li span { font-weight: bold; color: var(--bd-blue); }
+        .history-list li.hist-empty { cursor: default; justify-content: center; color: #64748b; font-style: italic; background: #f8fafc; }
+        .history-list li.hist-empty:hover { background: #f8fafc; border-color: #bfdbfe; transform: none; }
         .clear-hist-btn { background: none; border: none; color: #ef4444; font-size: 12px; cursor: pointer; font-weight: bold; }
 
         .highlight-district {
@@ -814,10 +816,11 @@
         </div>
     </div>
 
-    <div class="history-card" id="historyCardContainer" style="display:none;">
+    <!-- ALWAYS-VISIBLE RECENT VALUATION HISTORY (LAST 5) WITH ONE-CLICK RELOAD -->
+    <div class="history-card" id="historyCardContainer">
         <h4>
-            <span id="histTitle">🕒 Recent Valuation History (Last 5 — Click to Reload)</span>
-            <button type="button" class="clear-hist-btn" onclick="clearHistory()" id="btnClearHist">Clear History</button>
+            <span id="histTitle">🕒 Recent Valuation History (Last 5)</span>
+            <button type="button" class="clear-hist-btn" onclick="clearHistory()" id="btnClearHist" style="display:none;">Clear History</button>
         </h4>
         <ul class="history-list" id="historyListElement"></ul>
     </div>
@@ -1031,59 +1034,58 @@
         sqyd: { en: "Square Yard (sq yd)", ar: "ياردة مربعة", sqftLabel: "9 sq ft" }
     };
 
-    // All 50 US States + Washington D.C. Transfer Tax Rules (2027)
     const usStatesData = [
-        { key: "alabama", name: "Alabama (AL)", buyerPct: 0.1, sellerPct: 0, note: "Alabama: 0.1% ($0.50 per $500) transfer tax; 0.15% mortgage tax if financed." },
-        { key: "alaska", name: "Alaska (AK)", buyerPct: 0, sellerPct: 0, note: "Alaska: 0% State Transfer Tax; County/District Recording Fee ($15–$150) only." },
-        { key: "arizona", name: "Arizona (AZ)", buyerPct: 0, sellerPct: 0, note: "Arizona: 0% State Transfer Tax; County Recording Fee ($15–$150) only." },
-        { key: "arkansas", name: "Arkansas (AR)", buyerPct: 0.165, sellerPct: 0.165, note: "Arkansas: 0.33% ($3.30/$1,000) typically split 50/50 (0.165% Buyer + 0.165% Seller)." },
-        { key: "california", name: "California (CA)", buyerPct: 0.11, sellerPct: 0, note: "California: 0% State + 0.11% County ($0.55/$500); SF/LA cities add 0.5%–5.5% on high-value deals." },
-        { key: "colorado", name: "Colorado (CO)", buyerPct: 0.01, sellerPct: 0, note: "Colorado: 0% State Transfer Tax; 0.01% ($0.01 per $100) documentary fee + recording fee." },
-        { key: "connecticut", name: "Connecticut (CT)", buyerPct: 0.25, sellerPct: 0.75, slab: "ct", note: "Connecticut: Seller slab 0.75% (≤$800K), 1.25% ($800K–$2.5M), 2.25% (>$2.5M) + ~0.25% municipal tax." },
-        { key: "delaware", name: "Delaware (DE)", buyerPct: 2.0, sellerPct: 2.0, note: "Delaware: 4% total transfer tax (State + Local), split 2% Buyer + 2% Seller." },
-        { key: "dc", name: "District of Columbia (D.C.)", buyerPct: 1.45, sellerPct: 1.45, slab: "dc", note: "Washington D.C.: 2.2% total (<$400K: 1.1% + 1.1%) or 2.9% total (≥$400K: 1.45% + 1.45%)." },
-        { key: "florida", name: "Florida (FL)", buyerPct: 0.7, sellerPct: 0, note: "Florida: 0.7% ($0.70/$100) doc stamp tax (0.6% Miami-Dade single-family); mortgage 0.35% + 0.2%." },
-        { key: "georgia", name: "Georgia (GA)", buyerPct: 0.1, sellerPct: 0, note: "Georgia: 0.1% ($1.00 per $1,000) transfer tax; 0.3% intangible tax if mortgaged." },
-        { key: "hawaii", name: "Hawaii (HI)", buyerPct: 0.1, sellerPct: 0, slab: "hi", note: "Hawaii: Graduated conveyance tax 0.1% (≤$600K), 0.2% (≤$1M), 0.3% (≤$2M), up to 1.25%." },
-        { key: "idaho", name: "Idaho (ID)", buyerPct: 0, sellerPct: 0, note: "Idaho: 0% State Transfer Tax; County Recording Fee ($15–$150) only." },
-        { key: "illinois", name: "Illinois (IL)", buyerPct: 0.05, sellerPct: 0.1, note: "Illinois: 0.1% State + 0.05% County (Chicago adds 0.75% Buyer + 0.30% Seller city tax)." },
-        { key: "indiana", name: "Indiana (IN)", buyerPct: 0, sellerPct: 0, note: "Indiana: 0% State Transfer Tax; County Recording Fee ($15–$150) only." },
-        { key: "iowa", name: "Iowa (IA)", buyerPct: 0.16, sellerPct: 0, note: "Iowa: 0.16% ($0.80 per $500; first $500 exempt)." },
-        { key: "kansas", name: "Kansas (KS)", buyerPct: 0, sellerPct: 0, note: "Kansas: 0% State Transfer Tax; County Recording Fee ($15–$150) only." },
-        { key: "kentucky", name: "Kentucky (KY)", buyerPct: 0, sellerPct: 0.1, note: "Kentucky: 0.1% ($0.50 per $500) paid by Seller." },
-        { key: "louisiana", name: "Louisiana (LA)", buyerPct: 0, sellerPct: 0, note: "Louisiana: 0% State Transfer Tax; Parish Recording Fee ($15–$150) only." },
-        { key: "maine", name: "Maine (ME)", buyerPct: 0.22, sellerPct: 0.22, note: "Maine: 0.44% ($2.20 per $500) split equally 0.22% Buyer + 0.22% Seller." },
-        { key: "maryland", name: "Maryland (MD)", buyerPct: 0.5, sellerPct: 0, mdRebate: true, note: "Maryland: 0.5% State (0.25% for First-Time Homebuyer) + 0.5%–1.5% County transfer tax." },
-        { key: "massachusetts", name: "Massachusetts (MA)", buyerPct: 0.456, sellerPct: 0, note: "Massachusetts: 0.456% ($2.28 per $500; 0.648% in Barnstable County / Cape Cod)." },
-        { key: "michigan", name: "Michigan (MI)", buyerPct: 0.86, sellerPct: 0, note: "Michigan: 0.75% State + 0.11% County = 0.86% total transfer tax." },
-        { key: "minnesota", name: "Minnesota (MN)", buyerPct: 0.33, sellerPct: 0, note: "Minnesota: 0.33% ($1.65 per $500) deed tax; 0.23% mortgage registry tax if financed." },
-        { key: "mississippi", name: "Mississippi (MS)", buyerPct: 0, sellerPct: 0, note: "Mississippi: 0% State Transfer Tax; County Recording Fee ($15–$150) only." },
-        { key: "missouri", name: "Missouri (MO)", buyerPct: 0, sellerPct: 0, note: "Missouri: 0% State Transfer Tax; County Recording Fee ($15–$150) only." },
-        { key: "montana", name: "Montana (MT)", buyerPct: 0, sellerPct: 0, note: "Montana: 0% State Transfer Tax; County Recording Fee ($15–$150) only." },
-        { key: "nebraska", name: "Nebraska (NE)", buyerPct: 0, sellerPct: 0.225, note: "Nebraska: 0.225% ($2.25 per $1,000) paid by Seller." },
-        { key: "nevada", name: "Nevada (NV)", buyerPct: 0.39, sellerPct: 0, note: "Nevada: 0.39% most counties (0.41% Washoe, 0.51% Clark County / Las Vegas)." },
-        { key: "new_hampshire", name: "New Hampshire (NH)", buyerPct: 0.75, sellerPct: 0.75, note: "New Hampshire: 1.5% ($0.75 per $100) split 0.75% Buyer + 0.75% Seller." },
-        { key: "new_jersey", name: "New Jersey (NJ)", buyerPct: 0, sellerPct: 0.8, slab: "nj", note: "New Jersey: 0.4%–1.21% progressive Seller fee + 1% Buyer Mansion Tax on properties above $1M." },
-        { key: "new_mexico", name: "New Mexico (NM)", buyerPct: 0, sellerPct: 0, note: "New Mexico: 0% State Transfer Tax; County Recording Fee ($15–$150) only." },
-        { key: "new_york", name: "New York (NY)", buyerPct: 0.4, sellerPct: 0, slab: "ny", note: "New York: 0.4% (0.65% >$3M) + 1%–3.9% Buyer Mansion Tax ($1M+) + 1%–2.625% NYC tax." },
-        { key: "north_carolina", name: "North Carolina (NC)", buyerPct: 0.2, sellerPct: 0, note: "North Carolina: 0.2% ($1 per $500); +1% local tax in 7 coastal counties (Dare, Pasquotank, etc.)." },
-        { key: "north_dakota", name: "North Dakota (ND)", buyerPct: 0, sellerPct: 0, note: "North Dakota: 0% State Transfer Tax; County Recording Fee ($15–$150) only." },
-        { key: "ohio", name: "Ohio (OH)", buyerPct: 0.1, sellerPct: 0, note: "Ohio: 0.1% State + 0%–0.3% County (up to 0.4% total)." },
-        { key: "oklahoma", name: "Oklahoma (OK)", buyerPct: 0.15, sellerPct: 0, note: "Oklahoma: 0.15% ($0.75 per $500) documentary stamp tax." },
-        { key: "oregon", name: "Oregon (OR)", buyerPct: 0, sellerPct: 0, note: "Oregon: 0% State Transfer Tax (Washington County charges 0.1% local tax)." },
-        { key: "pennsylvania", name: "Pennsylvania (PA)", buyerPct: 1.0, sellerPct: 1.0, note: "Pennsylvania: 1% State + 1%–3.278% local/school tax (typically split; Philadelphia 4.278%, Pittsburgh 5%)." },
-        { key: "rhode_island", name: "Rhode Island (RI)", buyerPct: 0.46, sellerPct: 0, slab: "ri", note: "Rhode Island: 0.46% ($2.30/$500), rising to 0.92% on portion above $800K." },
-        { key: "south_carolina", name: "South Carolina (SC)", buyerPct: 0.37, sellerPct: 0, note: "South Carolina: 0.37% ($1.85 per $500 incl. $1.30 State + $0.55 County)." },
-        { key: "south_dakota", name: "South Dakota (SD)", buyerPct: 0, sellerPct: 0.1, note: "South Dakota: 0.1% ($0.50 per $500) paid by Seller." },
-        { key: "tennessee", name: "Tennessee (TN)", buyerPct: 0.37, sellerPct: 0, note: "Tennessee: 0.37% ($0.37 per $100) transfer tax." },
-        { key: "texas", name: "Texas (TX)", buyerPct: 0, sellerPct: 0, note: "Texas: 0% State & Local Transfer Tax; County Recording Fee (~$25–$100) + Title Insurance only." },
-        { key: "utah", name: "Utah (UT)", buyerPct: 0, sellerPct: 0, note: "Utah: 0% State Transfer Tax; County Recording Fee ($15–$150) only." },
-        { key: "vermont", name: "Vermont (VT)", buyerPct: 1.25, sellerPct: 0, slab: "vt", note: "Vermont: 0.5% on first $100K primary home, 1.25% on balance (1.45% second home/commercial)." },
-        { key: "virginia", name: "Virginia (VA)", buyerPct: 0.25, sellerPct: 0.1, note: "Virginia: 0.25% Buyer recordation tax + 0.1% Seller grantor tax (+0.15% Northern VA regional tax)." },
-        { key: "washington", name: "Washington (WA)", buyerPct: 1.28, sellerPct: 0, slab: "wa", note: "Washington: Graduated slab 1.1% (≤$525K), 1.28% (≤$1.525M), 2.75% (≤$3.025M), 3% (>$3.025M) + 0.25%–0.5% local." },
-        { key: "west_virginia", name: "West Virginia (WV)", buyerPct: 0.44, sellerPct: 0, note: "West Virginia: 0.22% State + 0.22% County = 0.44% (up to 0.66% in select counties)." },
-        { key: "wisconsin", name: "Wisconsin (WI)", buyerPct: 0, sellerPct: 0.3, note: "Wisconsin: 0.3% ($3.00 per $1,000) paid by Seller." },
-        { key: "wyoming", name: "Wyoming (WY)", buyerPct: 0, sellerPct: 0, note: "Wyoming: 0% State Transfer Tax; County Recording Fee ($15–$150) only." }
+        { key: "alabama", name: "Alabama (AL)", nameAr: "ألاباما (AL)", buyerPct: 0.1, sellerPct: 0, note: "Alabama: 0.1% ($0.50 per $500) transfer tax; 0.15% mortgage tax if financed." },
+        { key: "alaska", name: "Alaska (AK)", nameAr: "ألاسكا (AK)", buyerPct: 0, sellerPct: 0, note: "Alaska: 0% State Transfer Tax; County/District Recording Fee ($15–$150) only." },
+        { key: "arizona", name: "Arizona (AZ)", nameAr: "أريزونا (AZ)", buyerPct: 0, sellerPct: 0, note: "Arizona: 0% State Transfer Tax; County Recording Fee ($15–$150) only." },
+        { key: "arkansas", name: "Arkansas (AR)", nameAr: "أركنساس (AR)", buyerPct: 0.165, sellerPct: 0.165, note: "Arkansas: 0.33% ($3.30/$1,000) typically split 50/50 (0.165% Buyer + 0.165% Seller)." },
+        { key: "california", name: "California (CA)", nameAr: "كاليفورنيا (CA)", buyerPct: 0.11, sellerPct: 0, note: "California: 0% State + 0.11% County ($0.55/$500); SF/LA cities add 0.5%–5.5% on high-value deals." },
+        { key: "colorado", name: "Colorado (CO)", nameAr: "كولورادو (CO)", buyerPct: 0.01, sellerPct: 0, note: "Colorado: 0% State Transfer Tax; 0.01% ($0.01 per $100) documentary fee + recording fee." },
+        { key: "connecticut", name: "Connecticut (CT)", nameAr: "كونيتيكت (CT)", buyerPct: 0.25, sellerPct: 0.75, slab: "ct", note: "Connecticut: Seller slab 0.75% (≤$800K), 1.25% ($800K–$2.5M), 2.25% (>$2.5M) + ~0.25% municipal tax." },
+        { key: "delaware", name: "Delaware (DE)", nameAr: "ديلاوير (DE)", buyerPct: 2.0, sellerPct: 2.0, note: "Delaware: 4% total transfer tax (State + Local), split 2% Buyer + 2% Seller." },
+        { key: "dc", name: "District of Columbia (D.C.)", nameAr: "واشنطن العاصمة (D.C.)", buyerPct: 1.45, sellerPct: 1.45, slab: "dc", note: "Washington D.C.: 2.2% total (<$400K: 1.1% + 1.1%) or 2.9% total (≥$400K: 1.45% + 1.45%)." },
+        { key: "florida", name: "Florida (FL)", nameAr: "فلوريدا (FL)", buyerPct: 0.7, sellerPct: 0, note: "Florida: 0.7% ($0.70/$100) doc stamp tax (0.6% Miami-Dade single-family); mortgage 0.35% + 0.2%." },
+        { key: "georgia", name: "Georgia (GA)", nameAr: "جورجيا (GA)", buyerPct: 0.1, sellerPct: 0, note: "Georgia: 0.1% ($1.00 per $1,000) transfer tax; 0.3% intangible tax if mortgaged." },
+        { key: "hawaii", name: "Hawaii (HI)", nameAr: "هاواي (HI)", buyerPct: 0.1, sellerPct: 0, slab: "hi", note: "Hawaii: Graduated conveyance tax 0.1% (≤$600K), 0.2% (≤$1M), 0.3% (≤$2M), up to 1.25%." },
+        { key: "idaho", name: "Idaho (ID)", nameAr: "أيداهو (ID)", buyerPct: 0, sellerPct: 0, note: "Idaho: 0% State Transfer Tax; County Recording Fee ($15–$150) only." },
+        { key: "illinois", name: "Illinois (IL)", nameAr: "إلينوي (IL)", buyerPct: 0.05, sellerPct: 0.1, note: "Illinois: 0.1% State + 0.05% County (Chicago adds 0.75% Buyer + 0.30% Seller city tax)." },
+        { key: "indiana", name: "Indiana (IN)", nameAr: "إنديانا (IN)", buyerPct: 0, sellerPct: 0, note: "Indiana: 0% State Transfer Tax; County Recording Fee ($15–$150) only." },
+        { key: "iowa", name: "Iowa (IA)", nameAr: "آيوا (IA)", buyerPct: 0.16, sellerPct: 0, note: "Iowa: 0.16% ($0.80 per $500; first $500 exempt)." },
+        { key: "kansas", name: "Kansas (KS)", nameAr: "كانساس (KS)", buyerPct: 0, sellerPct: 0, note: "Kansas: 0% State Transfer Tax; County Recording Fee ($15–$150) only." },
+        { key: "kentucky", name: "Kentucky (KY)", nameAr: "كنتاكي (KY)", buyerPct: 0, sellerPct: 0.1, note: "Kentucky: 0.1% ($0.50 per $500) paid by Seller." },
+        { key: "louisiana", name: "Louisiana (LA)", nameAr: "لويزيانا (LA)", buyerPct: 0, sellerPct: 0, note: "Louisiana: 0% State Transfer Tax; Parish Recording Fee ($15–$150) only." },
+        { key: "maine", name: "Maine (ME)", nameAr: "مين (ME)", buyerPct: 0.22, sellerPct: 0.22, note: "Maine: 0.44% ($2.20 per $500) split equally 0.22% Buyer + 0.22% Seller." },
+        { key: "maryland", name: "Maryland (MD)", nameAr: "ماريلاند (MD)", buyerPct: 0.5, sellerPct: 0, mdRebate: true, note: "Maryland: 0.5% State (0.25% for First-Time Homebuyer) + 0.5%–1.5% County transfer tax." },
+        { key: "massachusetts", name: "Massachusetts (MA)", nameAr: "ماساتشوستس (MA)", buyerPct: 0.456, sellerPct: 0, note: "Massachusetts: 0.456% ($2.28 per $500; 0.648% in Barnstable County / Cape Cod)." },
+        { key: "michigan", name: "Michigan (MI)", nameAr: "ميشيغان (MI)", buyerPct: 0.86, sellerPct: 0, note: "Michigan: 0.75% State + 0.11% County = 0.86% total transfer tax." },
+        { key: "minnesota", name: "Minnesota (MN)", nameAr: "مينيسوتا (MN)", buyerPct: 0.33, sellerPct: 0, note: "Minnesota: 0.33% ($1.65 per $500) deed tax; 0.23% mortgage registry tax if financed." },
+        { key: "mississippi", name: "Mississippi (MS)", nameAr: "ميسيسيبي (MS)", buyerPct: 0, sellerPct: 0, note: "Mississippi: 0% State Transfer Tax; County Recording Fee ($15–$150) only." },
+        { key: "missouri", name: "Missouri (MO)", nameAr: "ميزوري (MO)", buyerPct: 0, sellerPct: 0, note: "Missouri: 0% State Transfer Tax; County Recording Fee ($15–$150) only." },
+        { key: "montana", name: "Montana (MT)", nameAr: "مونتانا (MT)", buyerPct: 0, sellerPct: 0, note: "Montana: 0% State Transfer Tax; County Recording Fee ($15–$150) only." },
+        { key: "nebraska", name: "Nebraska (NE)", nameAr: "نبراسكا (NE)", buyerPct: 0, sellerPct: 0.225, note: "Nebraska: 0.225% ($2.25 per $1,000) paid by Seller." },
+        { key: "nevada", name: "Nevada (NV)", nameAr: "نيفادا (NV)", buyerPct: 0.39, sellerPct: 0, note: "Nevada: 0.39% most counties (0.41% Washoe, 0.51% Clark County / Las Vegas)." },
+        { key: "new_hampshire", name: "New Hampshire (NH)", nameAr: "نيو هامبشاير (NH)", buyerPct: 0.75, sellerPct: 0.75, note: "New Hampshire: 1.5% ($0.75 per $100) split 0.75% Buyer + 0.75% Seller." },
+        { key: "new_jersey", name: "New Jersey (NJ)", nameAr: "نيوجيرسي (NJ)", buyerPct: 0, sellerPct: 0.8, slab: "nj", note: "New Jersey: 0.4%–1.21% progressive Seller fee + 1% Buyer Mansion Tax on properties above $1M." },
+        { key: "new_mexico", name: "New Mexico (NM)", nameAr: "نيو مكسيكو (NM)", buyerPct: 0, sellerPct: 0, note: "New Mexico: 0% State Transfer Tax; County Recording Fee ($15–$150) only." },
+        { key: "new_york", name: "New York (NY)", nameAr: "نيويورك (NY)", buyerPct: 0.4, sellerPct: 0, slab: "ny", note: "New York: 0.4% (0.65% >$3M) + 1%–3.9% Buyer Mansion Tax ($1M+) + 1%–2.625% NYC tax." },
+        { key: "north_carolina", name: "North Carolina (NC)", nameAr: "كارولاينا الشمالية (NC)", buyerPct: 0.2, sellerPct: 0, note: "North Carolina: 0.2% ($1 per $500); +1% local tax in 7 coastal counties (Dare, Pasquotank, etc.)." },
+        { key: "north_dakota", name: "North Dakota (ND)", nameAr: "داكوتا الشمالية (ND)", buyerPct: 0, sellerPct: 0, note: "North Dakota: 0% State Transfer Tax; County Recording Fee ($15–$150) only." },
+        { key: "ohio", name: "Ohio (OH)", nameAr: "أوهايو (OH)", buyerPct: 0.1, sellerPct: 0, note: "Ohio: 0.1% State + 0%–0.3% County (up to 0.4% total)." },
+        { key: "oklahoma", name: "Oklahoma (OK)", nameAr: "أوكلاهوما (OK)", buyerPct: 0.15, sellerPct: 0, note: "Oklahoma: 0.15% ($0.75 per $500) documentary stamp tax." },
+        { key: "oregon", name: "Oregon (OR)", nameAr: "أوريغون (OR)", buyerPct: 0, sellerPct: 0, note: "Oregon: 0% State Transfer Tax (Washington County charges 0.1% local tax)." },
+        { key: "pennsylvania", name: "Pennsylvania (PA)", nameAr: "بنسلفانيا (PA)", buyerPct: 1.0, sellerPct: 1.0, note: "Pennsylvania: 1% State + 1%–3.278% local/school tax (typically split; Philadelphia 4.278%, Pittsburgh 5%)." },
+        { key: "rhode_island", name: "Rhode Island (RI)", nameAr: "رود آيلاند (RI)", buyerPct: 0.46, sellerPct: 0, slab: "ri", note: "Rhode Island: 0.46% ($2.30/$500), rising to 0.92% on portion above $800K." },
+        { key: "south_carolina", name: "South Carolina (SC)", nameAr: "كارولاينا الجنوبية (SC)", buyerPct: 0.37, sellerPct: 0, note: "South Carolina: 0.37% ($1.85 per $500 incl. $1.30 State + $0.55 County)." },
+        { key: "south_dakota", name: "South Dakota (SD)", nameAr: "داكوتا الجنوبية (SD)", buyerPct: 0, sellerPct: 0.1, note: "South Dakota: 0.1% ($0.50 per $500) paid by Seller." },
+        { key: "tennessee", name: "Tennessee (TN)", nameAr: "تينيسي (TN)", buyerPct: 0.37, sellerPct: 0, note: "Tennessee: 0.37% ($0.37 per $100) transfer tax." },
+        { key: "texas", name: "Texas (TX)", nameAr: "تكساس (TX)", buyerPct: 0, sellerPct: 0, note: "Texas: 0% State & Local Transfer Tax; County Recording Fee (~$25–$100) + Title Insurance only." },
+        { key: "utah", name: "Utah (UT)", nameAr: "يوتا (UT)", buyerPct: 0, sellerPct: 0, note: "Utah: 0% State Transfer Tax; County Recording Fee ($15–$150) only." },
+        { key: "vermont", name: "Vermont (VT)", nameAr: "فيرمونت (VT)", buyerPct: 1.25, sellerPct: 0, slab: "vt", note: "Vermont: 0.5% on first $100K primary home, 1.25% on balance (1.45% second home/commercial)." },
+        { key: "virginia", name: "Virginia (VA)", nameAr: "فرجينيا (VA)", buyerPct: 0.25, sellerPct: 0.1, note: "Virginia: 0.25% Buyer recordation tax + 0.1% Seller grantor tax (+0.15% Northern VA regional tax)." },
+        { key: "washington", name: "Washington (WA)", nameAr: "واشنطن (WA)", buyerPct: 1.28, sellerPct: 0, slab: "wa", note: "Washington: Graduated slab 1.1% (≤$525K), 1.28% (≤$1.525M), 2.75% (≤$3.025M), 3% (>$3.025M) + 0.25%–0.5% local." },
+        { key: "west_virginia", name: "West Virginia (WV)", nameAr: "فرجينيا الغربية (WV)", buyerPct: 0.44, sellerPct: 0, note: "West Virginia: 0.22% State + 0.22% County = 0.44% (up to 0.66% in select counties)." },
+        { key: "wisconsin", name: "Wisconsin (WI)", nameAr: "ويسكونسن (WI)", buyerPct: 0, sellerPct: 0.3, note: "Wisconsin: 0.3% ($3.00 per $1,000) paid by Seller." },
+        { key: "wyoming", name: "Wyoming (WY)", nameAr: "وايومنغ (WY)", buyerPct: 0, sellerPct: 0, note: "Wyoming: 0% State Transfer Tax; County Recording Fee ($15–$150) only." }
     ];
 
     const usStateMap = {};
@@ -1093,11 +1095,16 @@
         const sel = document.getElementById('usStateSelect');
         if (!sel) return;
         const prev = sel.value || 'texas';
+        const isAr = currentLang === 'ar';
         sel.innerHTML = '';
         usStatesData.forEach(s => {
             const opt = document.createElement('option');
             opt.value = s.key;
-            opt.textContent = `${s.name} (${s.buyerPct === 0 && s.sellerPct === 0 && !s.slab ? '0% State Tax' : s.buyerPct + '% Buyer / ' + s.sellerPct + '% Seller'})`;
+            const stLabel = isAr ? s.nameAr : s.name;
+            const tag = (s.buyerPct === 0 && s.sellerPct === 0 && !s.slab)
+                ? (isAr ? '0% ضريبة ولاية' : '0% State Tax')
+                : (isAr ? `${s.buyerPct}% مشتري / ${s.sellerPct}% بائع` : `${s.buyerPct}% Buyer / ${s.sellerPct}% Seller`);
+            opt.textContent = `${stLabel} (${tag})`;
             sel.appendChild(opt);
         });
         sel.value = usStateMap[prev] ? prev : 'texas';
@@ -1190,6 +1197,8 @@
             profSel.options[1].text = isAr ? "مشتري منزل لأول مرة (خصم MD)" : "First-Time Homebuyer (MD Rebate)";
             profSel.options[2].text = isAr ? "بائع أجنبي (خصم FIRPTA 15%)" : "Foreign Seller (15% FIRPTA)";
         }
+
+        populateUsStatesDropdown();
     }
 
     const emirateMeta = {
@@ -1312,7 +1321,8 @@
             btnCopy: "📋 Copy Result",
             btnWa: "📲 Share on WhatsApp",
             btnPrint: "🖨️ Print / Save PDF",
-            histTitle: "🕒 Recent Valuation History (Last 5 — Click to Reload)",
+            histTitle: "🕒 Recent Valuation History (Last 5)",
+            histEmpty: "No recent valuations yet — enter values above and click Calculate Valuation.",
             clearHist: "Clear History",
             lnkBack: "⬅ Back to All Tools Dashboard",
             seot: "UAE (7 Emirates) & USA (50 States + D.C.) Land Cost & Closing Guide 2027",
@@ -1384,7 +1394,8 @@
             btnCopy: "📋 نسخ النتيجة",
             btnWa: "📲 مشاركة عبر واتساب",
             btnPrint: "🖨️ طباعة / حفظ PDF",
-            histTitle: "🕒 سجل التقييمات الأخيرة (آخر 5 — انقر لإعادة التحميل)",
+            histTitle: "🕒 سجل التقييمات الأخيرة (آخر 5)",
+            histEmpty: "لا توجد حسابات سابقة بعد — أدخل القيم أعلاه واضغط احسب التقييم الآن.",
             clearHist: "مسح السجل",
             lnkBack: "⬅ العودة إلى لوحة جميع الأدوات",
             seot: "دليل تكلفة وتسجيل الأراضي في الإمارات وأمريكا 2027",
@@ -1478,7 +1489,7 @@
             document.getElementById('resLalpurjaNote').innerText = currentLang === 'ar'
                 ? "ملاحظة: في أمريكا ضريبة المبيعات/القيمة المضافة 0% على شراء العقارات، وتُطبق ضريبة نقل العقارات ورسوم تسجيل المقاطعة وتأمين الملكية وضريبة FIRPTA (15% على البائع الأجنبي)."
                 : "Note: In the USA, Sales Tax/VAT is 0% on land/property purchases; Real Estate Transfer Tax, County Recording Fee, Title Insurance (0.5%–1%), and FIRPTA (15% if Foreign Seller) apply.";
-            document.getElementById('pDocEmirate').innerText = st.name;
+            document.getElementById('pDocEmirate').innerText = currentLang === 'ar' ? st.nameAr : st.name;
         }
 
         localizeSelectOptions();
@@ -1779,7 +1790,8 @@
             usFirptaUsd = (profile === 'foreign_seller') ? (baseUsd * 0.15) : 0;
             sellerFeeAed = (usSellerTaxUsd + usFirptaUsd) * fx;
 
-            feeLabel1 = currentLang === 'ar' ? `ضريبة نقل العقارات (${usSt.name})` : `Real Estate Transfer Tax (${usSt.name})`;
+            const stDisp = currentLang === 'ar' ? usSt.nameAr : usSt.name;
+            feeLabel1 = currentLang === 'ar' ? `ضريبة نقل العقارات (${stDisp})` : `Real Estate Transfer Tax (${stDisp})`;
             feeLabel2 = currentLang === 'ar' ? `تأمين الملكية (${titlePct}%)` : `Owner's Title Insurance (${titlePct}%)`;
             feeLabel3 = currentLang === 'ar' ? "رسوم تسجيل المقاطعة (County Recording)" : "County Recording Fee (Fixed)";
         }
@@ -1975,7 +1987,7 @@
         }
 
         const emName = currentLang === 'ar' ? emirateMeta[c.emirate].nameAr : emirateMeta[c.emirate].nameEn;
-        const stName = c.usSt.name;
+        const stName = currentLang === 'ar' ? c.usSt.nameAr : c.usSt.name;
 
         // 1) Top Highlight Banner: Grand Total Payable Cost
         if (!isReversed) {
@@ -2170,14 +2182,20 @@
             history = [];
         }
 
-        const card = document.getElementById('historyCardContainer');
         const list = document.getElementById('historyListElement');
+        const clearBtn = document.getElementById('btnClearHist');
+        list.innerHTML = '';
+
         if (!history.length) {
-            card.style.display = 'none';
+            if (clearBtn) clearBtn.style.display = 'none';
+            const emptyLi = document.createElement('li');
+            emptyLi.className = 'hist-empty';
+            emptyLi.textContent = dict[currentLang].histEmpty;
+            list.appendChild(emptyLi);
             return;
         }
-        card.style.display = 'block';
-        list.innerHTML = '';
+
+        if (clearBtn) clearBtn.style.display = 'inline-block';
 
         history.slice(0, 5).forEach(item => {
             const dimText = (item && item.inputs) ? String(item.inputs) : "";
@@ -2235,4 +2253,4 @@
 </script>
 
 </body>
-    </html>
+</html>
