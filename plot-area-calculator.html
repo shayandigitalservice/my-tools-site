@@ -204,7 +204,8 @@
 
         .input-card { background: #ffffff; border: 1px solid #99f6e4; border-radius: 18px; padding: 20px; margin-bottom: 20px; box-shadow: 0 4px 12px rgba(15,118,110,0.04); }
         .input-section { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 15px; align-items: end; }
-        .bd-fee-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; margin-top: 14px; padding-top: 14px; border-top: 1px dashed #99f6e4; align-items: end; }
+        .bd-fee-row { display: none; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; margin-top: 14px; padding-top: 14px; border-top: 1px dashed #99f6e4; align-items: end; }
+        .bd-fee-row.active { display: grid; }
         .qa-fee-row { display: none; grid-template-columns: repeat(auto-fit, minmax(185px, 1fr)); gap: 12px; margin-top: 14px; padding-top: 14px; border-top: 1px dashed #99f6e4; align-items: end; }
         .qa-fee-row.active { display: grid; }
         .cost-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 14px; margin-top: 14px; padding-top: 14px; border-top: 1px dashed #99f6e4; align-items: end; }
@@ -632,8 +633,8 @@
             </div>
         </div>
 
-        <!-- Bangladesh Registration, Stamp & Local Tax Controls -->
-        <div class="bd-fee-row" id="bdFeeRow">
+        <!-- Bangladesh Registration, Stamp & Local Tax Controls (Bangladesh -> Qatar Mode) -->
+        <div class="bd-fee-row active" id="bdFeeRow">
             <div class="field">
                 <label id="lblBdAreaZone">বাংলাদেশ এলাকা ধরন</label>
                 <select id="bdAreaZoneSelect" onchange="onBdZoneChange()">
@@ -651,7 +652,7 @@
             </div>
         </div>
 
-        <!-- Qatar MoJ Transfer & Document Controls -->
+        <!-- Qatar MoJ Transfer & Document Controls (Qatar -> Bangladesh Mode) -->
         <div class="qa-fee-row" id="qaFeeRow">
             <div class="field">
                 <label id="lblQaTransferType">কাতার MoJ ট্রান্সফার নিয়ম</label>
@@ -981,7 +982,7 @@
     }
 
     let currentLang = 'bn';
-    let isReversed = false; // false = Bangladesh -> Qatar (Qatar first), true = Qatar -> Bangladesh (Bangladesh first)
+    let isReversed = false;
 
     const SQFT_PER_SQM = 10.7639104;
     const SQM_PER_SQFT = 0.09290304;
@@ -1388,6 +1389,9 @@
         renderQuickPresets();
         updateQarRateLabel();
 
+        document.getElementById('bdFeeRow').classList.toggle('active', !isReversed);
+        document.getElementById('qaFeeRow').classList.toggle('active', isReversed);
+
         if (!isReversed) {
             document.getElementById('lAreaInput').innerText = t.lAreaInputBd;
             document.getElementById('areaInput').placeholder = t.phBd;
@@ -1420,7 +1424,7 @@
 
     function computeFullCalculation() {
         const rawArea = parseFloat(document.getElementById('areaInput').value) || 0;
-        const fx = parseFloat(document.getElementById('fxRate').value) || 32.95; // 1 QAR in BDT
+        const fx = parseFloat(document.getElementById('fxRate').value) || 32.95;
         const includeDevVat = document.getElementById('includeDevVatChk').checked;
 
         if (rawArea <= 0 || fx <= 0) return null;
