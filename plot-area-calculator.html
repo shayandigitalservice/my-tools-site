@@ -223,7 +223,11 @@
         .btn-add-share { width: 100%; padding: 13px 16px; background: #fef3c7; color: #78350f; border: 2px dashed var(--bd-gold); border-radius: 12px; font-size: 14px; font-weight: 800; cursor: pointer; transition: 0.25s; margin-top: 4px; }
         .btn-add-share:hover { background: var(--bd-gold); color: #ffffff; border-style: solid; }
 
-        .pct-summary-bar { margin-top: 10px; font-size: 12.5px; font-weight: 800; color: var(--bd-dark); text-align: center; }
+        .pct-summary-bar { margin-top: 10px; font-size: 12.5px; font-weight: 800; color: var(--bd-dark); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; background: #eff6ff; padding: 10px 14px; border-radius: 10px; border: 1px solid #dbeafe; }
+        .pct-status-ok { color: #047857; }
+        .pct-status-warn { color: #b45309; }
+        .btn-equal-split { background: #ffffff; color: var(--bd-blue); border: 1px solid #93c5fd; padding: 6px 12px; border-radius: 8px; font-size: 12px; font-weight: 800; cursor: pointer; }
+        .btn-equal-split:hover { background: var(--bd-blue); color: #ffffff; }
 
         .btn-action-group { display: flex; gap: 12px; margin-bottom: 25px; }
         .btn-convert { flex: 2; padding: 18px; background: var(--bd-blue); color: #fff; border: none; border-radius: 15px; font-size: 17px; font-weight: 800; cursor: pointer; transition: 0.3s; letter-spacing: 0.5px; }
@@ -629,11 +633,14 @@
             </div>
         </div>
 
-        <!-- Dynamic Share Rows + Add Share Button -->
+        <!-- Dynamic Share Rows + Add Share Button + Live Balance Hint -->
         <div class="shares-list-wrap">
             <div id="sharesContainer"></div>
             <button type="button" class="btn-add-share" onclick="addShareItem()" id="btnAddShare">+ إضافة حصة (Add Share)</button>
-            <div class="pct-summary-bar" id="pctSumBar">مجموع النسب: 100%</div>
+            <div class="pct-summary-bar" id="pctSumBar">
+                <span id="pctSumText">مجموع النسب: 100% (مكتمل)</span>
+                <button type="button" class="btn-equal-split" onclick="splitEqually100()" id="btnEqualSplit">توزيع 100% بالتساوي</button>
+            </div>
         </div>
     </div>
 
@@ -1085,6 +1092,10 @@
             sharePrefix: "حصة",
             pctLabel: "النسبة (%)",
             pctSumPrefix: "مجموع النسب: ",
+            pctBalanced: " (مكتمل 100%)",
+            pctRemaining: " (متبقي: ",
+            pctOver: " (زيادة عن 100% بمقدار: ",
+            btnEqualSplit: "توزيع 100% بالتساوي",
             btnText: "احسب التقسيم الآن",
             btnReset: "إعادة ضبط",
             visTitle: "📐 المخطط التفاعلي لتقسيم الأرض (SVG Visualizer)",
@@ -1137,6 +1148,7 @@
             toastShareAdded: "➕ تمت إضافة حصة جديدة!",
             toastShareRemoved: "🗑️ تم حذف الحصة!",
             toastMinShare: "⚠️ يجب أن تبقى حصة واحدة على الأقل!",
+            toastEqualSplit: "⚖️ تم توزيع 100% بالتساوي على الحصص!",
             toastReset: "🔄 تمت إعادة ضبط الحاسبة بنجاح!",
             toastCalc: "✨ تم حساب التقسيم بنجاح!",
             toastCopy: "📋 تم نسخ النتيجة إلى الحافظة!",
@@ -1176,6 +1188,10 @@
             sharePrefix: "Share",
             pctLabel: "Percentage (%)",
             pctSumPrefix: "Total Percentage: ",
+            pctBalanced: " (Balanced 100%)",
+            pctRemaining: " (Remaining: ",
+            pctOver: " (Over 100% by: ",
+            btnEqualSplit: "Split 100% Equally",
             btnText: "CALCULATE PARTITION NOW",
             btnReset: "RESET",
             visTitle: "📐 Live Land Partition Diagram Preview (SVG Visualizer)",
@@ -1228,6 +1244,7 @@
             toastShareAdded: "➕ New share added!",
             toastShareRemoved: "🗑️ Share removed!",
             toastMinShare: "⚠️ At least 1 share must remain!",
+            toastEqualSplit: "⚖️ Split 100% equally across shares!",
             toastReset: "🔄 Calculator Reset Successful!",
             toastCalc: "✨ Partition Calculated Successfully!",
             toastCopy: "📋 Result Copied to Clipboard!",
@@ -1250,6 +1267,18 @@
             const even = Number((100 / n).toFixed(2));
             sharePcts = Array.from({ length: n }, () => even);
         }
+    }
+
+    function splitEqually100() {
+        syncSharesFromDom();
+        pctMode = 'custom';
+        updatePctButtonsUI();
+        const n = Math.max(1, sharePcts.length);
+        const even = Number((100 / n).toFixed(2));
+        sharePcts = Array.from({ length: n }, () => even);
+        renderSharesList();
+        drawVisualizer();
+        showToast(dict[currentLang].toastEqualSplit);
     }
 
     function setPctMode(mode) {
@@ -1306,7 +1335,20 @@
     function updatePctSummaryBar() {
         const t = dict[currentLang];
         const sum = sharePcts.reduce((acc, n) => acc + (parseFloat(n) || 0), 0);
-        document.getElementById('pctSumBar').innerText = `${t.pctSumPrefix}${Number(sum.toFixed(2))}%`;
+        const roundedSum = Number(sum.toFixed(2));
+        const diff = Number((100 - roundedSum).toFixed(2));
+        const statusEl = document.getElementById('pctSumText');
+
+        if (Math.abs(diff) < 0.02) {
+            statusEl.className = 'pct-status-ok';
+            statusEl.innerText = `${t.pctSumPrefix}${roundedSum}%${t.pctBalanced}`;
+        } else if (diff > 0) {
+            statusEl.className = 'pct-status-warn';
+            statusEl.innerText = `${t.pctSumPrefix}${roundedSum}%${t.pctRemaining}${diff}%)`;
+        } else {
+            statusEl.className = 'pct-status-warn';
+            statusEl.innerText = `${t.pctSumPrefix}${roundedSum}%${t.pctOver}${Math.abs(diff)}%)`;
+        }
     }
 
     function renderSharesList() {
@@ -1415,6 +1457,7 @@
         document.getElementById('pct50Btn').innerText = t.pct50Btn;
         document.getElementById('pctCustomBtn').innerText = t.pctCustomBtn;
         document.getElementById('btnAddShare').innerText = t.btnAddShare;
+        document.getElementById('btnEqualSplit').innerText = t.btnEqualSplit;
 
         document.getElementById('btnText').innerText = t.btnText;
         document.getElementById('btnReset').innerText = t.btnReset;
