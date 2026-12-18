@@ -68,6 +68,18 @@
       }
     },
     {
+      "@type": "BreadcrumbList",
+      "@id": "https://shayansmarttools.in/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://shayansmarttools.in/"
+        }
+      ]
+    },
+    {
       "@type": "FAQPage",
       "@id": "https://shayansmarttools.in/#faq",
       "mainEntity": [
@@ -313,6 +325,34 @@ header{background:linear-gradient(105deg,#041d39,#073d6b);color:white;position:s
   .menu{display:block}
 }
 
+/* BREADCRUMB & STEP NAVIGATION */
+.path-strip{
+  background:var(--light);border-bottom:1px solid var(--border);
+  padding:7px 0;font-size:12px;color:var(--muted);
+}
+.path-strip-inner{
+  display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;
+}
+.breadcrumb{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+.breadcrumb a{color:#087df5;font-weight:600}
+[data-theme="dark"] .breadcrumb a{color:#38bdf8}
+.breadcrumb a:hover{text-decoration:underline}
+.breadcrumb .current{color:var(--text);font-weight:700}
+.path-hint{font-size:11px;color:var(--muted)}
+
+.step-nav{
+  display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;
+  margin-top:18px;padding:12px 14px;border:1px solid var(--border);border-radius:10px;
+  background:var(--card-bg);
+}
+.step-btn{
+  padding:8px 14px;border:1px solid var(--border);border-radius:8px;
+  background:var(--light);color:#087df5;font-size:12.5px;font-weight:700;
+  display:inline-flex;align-items:center;gap:6px;transition:border-color 0.15s, transform 0.15s;
+}
+[data-theme="dark"] .step-btn{color:#38bdf8}
+.step-btn:hover{border-color:#087df5;transform:translateY(-1px)}
+
 /* COMPACT ULTRA PREMIUM HERO WITH LIGHT BLACK OVERLAY FOR TEXT READABILITY */
 .hero{
  min-height:310px;position:relative;overflow:visible;color:white;
@@ -376,6 +416,7 @@ section{padding:24px 0}
 .view{margin-left:auto;color:#087df5;font-size:12px;font-weight:700;white-space:nowrap}
 .grid{display:grid;gap:12px}
 .countries{grid-template-columns:repeat(6,1fr)}
+.country-wrap{display:flex;flex-direction:column;gap:6px}
 .country,.tool{border:1px solid var(--border);border-radius:10px;background:var(--card-bg);text-align:center;padding:15px 8px;box-shadow:0 3px 12px #0a447c0b;cursor:pointer;transition:transform 0.15s, border-color 0.15s}
 .country:hover,.tool:hover{transform:translateY(-2px);border-color:#087df5}
 .country.selected-country{border:2px solid #087df5;box-shadow:0 6px 16px rgba(8,125,245,0.16)}
@@ -383,6 +424,15 @@ section{padding:24px 0}
 .country strong{font-size:16px;display:block}
 .country-sub{display:block;margin-top:3px;font-size:10px;font-weight:700;color:var(--muted);letter-spacing:0.2px}
 .arrow{display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:#e8f5ff;color:#087df5;margin:8px auto 0;font-weight:900;font-size:13px}
+.country-switch-btn{
+  border:1px solid var(--border);background:var(--light);color:#087df5;
+  border-radius:8px;padding:6px 6px;font-size:11px;font-weight:700;cursor:pointer;
+  transition:background 0.15s, border-color 0.15s;
+}
+[data-theme="dark"] .country-switch-btn{color:#38bdf8}
+.country-switch-btn:hover,.country-switch-btn.active-switch{
+  background:#087df5;color:#fff;border-color:#087df5;
+}
 
 /* TOOLS */
 .tools-wrap{background:var(--light)}
@@ -620,6 +670,17 @@ footer{
   </div>
 </header>
 
+<div class="path-strip">
+  <div class="container path-strip-inner">
+    <nav class="breadcrumb" id="liveBreadcrumb" aria-label="Breadcrumb">
+      <a href="https://shayansmarttools.in/">Home</a>
+      <span>›</span>
+      <span class="current" aria-current="page">India (Preview)</span>
+    </nav>
+    <div class="path-hint" id="stepFlowHint">Flow: Home → Country Hub → State Hub → Calculator</div>
+  </div>
+</div>
+
 <main id="top">
 <section class="hero">
   <div class="hero-bg-layer" aria-hidden="true"></div>
@@ -654,7 +715,7 @@ footer{
  <div class="container">
   <div class="section-head">
    <div class="section-icon">🌎</div>
-   <div><h2>Choose Your Country</h2><p>Select a country to open its All States / Emirates / Provinces / Divisions landing page.</p></div>
+   <div><h2>Choose Your Country</h2><p>Card click opens All States / Emirates / Provinces Hub; "Show Tools" switches preview below.</p></div>
    <a class="view" href="/countries">View All Countries →</a>
   </div>
   <div class="grid countries" id="countryGrid"></div>
@@ -689,6 +750,11 @@ footer{
     <div class="map" id="regionalMapIcon">🗺️</div>
     <strong id="regionalBannerText">All Indian States<br>One Platform</strong>
    </div>
+  </div>
+
+  <div class="step-nav" id="bottomStepNav" aria-label="Step Navigation">
+    <a class="step-btn" href="https://shayansmarttools.in/">← Home</a>
+    <a class="step-btn" id="stepHubLink" href="/india/states">Next: India States Hub →</a>
   </div>
  </div>
 </section>
@@ -1091,6 +1157,7 @@ const COUNTRY_DATA = {
 
 const RECENT_KEY = "sst_recent_tools_v1";
 const THEME_KEY = "sst_theme_v1";
+const ACTIVE_COUNTRY_KEY = "sst_active_country_v1";
 const RECENT_MAX = 6;
 let activeCountryKey = "india";
 let activeRegionKey = "assam";
@@ -1119,6 +1186,13 @@ function isSafeInternalHref(href) {
   } catch {
     return false;
   }
+}
+
+function getSavedCountry() {
+  try {
+    const k = sessionStorage.getItem(ACTIVE_COUNTRY_KEY);
+    return COUNTRY_DATA[k] ? k : "india";
+  } catch { return "india"; }
 }
 
 function shareOnWhatsApp() {
@@ -1197,13 +1271,57 @@ window.addEventListener("storage", function (e) {
   }
 });
 
+function renderPathIndicators(countryKey) {
+  const cfg = COUNTRY_DATA[countryKey] || COUNTRY_DATA.india;
+  const firstRegion = cfg.regions[0];
+  const crumb = document.getElementById("liveBreadcrumb");
+  if (crumb) {
+    crumb.innerHTML =
+      `<a href="https://shayansmarttools.in/">Home</a>` +
+      `<span>›</span>` +
+      `<a href="${escapeHtml(cfg.landingHref)}">${escapeHtml(cfg.name)}</a>` +
+      `<span>›</span>` +
+      `<span class="current" aria-current="page">${escapeHtml(cfg.regionPlural)} Preview</span>`;
+  }
+  const hint = document.getElementById("stepFlowHint");
+  if (hint) {
+    hint.textContent = `Next: ${cfg.name} Hub → ${firstRegion ? firstRegion.label : ""} → Calculator`;
+  }
+  const stepHubLink = document.getElementById("stepHubLink");
+  if (stepHubLink) {
+    stepHubLink.href = cfg.landingHref;
+    stepHubLink.textContent = `Next: ${cfg.name} ${cfg.regionPlural} Hub →`;
+  }
+}
+
+function switchHomepageCountry(e, countryKey) {
+  if (e) { e.preventDefault(); e.stopPropagation(); }
+  if (!COUNTRY_DATA[countryKey]) return;
+  activeCountryKey = countryKey;
+  try { sessionStorage.setItem(ACTIVE_COUNTRY_KEY, countryKey); } catch {}
+  renderCountryGrid();
+  renderPopularTools(countryKey);
+  renderRegionalSection(countryKey, COUNTRY_DATA[countryKey].regions[0].key);
+  renderPathIndicators(countryKey);
+}
+
 function renderCountryGrid() {
   const grid = document.getElementById("countryGrid");
   const keys = Object.keys(COUNTRY_DATA);
   grid.innerHTML = keys.map(key => {
     const c = COUNTRY_DATA[key];
-    const selectedClass = key === activeCountryKey ? "selected-country" : "";
-    return `<a class="country ${selectedClass}" href="${escapeHtml(c.landingHref)}" data-country="${escapeHtml(key)}" data-recent-title="${escapeHtml(`${c.name} ${c.regionPlural} Hub`)}"><b>${c.icon}</b><strong>${escapeHtml(c.name)}</strong><span class="country-sub">${escapeHtml(c.coverage)}</span><div class="arrow">→</div></a>`;
+    const isSelected = key === activeCountryKey;
+    const selectedClass = isSelected ? "selected-country" : "";
+    const switchActiveClass = isSelected ? "active-switch" : "";
+    return `
+      <div class="country-wrap">
+        <a class="country ${selectedClass}" href="${escapeHtml(c.landingHref)}" data-country="${escapeHtml(key)}" data-recent-title="${escapeHtml(`${c.name} ${c.regionPlural} Hub`)}">
+          <b>${c.icon}</b><strong>${escapeHtml(c.name)}</strong>
+          <span class="country-sub">${escapeHtml(c.coverage)}</span>
+          <div class="arrow">→</div>
+        </a>
+        <button type="button" class="country-switch-btn ${switchActiveClass}" onclick="switchHomepageCountry(event, '${escapeHtml(key)}')">Show ${escapeHtml(c.name)} Tools</button>
+      </div>`;
   }).join("");
 }
 
@@ -1259,7 +1377,7 @@ function buildSearchItems() {
     const c = COUNTRY_DATA[key];
     const regionNames = c.regions.map(r => r.label).join(", ");
 
-    /* Level 3: Direct calculator tools (highest priority for exact tool searches) */
+    /* Level 3: Direct calculator tools */
     c.popularTools.forEach(t => {
       const cleanTitle = cleanLabel(t.title);
       items.push({
@@ -1376,6 +1494,7 @@ document.addEventListener("click", function (e) {
     const cfg = COUNTRY_DATA[key];
     if (cfg) {
       activeCountryKey = key;
+      try { sessionStorage.setItem(ACTIVE_COUNTRY_KEY, key); } catch {}
       recordRecentTool(`${cfg.name} ${cfg.regionPlural} Hub`, cfg.landingHref);
     }
   }
@@ -1483,11 +1602,13 @@ function toggleTheme() {
   if (el) el.textContent = String(Math.max(2026, new Date().getFullYear()));
 })();
 
+activeCountryKey = getSavedCountry();
 applySavedTheme();
 renderRecentTools();
 renderCountryGrid();
-renderPopularTools("india");
-renderRegionalSection("india", "assam");
+renderPopularTools(activeCountryKey);
+renderRegionalSection(activeCountryKey, COUNTRY_DATA[activeCountryKey].regions[0].key);
+renderPathIndicators(activeCountryKey);
 </script>
 </body>
 </html>
