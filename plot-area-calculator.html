@@ -86,6 +86,7 @@ header{background:linear-gradient(105deg,#041d39,#073d6b);color:white;position:s
 .navlinks{display:flex;gap:18px;font-size:13px;white-space:nowrap}
 .navlinks a{padding:19px 0;border-bottom:2px solid transparent}
 .navlinks a.active{color:#19c5ee;border-color:#19c5ee}
+.drawer-head,.drawer-group,.drawer-search-btn{display:none}
 
 /* SIMPLE THEME TOGGLE & MOBILE MENU */
 .nav-controls{margin-left:auto;display:flex;align-items:center;gap:10px}
@@ -103,23 +104,57 @@ header{background:linear-gradient(105deg,#041d39,#073d6b);color:white;position:s
   line-height:1;
 }
 .theme-toggle:hover{background:rgba(255,255,255,0.18)}
-.menu{display:none;font-size:21px;cursor:pointer;color:#fff;padding:4px 6px}
+.menu{
+  display:none;font-size:21px;cursor:pointer;color:#fff;padding:4px 6px;
+  background:transparent;border:0;line-height:1;
+}
+
+.drawer-backdrop{
+  display:none;position:fixed;inset:0;background:rgba(2,15,30,0.58);
+  z-index:80;backdrop-filter:blur(2px);
+}
+.drawer-backdrop.open{display:block}
 
 @media(max-width:900px){
-  .navlinks{
+  .navlinks.mobile-drawer{
     display:none;
     flex-direction:column;
-    position:absolute;
-    top:58px;
+    position:fixed;
+    top:52px;
     left:0;
-    width:100%;
+    right:0;
+    max-height:calc(100vh - 52px);
+    overflow-y:auto;
     background:#041d39;
-    padding:10px 18px;
-    box-shadow:0 10px 15px rgba(0,0,0,0.3);
+    padding:12px 16px 22px;
+    gap:10px;
+    z-index:95;
+    box-shadow:0 14px 28px rgba(0,0,0,0.45);
     border-top:1px solid rgba(255,255,255,0.14);
+    white-space:normal;
   }
-  .navlinks.active{display:flex}
-  .navlinks a{padding:10px 0;border-bottom:1px solid rgba(255,255,255,0.08)}
+  .navlinks.mobile-drawer.active{display:flex}
+  .navlinks.mobile-drawer a{padding:10px 4px;border-bottom:1px solid rgba(255,255,255,0.08);font-size:13px;display:flex;align-items:center;justify-content:space-between}
+  .navlinks.mobile-drawer a.active{border-bottom-color:#19c5ee}
+  .drawer-head{display:flex;align-items:center;justify-content:space-between;padding-bottom:8px;border-bottom:1px solid rgba(255,255,255,0.12);font-size:13px;color:#dbeafe}
+  .drawer-close{background:rgba(255,255,255,0.1);border:0;color:#fff;width:28px;height:28px;border-radius:6px;cursor:pointer;font-size:14px}
+  .drawer-search-btn{
+    display:flex;align-items:center;justify-content:space-between;width:100%;
+    background:rgba(8,125,245,0.16);border:1px solid rgba(56,189,248,0.35);
+    color:#e0f4ff;padding:9px 12px;border-radius:8px;font-size:12px;font-weight:700;cursor:pointer;
+  }
+  .drawer-group{display:flex;flex-direction:column}
+  .drawer-label{font-size:10px;text-transform:uppercase;letter-spacing:.7px;color:#38bdf8;margin:4px 0 3px;font-weight:700}
+  .drawer-accordion-btn{
+    width:100%;display:flex;align-items:center;justify-content:space-between;
+    background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.1);
+    color:#fff;padding:10px 12px;border-radius:8px;font-size:13px;font-weight:700;cursor:pointer;
+  }
+  .drawer-accordion-btn .chev{transition:transform 0.2s;font-size:12px;color:#38bdf8}
+  .drawer-accordion-btn[aria-expanded="true"] .chev{transform:rotate(180deg)}
+  .drawer-accordion-panel{display:none;flex-direction:column;padding-left:6px;margin-top:4px}
+  .drawer-accordion-panel.open{display:flex}
+  .drawer-group a small{color:#9eb3c8;font-size:11px}
   .menu{display:block}
 }
 
@@ -332,21 +367,59 @@ footer{
 </head>
 <body>
 
+<div class="drawer-backdrop" id="drawerBackdrop" onclick="closeMenu()"></div>
+
 <header>
   <div class="container nav">
     <a class="logo" href="https://shayansmarttools.in/">
       <img src="logo.png" alt="Shayan Smart Tools Logo">
       <div class="logo-text"><strong>SHAYAN <span>SMART TOOLS</span></strong><small>World Land Calculator</small></div>
     </a>
-    <nav class="navlinks" id="navLinks">
-      <a class="active" href="#top">Home</a>
-      <a href="#tools">Tools</a>
-      <a href="#guides">Guides</a>
-      <a href="#about">About</a>
+    <nav class="navlinks mobile-drawer" id="navLinks" aria-label="Primary and Mobile Navigation">
+      <div class="drawer-head">
+        <strong>Navigation</strong>
+        <button type="button" class="drawer-close" onclick="closeMenu()" aria-label="Close Menu">✕</button>
+      </div>
+
+      <button type="button" class="drawer-search-btn" onclick="focusHeroSearch()">
+        <span>⌕ Search countries, states &amp; tools</span>
+        <span>Jump →</span>
+      </button>
+
+      <div class="drawer-group">
+        <span class="drawer-label">Main</span>
+        <a class="active" href="#top" onclick="closeMenu()">Home</a>
+        <a href="#tools" onclick="closeMenu()">Popular Land Tools</a>
+        <a href="#guides" onclick="closeMenu()">Measurement Guides</a>
+      </div>
+
+      <div class="drawer-group">
+        <button type="button" class="drawer-accordion-btn" id="drawerCountriesBtn" aria-expanded="false" aria-controls="drawerCountriesPanel" onclick="toggleDrawerCountries()">
+          <span>Live Countries (6)</span>
+          <span class="chev">▾</span>
+        </button>
+        <div class="drawer-accordion-panel" id="drawerCountriesPanel">
+          <a href="/p/india-land-calculator.html" onclick="closeMenu()">🇮🇳 India <small>Landing</small></a>
+          <a href="/p/uae-land-calculator.html" onclick="closeMenu()">🇦🇪 UAE <small>Landing</small></a>
+          <a href="/p/nepal-land-calculator.html" onclick="closeMenu()">🇳🇵 Nepal <small>Landing</small></a>
+          <a href="/p/sri-lanka-land-calculator.html" onclick="closeMenu()">🇱🇰 Sri Lanka <small>Landing</small></a>
+          <a href="/p/bangladesh-land-calculator.html" onclick="closeMenu()">🇧🇩 Bangladesh <small>Landing</small></a>
+          <a href="/p/saudi-arabia-land-calculator.html" onclick="closeMenu()">🇸🇦 Saudi Arabia <small>Landing</small></a>
+        </div>
+      </div>
+
+      <div class="drawer-group">
+        <span class="drawer-label">Organization &amp; Legal</span>
+        <a href="/about" onclick="closeMenu()">About</a>
+        <a href="/contact" onclick="closeMenu()">Contact</a>
+        <a href="/privacy-policy" onclick="closeMenu()">Privacy Policy</a>
+        <a href="/disclaimer" onclick="closeMenu()">Disclaimer</a>
+        <a href="/terms-and-conditions" onclick="closeMenu()">Terms &amp; Conditions</a>
+      </div>
     </nav>
     <div class="nav-controls">
       <button type="button" class="theme-toggle" id="themeToggle" onclick="toggleTheme()" title="Toggle Dark/Light Mode" aria-label="Toggle Dark/Light Mode">🌙</button>
-      <div class="menu" onclick="toggleMenu()">☰</div>
+      <button type="button" class="menu" id="menuBtn" onclick="toggleMenu()" aria-label="Open Menu" aria-expanded="false" aria-controls="navLinks">☰</button>
     </div>
   </div>
 </header>
@@ -385,7 +458,7 @@ footer{
  <div class="container">
   <div class="section-head">
    <div class="section-icon">🌎</div>
-   <div><h2>Choose Your Country</h2><p>Select a live country to view its tools, states, provinces, divisions and guides.</p></div>
+   <div><h2>Choose Your Country</h2><p>Select a live country to open its landing page, tools, states, provinces and guides.</p></div>
    <a class="view" href="/countries">View All Countries →</a>
   </div>
   <div class="grid countries" id="countryGrid"></div>
@@ -517,7 +590,7 @@ const COUNTRY_DATA = {
     coverage: "28 + 8 UT",
     regionPlural: "States",
     regionSelectText: "state",
-    countryHref: "/india/states",
+    landingHref: "/p/india-land-calculator.html", // <-- India landing page link yahan dalein
     mapIcon: "🗺️",
     banner: "All Indian States<br>One Platform",
     allToolsUrl: "/india/tools",
@@ -577,7 +650,7 @@ const COUNTRY_DATA = {
     coverage: "7 Emirates",
     regionPlural: "Emirates",
     regionSelectText: "emirate",
-    countryHref: "/uae/emirates",
+    landingHref: "/p/uae-land-calculator.html", // <-- UAE landing page link yahan dalein
     mapIcon: "🏙️",
     banner: "All UAE Emirates<br>One Platform",
     allToolsUrl: "/uae/tools",
@@ -637,7 +710,7 @@ const COUNTRY_DATA = {
     coverage: "7 Provinces",
     regionPlural: "Provinces",
     regionSelectText: "province",
-    countryHref: "/nepal/provinces",
+    landingHref: "/p/nepal-land-calculator.html", // <-- Nepal landing page link yahan dalein
     mapIcon: "🏔️",
     banner: "All Nepal Provinces<br>One Platform",
     allToolsUrl: "/nepal/tools",
@@ -697,7 +770,7 @@ const COUNTRY_DATA = {
     coverage: "9 Provinces",
     regionPlural: "Provinces",
     regionSelectText: "province",
-    countryHref: "/srilanka/provinces",
+    landingHref: "/p/sri-lanka-land-calculator.html", // <-- Sri Lanka landing page link yahan dalein
     mapIcon: "🌴",
     banner: "Sri Lanka Land<br>Measurement Hub",
     allToolsUrl: "/srilanka/tools",
@@ -757,7 +830,7 @@ const COUNTRY_DATA = {
     coverage: "8 Divisions",
     regionPlural: "Divisions",
     regionSelectText: "division",
-    countryHref: "/bangladesh/divisions",
+    landingHref: "/p/bangladesh-land-calculator.html", // <-- Bangladesh landing page link yahan dalein
     mapIcon: "🌿",
     banner: "Bangladesh Divisions &amp;<br>Land Calculators",
     allToolsUrl: "/bangladesh/tools",
@@ -817,7 +890,7 @@ const COUNTRY_DATA = {
     coverage: "13 Regions",
     regionPlural: "Regions",
     regionSelectText: "region",
-    countryHref: "/saudi-arabia/regions",
+    landingHref: "/p/saudi-arabia-land-calculator.html", // <-- Saudi Arabia landing page link yahan dalein
     mapIcon: "🕌",
     banner: "Saudi Arabia Land &amp;<br>Survey Hub",
     allToolsUrl: "/saudi-arabia/tools",
@@ -883,7 +956,7 @@ function renderCountryGrid() {
   grid.innerHTML = keys.map(key => {
     const c = COUNTRY_DATA[key];
     const selectedClass = key === activeCountryKey ? "selected-country" : "";
-    return `<a class="country ${selectedClass}" href="${c.allRegionsUrl}" data-country="${key}" onclick="handleCountryClick(event, '${key}')"><b>${c.icon}</b><strong>${c.name}</strong><span class="country-sub">${c.coverage}</span><div class="arrow">→</div></a>`;
+    return `<a class="country ${selectedClass}" href="${c.landingHref}" data-country="${key}" onclick="handleCountryClick(event, '${key}')"><b>${c.icon}</b><strong>${c.name}</strong><span class="country-sub">${c.coverage}</span><div class="arrow">→</div></a>`;
   }).join("");
 }
 
@@ -939,7 +1012,7 @@ function handleCountryClick(event, countryKey) {
   renderCountryGrid();
   renderPopularTools(countryKey);
   renderRegionalSection(countryKey, cfg.regions[0].key);
-  // Allow natural <a> navigation directly to cfg.allRegionsUrl
+  // Natural <a> navigation goes straight to cfg.landingHref
 }
 
 function selectRegion(countryKey, regionKey) {
@@ -952,9 +1025,9 @@ function buildSearchItems() {
     const c = COUNTRY_DATA[key];
     const regionNames = c.regions.map(r => r.label).join(", ");
     items.push({
-      label: `${c.icon} ${c.name} — All Tools & ${c.regionPlural}`,
+      label: `${c.icon} ${c.name} — Landing & All Tools`,
       meta: `${c.coverage} · ${regionNames}`,
-      href: c.allRegionsUrl,
+      href: c.landingHref,
       keywords: `${c.name} ${c.coverage} ${regionNames}`.toLowerCase()
     });
     c.regions.forEach(r => {
@@ -1022,9 +1095,43 @@ document.addEventListener("click", function (e) {
   }
 });
 
+document.addEventListener("keydown", function (e) {
+  if (e.key === "Escape") closeMenu();
+});
+
+function closeMenu() {
+  const navLinks = document.getElementById("navLinks");
+  const menuBtn = document.getElementById("menuBtn");
+  const backdrop = document.getElementById("drawerBackdrop");
+  if (navLinks) navLinks.classList.remove("active");
+  if (backdrop) backdrop.classList.remove("open");
+  if (menuBtn) menuBtn.setAttribute("aria-expanded", "false");
+}
+
 function toggleMenu() {
   const navLinks = document.getElementById("navLinks");
-  navLinks.classList.toggle("active");
+  const menuBtn = document.getElementById("menuBtn");
+  const backdrop = document.getElementById("drawerBackdrop");
+  const isOpen = navLinks.classList.toggle("active");
+  if (backdrop) backdrop.classList.toggle("open", isOpen);
+  if (menuBtn) menuBtn.setAttribute("aria-expanded", String(isOpen));
+}
+
+function toggleDrawerCountries() {
+  const btn = document.getElementById("drawerCountriesBtn");
+  const panel = document.getElementById("drawerCountriesPanel");
+  const isExpanded = btn.getAttribute("aria-expanded") === "true";
+  btn.setAttribute("aria-expanded", String(!isExpanded));
+  panel.classList.toggle("open", !isExpanded);
+}
+
+function focusHeroSearch() {
+  closeMenu();
+  const input = document.getElementById("searchInput");
+  if (input) {
+    input.scrollIntoView({ behavior: "smooth", block: "center" });
+    setTimeout(() => input.focus(), 250);
+  }
 }
 
 function toggleTheme() {
