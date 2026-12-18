@@ -4,6 +4,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="theme-color" content="#041d39">
+<link rel="icon" href="/logo.png">
 <title>Shayan Smart Tools — World Land Calculator | Shayan Raayan Group</title>
 <meta name="description" content="Shayan Smart Tools - World Land Calculator. Operated under Shayan Raayan Group, owned by Muksidul Islam. 2,000+ live land measurement calculators, converters and guides across India, UAE, Nepal, Sri Lanka, Bangladesh and Saudi Arabia.">
 <meta name="keywords" content="Shayan Smart Tools, Shayan Raayan Group, Muksidul Islam, 2000+ Land Calculator Tools, World Land Calculator, India States Land Tools, Assam Bigha Lessa, Nepal Province Ropani, Bangladesh Division Shotok, Sri Lanka Perch, UAE Land Calculator, Saudi Arabia Land Calculator">
@@ -23,6 +25,10 @@
 <meta name="twitter:title" content="Shayan Smart Tools — World Land Calculator | Shayan Raayan Group">
 <meta name="twitter:description" content="2,000+ live land measurement calculators, converters and guides under Shayan Raayan Group, owned by Muksidul Islam.">
 <meta name="twitter:image" content="https://shayansmarttools.in/logo.png">
+
+<script>
+(function(){try{if(localStorage.getItem("sst_theme_v1")==="dark"){document.documentElement.setAttribute("data-theme","dark");}}catch(e){}})();
+</script>
 
 <script type="application/ld+json">
 {
@@ -88,6 +94,14 @@
             "@type": "Answer",
             "text": "Shayan Smart Tools is operated under Shayan Raayan Group and founded by Muksidul Islam."
           }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I save and reopen my recently used land calculators?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes, the navigation drawer keeps your last 6 recently used tools so you can jump straight back to any page."
+          }
         }
       ]
     }
@@ -119,10 +133,10 @@ header{background:linear-gradient(105deg,#041d39,#073d6b);color:white;position:s
 .logo-text strong span{color:#11bde9}
 .logo-text small{display:block;font-size:11px;color:#dbeafe;font-weight:500;line-height:1.1}
 
-/* Desktop navigation (important links only) */
+/* Desktop navigation: About, Disclaimer, Contact, Privacy only */
 .desktop-nav{display:flex;gap:18px;font-size:13px;white-space:nowrap}
 .desktop-nav a{padding:19px 0;border-bottom:2px solid transparent}
-.desktop-nav a.active,.desktop-nav a[aria-current="page"]{color:#19c5ee;border-color:#19c5ee}
+.desktop-nav a:hover,.desktop-nav a.active,.desktop-nav a[aria-current="page"]{color:#19c5ee;border-color:#19c5ee}
 
 /* Mobile drawer (completely separate from desktop nav) */
 .mobile-drawer{display:none}
@@ -270,6 +284,14 @@ header{background:linear-gradient(105deg,#041d39,#073d6b);color:white;position:s
   .drawer-subpanel a{font-size:13px !important;padding:8px 10px !important;background:#f2f8fe !important;color:#082b55 !important}
   [data-theme="dark"] .drawer-subpanel a{background:#071f38 !important;color:#d6e9fc !important}
   .drawer-subpanel a small{margin-left:auto;color:#5c7189;font-size:11px}
+
+  .drawer-clear-btn{
+    margin-top:2px;background:#fff5f5 !important;color:#b91c1c !important;
+    border-color:#fecaca !important;font-size:12.5px !important;padding:7px 10px !important;
+  }
+  [data-theme="dark"] .drawer-clear-btn{
+    background:rgba(185,28,28,0.18) !important;color:#fca5a5 !important;border-color:rgba(252,165,165,0.35) !important;
+  }
 
   .drawer-legal-heading{
     font-size:10.5px;font-weight:700;letter-spacing:0.9px;text-transform:uppercase;
@@ -510,23 +532,23 @@ footer{
 <header>
   <div class="container nav">
     <a class="logo" href="https://shayansmarttools.in/">
-      <img src="logo.png" alt="Shayan Smart Tools Logo">
+      <img src="logo.png" width="34" height="34" decoding="async" alt="Shayan Smart Tools Logo">
       <div class="logo-text"><strong>SHAYAN <span>SMART TOOLS</span></strong><small>World Land Calculator</small></div>
     </a>
 
-    <!-- Desktop navigation: important links only -->
+    <!-- Desktop navigation: About, Disclaimer, Contact, Privacy only -->
     <nav class="desktop-nav" aria-label="Primary Navigation">
-      <a class="active" href="#top" aria-current="page">Home</a>
-      <a href="#tools">Tools</a>
-      <a href="#guides">Guides</a>
-      <a href="#about">About</a>
+      <a href="/about">About</a>
+      <a href="/disclaimer">Disclaimer</a>
+      <a href="/contact">Contact</a>
+      <a href="/privacy-policy">Privacy</a>
     </nav>
 
     <!-- Mobile drawer navigation: completely separate from desktop nav -->
     <nav class="mobile-drawer" id="navLinks" aria-label="Mobile Navigation">
       <div class="drawer-only drawer-topbar">
         <a class="drawer-brand-link" href="https://shayansmarttools.in/" onclick="closeMenu()">
-          <img src="logo.png" alt="Shayan Smart Tools Logo">
+          <img src="logo.png" width="30" height="30" decoding="async" alt="Shayan Smart Tools Logo">
           <div class="drawer-brand-text">
             <strong>SHAYAN <span>SMART TOOLS</span></strong>
             <small>World Land Calculator</small>
@@ -562,6 +584,7 @@ footer{
 
         <button type="button" class="drawer-item-btn" id="drawerRecentBtn" aria-expanded="false" aria-controls="drawerRecentPanel" onclick="toggleDrawerRecent()">
           <span class="drawer-ico">↺</span> Recently Used Tools
+          <span class="drawer-pill-tag" id="recentCountBadge">0</span>
           <span class="drawer-chev">▾</span>
         </button>
         <div class="drawer-subpanel" id="drawerRecentPanel"></div>
@@ -1067,9 +1090,11 @@ const COUNTRY_DATA = {
 
 const RECENT_KEY = "sst_recent_tools_v1";
 const THEME_KEY = "sst_theme_v1";
+const RECENT_MAX = 6;
 let activeCountryKey = "india";
 let activeRegionKey = "assam";
 let lastFocusedElement = null;
+let clearConfirmPending = false;
 
 function escapeHtml(str) {
   return String(str || "")
@@ -1084,6 +1109,17 @@ function cleanLabel(str) {
   return String(str || "").replace(/<br\s*\/?>/gi, " ").replace(/&amp;/g, "&").trim();
 }
 
+function isSafeInternalHref(href) {
+  if (!href) return false;
+  if (href.startsWith("/")) return true;
+  try {
+    const u = new URL(href, "https://shayansmarttools.in/");
+    return u.origin === "https://shayansmarttools.in";
+  } catch {
+    return false;
+  }
+}
+
 function shareOnWhatsApp() {
   const shareUrl = window.location.href || "https://shayansmarttools.in/";
   const shareText = `Check out Shayan Smart Tools (World Land Calculator) — 2,000+ live land measurement calculators & unit converters: ${shareUrl}`;
@@ -1095,31 +1131,70 @@ function getRecentTools() {
   try {
     const raw = localStorage.getItem(RECENT_KEY);
     const arr = raw ? JSON.parse(raw) : [];
-    return Array.isArray(arr) ? arr : [];
+    if (!Array.isArray(arr)) return [];
+    return arr.filter(item => item && isSafeInternalHref(item.href)).slice(0, RECENT_MAX);
   } catch { return []; }
 }
 
 function recordRecentTool(title, href) {
   const cleanTitle = cleanLabel(title);
-  if (!cleanTitle || !href) return;
+  if (!cleanTitle || !isSafeInternalHref(href)) return;
   const current = getRecentTools().filter(item => item.href !== href);
   current.unshift({ title: cleanTitle, href });
-  try { localStorage.setItem(RECENT_KEY, JSON.stringify(current.slice(0, 5))); } catch {}
+  try { localStorage.setItem(RECENT_KEY, JSON.stringify(current.slice(0, RECENT_MAX))); } catch {}
+  clearConfirmPending = false;
+  renderRecentTools();
+}
+
+function openRecentItem(e, title, href) {
+  if (!isSafeInternalHref(href)) return;
+  if (e && (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button === 1)) {
+    recordRecentTool(title, href);
+    return;
+  }
+  if (e) e.preventDefault();
+  recordRecentTool(title, href);
+  closeMenu();
+  window.location.assign(href);
+}
+
+function clearRecentTools() {
+  if (!clearConfirmPending) {
+    clearConfirmPending = true;
+    renderRecentTools();
+    return;
+  }
+  clearConfirmPending = false;
+  try { localStorage.removeItem(RECENT_KEY); } catch {}
   renderRecentTools();
 }
 
 function renderRecentTools() {
   const panel = document.getElementById("drawerRecentPanel");
+  const badge = document.getElementById("recentCountBadge");
   if (!panel) return;
   const items = getRecentTools();
+  if (badge) badge.textContent = String(items.length);
+
   if (!items.length) {
-    panel.innerHTML = `<a href="#tools" onclick="closeMenu()">India Land Calculator <small>Default</small></a><a href="/india/tools/bigha-to-acre" onclick="closeMenu()">Bigha to Acre <small>Popular</small></a>`;
+    panel.innerHTML = `<a href="/india/tools/land-area" data-recent-href="/india/tools/land-area" data-recent-title="India Land Calculator">India Land Calculator <small>Default</small></a>`;
     return;
   }
-  panel.innerHTML = items.map(item =>
-    `<a href="${escapeHtml(item.href)}" onclick="closeMenu()">${escapeHtml(item.title)} <small>Recent</small></a>`
+
+  const rows = items.map((item, idx) =>
+    `<a href="${escapeHtml(item.href)}" data-recent-href="${escapeHtml(item.href)}" data-recent-title="${escapeHtml(item.title)}">${escapeHtml(item.title)} <small>${idx === 0 ? "Last" : "Recent"}</small></a>`
   ).join("");
+
+  const clearLabel = clearConfirmPending ? "Confirm Clear?" : "Clear Recent";
+  panel.innerHTML = rows + `<button type="button" class="drawer-item-btn drawer-clear-btn" onclick="clearRecentTools()"><span class="drawer-ico">✕</span> ${clearLabel}</button>`;
 }
+
+window.addEventListener("storage", function (e) {
+  if (e.key === RECENT_KEY) {
+    clearConfirmPending = false;
+    renderRecentTools();
+  }
+});
 
 function renderCountryGrid() {
   const grid = document.getElementById("countryGrid");
@@ -1265,14 +1340,22 @@ function handleSearch(event) {
   if (matches.length) {
     recordRecentTool(matches[0].label, matches[0].href);
     document.getElementById("searchSuggest").classList.remove("open");
-    window.location.href = matches[0].href;
+    window.location.assign(matches[0].href);
   } else {
     renderSearchSuggest();
   }
 }
 
-/* Event delegation for safe recent-tool recording */
+/* Event delegation for recent history & instant navigation */
 document.addEventListener("click", function (e) {
+  const recentItem = e.target.closest("#drawerRecentPanel a[data-recent-href]");
+  if (recentItem) {
+    const href = recentItem.getAttribute("data-recent-href");
+    const title = recentItem.getAttribute("data-recent-title") || recentItem.textContent;
+    openRecentItem(e, title, href);
+    return;
+  }
+
   const countryCard = e.target.closest("#countryGrid a.country");
   if (countryCard) {
     const key = countryCard.getAttribute("data-country");
@@ -1304,6 +1387,7 @@ function closeMenu() {
   const navLinks = document.getElementById("navLinks");
   const menuBtn = document.getElementById("menuBtn");
   const backdrop = document.getElementById("drawerBackdrop");
+  clearConfirmPending = false;
   if (navLinks) navLinks.classList.remove("active");
   if (backdrop) backdrop.classList.remove("open");
   if (menuBtn) menuBtn.setAttribute("aria-expanded", "false");
