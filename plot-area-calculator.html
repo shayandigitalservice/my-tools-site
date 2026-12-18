@@ -76,7 +76,7 @@ a{text-decoration:none;color:inherit}
 .container{width:min(1180px,calc(100% - 32px));margin:auto}
 
 /* COMPACT HEADER */
-header{background:linear-gradient(105deg,#041d39,#073d6b);color:white;position:sticky;top:0;z-index:50;box-shadow:0 2px 10px rgba(0,0,0,0.18)}
+header{background:linear-gradient(105deg,#041d39,#073d6b);color:white;position:sticky;top:0;z-index:100;box-shadow:0 2px 10px rgba(0,0,0,0.18)}
 .nav{height:58px;display:flex;align-items:center;gap:20px;position:relative}
 .logo{display:flex;align-items:center;gap:8px;min-width:220px}
 .logo img{width:34px;height:34px;border-radius:8px;object-fit:cover;border:1px solid rgba(255,255,255,0.35)}
@@ -110,8 +110,8 @@ header{background:linear-gradient(105deg,#041d39,#073d6b);color:white;position:s
 }
 
 .drawer-backdrop{
-  display:none;position:fixed;inset:0;background:rgba(2,15,30,0.58);
-  z-index:80;backdrop-filter:blur(2px);
+  display:none;position:fixed;inset:0;background:rgba(2,15,30,0.62);
+  z-index:90;
 }
 .drawer-backdrop.open{display:block}
 
@@ -128,10 +128,12 @@ header{background:linear-gradient(105deg,#041d39,#073d6b);color:white;position:s
     background:#041d39;
     padding:12px 16px 22px;
     gap:10px;
-    z-index:95;
+    z-index:105;
     box-shadow:0 14px 28px rgba(0,0,0,0.45);
     border-top:1px solid rgba(255,255,255,0.14);
     white-space:normal;
+    -webkit-font-smoothing:antialiased;
+    transform:translateZ(0);
   }
   .navlinks.mobile-drawer.active{display:flex}
   .navlinks.mobile-drawer a{padding:10px 4px;border-bottom:1px solid rgba(255,255,255,0.08);font-size:13px;display:flex;align-items:center;justify-content:space-between}
@@ -453,7 +455,6 @@ footer{
   </div>
 </section>
 
-<!-- 6 LIVE COUNTRIES: India, UAE, Nepal, Sri Lanka, Bangladesh, Saudi Arabia -->
 <section id="countries">
  <div class="container">
   <div class="section-head">
@@ -465,7 +466,6 @@ footer{
  </div>
 </section>
 
-<!-- POPULAR LAND TOOLS (STRICTLY FOR THE SELECTED COUNTRY) -->
 <section id="tools" class="tools-wrap">
  <div class="container">
   <div class="section-head">
@@ -477,7 +477,6 @@ footer{
  </div>
 </section>
 
-<!-- SELECTED COUNTRY REGIONAL SECTION -->
 <section class="india" id="country-regional">
  <div class="container">
   <div class="section-head">
@@ -499,7 +498,6 @@ footer{
  </div>
 </section>
 
-<!-- INTERNATIONAL LAND CALCULATORS: NON-CLICKABLE DISPLAY ONLY (Indonesia replaces UAE) -->
 <section class="international" id="international-coming-soon">
  <div class="container">
   <div class="section-head">
@@ -516,7 +514,6 @@ footer{
  </div>
 </section>
 
-<!-- SEPARATE GUIDE BUTTON FOR EACH LIVE COUNTRY -->
 <section id="guides">
  <div class="container">
   <div class="section-head"><div class="section-icon">📖</div><div><h2>Land Measurement Guides</h2><p>Learn about land units, conversions and country-specific rules.</p></div><a class="view" href="/guides">View All Guides →</a></div>
@@ -531,7 +528,6 @@ footer{
  </div>
 </section>
 
-<!-- SIMPLE & CLEAN TRUST STRIP -->
 <section id="about" class="trust">
  <div class="container trust-grid">
   <div class="trust-item"><div class="trust-icon">✓</div><div><strong>Accurate</strong><small>2,000+ verified land tools</small></div></div>
@@ -585,17 +581,9 @@ footer{
 <script>
 const COUNTRY_DATA = {
   india: {
-    name: "India",
-    icon: "🇮🇳",
-    coverage: "28 + 8 UT",
-    regionPlural: "States",
-    regionSelectText: "state",
-    landingHref: "/p/india-land-calculator.html", // <-- India landing page link yahan dalein
-    mapIcon: "🗺️",
-    banner: "All Indian States<br>One Platform",
-    allToolsUrl: "/india/tools",
-    allRegionsUrl: "/india/states",
-    moreLink: { label: "+ More States", href: "/india/states" },
+    name: "India", icon: "🇮🇳", coverage: "28 + 8 UT", regionPlural: "States", regionSelectText: "state",
+    landingHref: "/p/india-land-calculator.html", mapIcon: "🗺️", banner: "All Indian States<br>One Platform",
+    allToolsUrl: "/india/tools", allRegionsUrl: "/india/states", moreLink: { label: "+ More States", href: "/india/states" },
     popularTools: [
       { ico: "▧", title: "India Land<br>Calculator", href: "/india/tools/land-area" },
       { ico: "🌱", title: "Bigha to<br>Acre", href: "/india/tools/bigha-to-acre" },
@@ -645,17 +633,9 @@ const COUNTRY_DATA = {
     ]
   },
   uae: {
-    name: "UAE",
-    icon: "🇦🇪",
-    coverage: "7 Emirates",
-    regionPlural: "Emirates",
-    regionSelectText: "emirate",
-    landingHref: "/p/uae-land-calculator.html", // <-- UAE landing page link yahan dalein
-    mapIcon: "🏙️",
-    banner: "All UAE Emirates<br>One Platform",
-    allToolsUrl: "/uae/tools",
-    allRegionsUrl: "/uae/emirates",
-    moreLink: { label: "+ All Emirates", href: "/uae/emirates" },
+    name: "UAE", icon: "🇦🇪", coverage: "7 Emirates", regionPlural: "Emirates", regionSelectText: "emirate",
+    landingHref: "/p/uae-land-calculator.html", mapIcon: "🏙️", banner: "All UAE Emirates<br>One Platform",
+    allToolsUrl: "/uae/tools", allRegionsUrl: "/uae/emirates", moreLink: { label: "+ All Emirates", href: "/uae/emirates" },
     popularTools: [
       { ico: "▧", title: "Plot Area<br>Calculator", href: "/uae/tools/plot-area" },
       { ico: "🌱", title: "Sq m to Sq ft<br>Converter", href: "/uae/tools/sqm-sqft" },
@@ -705,17 +685,9 @@ const COUNTRY_DATA = {
     ]
   },
   nepal: {
-    name: "Nepal",
-    icon: "🇳🇵",
-    coverage: "7 Provinces",
-    regionPlural: "Provinces",
-    regionSelectText: "province",
-    landingHref: "/p/nepal-land-calculator.html", // <-- Nepal landing page link yahan dalein
-    mapIcon: "🏔️",
-    banner: "All Nepal Provinces<br>One Platform",
-    allToolsUrl: "/nepal/tools",
-    allRegionsUrl: "/nepal/provinces",
-    moreLink: { label: "+ All Nepal Provinces", href: "/nepal/provinces" },
+    name: "Nepal", icon: "🇳🇵", coverage: "7 Provinces", regionPlural: "Provinces", regionSelectText: "province",
+    landingHref: "/p/nepal-land-calculator.html", mapIcon: "🏔️", banner: "All Nepal Provinces<br>One Platform",
+    allToolsUrl: "/nepal/tools", allRegionsUrl: "/nepal/provinces", moreLink: { label: "+ All Nepal Provinces", href: "/nepal/provinces" },
     popularTools: [
       { ico: "▧", title: "Ropani<br>Calculator", href: "/nepal/tools/ropani" },
       { ico: "🌱", title: "Aana &amp; Paisa<br>Converter", href: "/nepal/tools/aana-paisa" },
@@ -765,17 +737,9 @@ const COUNTRY_DATA = {
     ]
   },
   srilanka: {
-    name: "Sri Lanka",
-    icon: "🇱🇰",
-    coverage: "9 Provinces",
-    regionPlural: "Provinces",
-    regionSelectText: "province",
-    landingHref: "/p/sri-lanka-land-calculator.html", // <-- Sri Lanka landing page link yahan dalein
-    mapIcon: "🌴",
-    banner: "Sri Lanka Land<br>Measurement Hub",
-    allToolsUrl: "/srilanka/tools",
-    allRegionsUrl: "/srilanka/provinces",
-    moreLink: { label: "+ All Provinces", href: "/srilanka/provinces" },
+    name: "Sri Lanka", icon: "🇱🇰", coverage: "9 Provinces", regionPlural: "Provinces", regionSelectText: "province",
+    landingHref: "/p/sri-lanka-land-calculator.html", mapIcon: "🌴", banner: "Sri Lanka Land<br>Measurement Hub",
+    allToolsUrl: "/srilanka/tools", allRegionsUrl: "/srilanka/provinces", moreLink: { label: "+ All Provinces", href: "/srilanka/provinces" },
     popularTools: [
       { ico: "▧", title: "A-R-P Land<br>Calculator", href: "/srilanka/tools/arp-calculator" },
       { ico: "🌱", title: "Perch to Sq ft<br>Calculator", href: "/srilanka/tools/perch-sqft" },
@@ -825,17 +789,9 @@ const COUNTRY_DATA = {
     ]
   },
   bangladesh: {
-    name: "Bangladesh",
-    icon: "🇧🇩",
-    coverage: "8 Divisions",
-    regionPlural: "Divisions",
-    regionSelectText: "division",
-    landingHref: "/p/bangladesh-land-calculator.html", // <-- Bangladesh landing page link yahan dalein
-    mapIcon: "🌿",
-    banner: "Bangladesh Divisions &amp;<br>Land Calculators",
-    allToolsUrl: "/bangladesh/tools",
-    allRegionsUrl: "/bangladesh/divisions",
-    moreLink: { label: "+ All Divisions", href: "/bangladesh/divisions" },
+    name: "Bangladesh", icon: "🇧🇩", coverage: "8 Divisions", regionPlural: "Divisions", regionSelectText: "division",
+    landingHref: "/p/bangladesh-land-calculator.html", mapIcon: "🌿", banner: "Bangladesh Divisions &amp;<br>Land Calculators",
+    allToolsUrl: "/bangladesh/tools", allRegionsUrl: "/bangladesh/divisions", moreLink: { label: "+ All Divisions", href: "/bangladesh/divisions" },
     popularTools: [
       { ico: "▧", title: "Shotok Land<br>Calculator", href: "/bangladesh/tools/shotok" },
       { ico: "🌱", title: "Katha to Shotok<br>Calculator", href: "/bangladesh/tools/katha-shotok" },
@@ -885,17 +841,9 @@ const COUNTRY_DATA = {
     ]
   },
   saudi: {
-    name: "Saudi Arabia",
-    icon: "🇸🇦",
-    coverage: "13 Regions",
-    regionPlural: "Regions",
-    regionSelectText: "region",
-    landingHref: "/p/saudi-arabia-land-calculator.html", // <-- Saudi Arabia landing page link yahan dalein
-    mapIcon: "🕌",
-    banner: "Saudi Arabia Land &amp;<br>Survey Hub",
-    allToolsUrl: "/saudi-arabia/tools",
-    allRegionsUrl: "/saudi-arabia/regions",
-    moreLink: { label: "+ All Regions", href: "/saudi-arabia/regions" },
+    name: "Saudi Arabia", icon: "🇸🇦", coverage: "13 Regions", regionPlural: "Regions", regionSelectText: "region",
+    landingHref: "/p/saudi-arabia-land-calculator.html", mapIcon: "🕌", banner: "Saudi Arabia Land &amp;<br>Survey Hub",
+    allToolsUrl: "/saudi-arabia/tools", allRegionsUrl: "/saudi-arabia/regions", moreLink: { label: "+ All Regions", href: "/saudi-arabia/regions" },
     popularTools: [
       { ico: "▧", title: "Plot Area<br>Calculator", href: "/saudi-arabia/tools/plot-area" },
       { ico: "🌱", title: "Sq m to Sq ft<br>Converter", href: "/saudi-arabia/tools/sqm-sqft" },
@@ -1012,7 +960,6 @@ function handleCountryClick(event, countryKey) {
   renderCountryGrid();
   renderPopularTools(countryKey);
   renderRegionalSection(countryKey, cfg.regions[0].key);
-  // Natural <a> navigation goes straight to cfg.landingHref
 }
 
 function selectRegion(countryKey, regionKey) {
@@ -1106,6 +1053,7 @@ function closeMenu() {
   if (navLinks) navLinks.classList.remove("active");
   if (backdrop) backdrop.classList.remove("open");
   if (menuBtn) menuBtn.setAttribute("aria-expanded", "false");
+  document.body.style.overflow = "";
 }
 
 function toggleMenu() {
@@ -1115,6 +1063,7 @@ function toggleMenu() {
   const isOpen = navLinks.classList.toggle("active");
   if (backdrop) backdrop.classList.toggle("open", isOpen);
   if (menuBtn) menuBtn.setAttribute("aria-expanded", String(isOpen));
+  document.body.style.overflow = isOpen ? "hidden" : "";
 }
 
 function toggleDrawerCountries() {
