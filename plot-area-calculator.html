@@ -334,7 +334,7 @@ header{background:linear-gradient(105deg,#041d39,#073d6b);color:white;position:s
 .hero-stat-pill{background:rgba(0,0,0,0.38);border:1px solid rgba(255,255,255,0.22);padding:4px 11px;border-radius:16px;display:flex;align-items:center;gap:6px;backdrop-filter:blur(6px);font-size:11px;font-weight:700}
 .hero-stat-pill span{color:#38bdf8;font-size:13px}
 
-/* IMPROVED SEARCH BOX */
+/* IMPROVED SEARCH BOX (single custom clear button, no duplicate native X) */
 .search-wrap{position:relative;width:min(640px,100%)}
 .searchbox{
  height:48px;width:100%;background:#fff;border:2px solid rgba(255,255,255,0.95);border-radius:26px;
@@ -342,6 +342,7 @@ header{background:linear-gradient(105deg,#041d39,#073d6b);color:white;position:s
 }
 .searchbox .s-ico{font-size:20px;color:#52687e;display:grid;place-items:center;width:44px;flex:none}
 .searchbox input{border:0;outline:0;flex:1;font-size:14px;min-width:0;color:#082b55;background:transparent;padding-right:4px}
+.searchbox input::-webkit-search-cancel-button{-webkit-appearance:none;appearance:none}
 .searchbox .clear-btn{
  border:0;background:transparent;color:#5c7189;font-size:16px;width:28px;height:28px;
  border-radius:50%;cursor:pointer;display:none;place-items:center;flex:none;margin-right:4px
@@ -403,9 +404,9 @@ section{padding:24px 0}
 [data-theme="dark"] .country-only-badge{color:#38bdf8;border-color:rgba(56,189,248,0.35);background:rgba(56,189,248,0.12)}
 
 .state-pills{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
-.state-pills button,.state-pills a{padding:8px 13px;border:1px solid var(--border);border-radius:9px;font-size:12px;font-weight:600;background:var(--card-bg);color:var(--text);cursor:pointer;display:inline-block;transition:background 0.15s, border-color 0.15s}
-.state-pills button:hover{border-color:#087df5}
-.state-pills button.active-state{background:#087df5;color:white;border-color:#087df5}
+.state-pills a{padding:8px 13px;border:1px solid var(--border);border-radius:9px;font-size:12px;font-weight:600;background:var(--card-bg);color:var(--text);cursor:pointer;display:inline-block;transition:background 0.15s, border-color 0.15s}
+.state-pills a:hover{border-color:#087df5}
+.state-pills a.active-state{background:#087df5;color:white;border-color:#087df5}
 .state-pills a.more-link{background:var(--light);color:#087df5;border-color:#087df5;font-weight:700}
 
 .assam-tools-container{margin-top:14px;display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
@@ -572,12 +573,12 @@ footer{
           <span class="drawer-chev">▾</span>
         </button>
         <div class="drawer-subpanel" id="drawerCountriesPanel">
-          <a href="/p/india-land-calculator.html" onclick="closeMenu()">🇮🇳 India <small>States</small></a>
-          <a href="/p/uae-land-calculator.html" onclick="closeMenu()">🇦🇪 UAE <small>Emirates</small></a>
-          <a href="/p/nepal-land-calculator.html" onclick="closeMenu()">🇳🇵 Nepal <small>Provinces</small></a>
-          <a href="/p/sri-lanka-land-calculator.html" onclick="closeMenu()">🇱🇰 Sri Lanka <small>Provinces</small></a>
-          <a href="/p/bangladesh-land-calculator.html" onclick="closeMenu()">🇧🇩 Bangladesh <small>Divisions</small></a>
-          <a href="/p/saudi-arabia-land-calculator.html" onclick="closeMenu()">🇸🇦 Saudi Arabia <small>Regions</small></a>
+          <a href="/india/states" onclick="closeMenu()">🇮🇳 India <small>States Hub</small></a>
+          <a href="/uae/emirates" onclick="closeMenu()">🇦🇪 UAE <small>Emirates Hub</small></a>
+          <a href="/nepal/provinces" onclick="closeMenu()">🇳🇵 Nepal <small>Provinces Hub</small></a>
+          <a href="/srilanka/provinces" onclick="closeMenu()">🇱🇰 Sri Lanka <small>Provinces Hub</small></a>
+          <a href="/bangladesh/divisions" onclick="closeMenu()">🇧🇩 Bangladesh <small>Divisions Hub</small></a>
+          <a href="/saudi-arabia/regions" onclick="closeMenu()">🇸🇦 Saudi Arabia <small>Regions Hub</small></a>
         </div>
 
         <a href="#guides" onclick="closeMenu()"><span class="drawer-ico">📖</span> Land Measurement Guides</a>
@@ -653,7 +654,7 @@ footer{
  <div class="container">
   <div class="section-head">
    <div class="section-icon">🌎</div>
-   <div><h2>Choose Your Country</h2><p>Select a live country to open its landing page, tools, states, provinces and guides.</p></div>
+   <div><h2>Choose Your Country</h2><p>Select a country to open its All States / Emirates / Provinces / Divisions landing page.</p></div>
    <a class="view" href="/countries">View All Countries →</a>
   </div>
   <div class="grid countries" id="countryGrid"></div>
@@ -664,7 +665,7 @@ footer{
  <div class="container">
   <div class="section-head">
    <div class="section-icon">🛠️</div>
-   <div><h2 id="popularToolsHeading">Popular Land Tools — India</h2><p id="popularToolsSub">Quick access to India land calculators, converters and guides.</p></div>
+   <div><h2 id="popularToolsHeading">Popular Land Tools — India</h2><p id="popularToolsSub">Direct links to India land calculators and converters.</p></div>
    <a class="view" id="viewAllToolsLink" href="/india/tools">View All Tools →</a>
   </div>
   <div class="grid tools" id="popularToolsGrid"></div>
@@ -675,7 +676,7 @@ footer{
  <div class="container">
   <div class="section-head">
    <div class="section-icon" id="regionalIcon">🇮🇳</div>
-   <div><h2 id="regionalHeading">India Land Calculators</h2><p id="regionalSub">Select a state to access state-wise land calculators, guides and unit converters.</p></div>
+   <div><h2 id="regionalHeading">India Land Calculators</h2><p id="regionalSub">Click a state to open its all-calculator landing page, or click a tool below for direct access.</p></div>
    <a class="view" id="regionalViewAll" href="/india/states">View All States →</a>
   </div>
   <div class="state-box">
@@ -776,7 +777,7 @@ footer{
 const COUNTRY_DATA = {
   india: {
     name: "India", icon: "🇮🇳", coverage: "28 + 8 UT", regionPlural: "States", regionSelectText: "state",
-    landingHref: "/p/india-land-calculator.html", mapIcon: "🗺️", banner: "All Indian States<br>One Platform",
+    landingHref: "/india/states", mapIcon: "🗺️", banner: "All Indian States<br>One Platform",
     allToolsUrl: "/india/tools", allRegionsUrl: "/india/states", moreLink: { label: "+ More States", href: "/india/states" },
     popularTools: [
       { ico: "▧", title: "India Land<br>Calculator", href: "/india/tools/land-area" },
@@ -828,7 +829,7 @@ const COUNTRY_DATA = {
   },
   uae: {
     name: "UAE", icon: "🇦🇪", coverage: "7 Emirates", regionPlural: "Emirates", regionSelectText: "emirate",
-    landingHref: "/p/uae-land-calculator.html", mapIcon: "🏙️", banner: "All UAE Emirates<br>One Platform",
+    landingHref: "/uae/emirates", mapIcon: "🏙️", banner: "All UAE Emirates<br>One Platform",
     allToolsUrl: "/uae/tools", allRegionsUrl: "/uae/emirates", moreLink: { label: "+ All Emirates", href: "/uae/emirates" },
     popularTools: [
       { ico: "▧", title: "Plot Area<br>Calculator", href: "/uae/tools/plot-area" },
@@ -880,7 +881,7 @@ const COUNTRY_DATA = {
   },
   nepal: {
     name: "Nepal", icon: "🇳🇵", coverage: "7 Provinces", regionPlural: "Provinces", regionSelectText: "province",
-    landingHref: "/p/nepal-land-calculator.html", mapIcon: "🏔️", banner: "All Nepal Provinces<br>One Platform",
+    landingHref: "/nepal/provinces", mapIcon: "🏔️", banner: "All Nepal Provinces<br>One Platform",
     allToolsUrl: "/nepal/tools", allRegionsUrl: "/nepal/provinces", moreLink: { label: "+ All Nepal Provinces", href: "/nepal/provinces" },
     popularTools: [
       { ico: "▧", title: "Ropani<br>Calculator", href: "/nepal/tools/ropani" },
@@ -932,7 +933,7 @@ const COUNTRY_DATA = {
   },
   srilanka: {
     name: "Sri Lanka", icon: "🇱🇰", coverage: "9 Provinces", regionPlural: "Provinces", regionSelectText: "province",
-    landingHref: "/p/sri-lanka-land-calculator.html", mapIcon: "🌴", banner: "Sri Lanka Land<br>Measurement Hub",
+    landingHref: "/srilanka/provinces", mapIcon: "🌴", banner: "Sri Lanka Land<br>Measurement Hub",
     allToolsUrl: "/srilanka/tools", allRegionsUrl: "/srilanka/provinces", moreLink: { label: "+ All Provinces", href: "/srilanka/provinces" },
     popularTools: [
       { ico: "▧", title: "A-R-P Land<br>Calculator", href: "/srilanka/tools/arp-calculator" },
@@ -984,7 +985,7 @@ const COUNTRY_DATA = {
   },
   bangladesh: {
     name: "Bangladesh", icon: "🇧🇩", coverage: "8 Divisions", regionPlural: "Divisions", regionSelectText: "division",
-    landingHref: "/p/bangladesh-land-calculator.html", mapIcon: "🌿", banner: "Bangladesh Divisions &amp;<br>Land Calculators",
+    landingHref: "/bangladesh/divisions", mapIcon: "🌿", banner: "Bangladesh Divisions &amp;<br>Land Calculators",
     allToolsUrl: "/bangladesh/tools", allRegionsUrl: "/bangladesh/divisions", moreLink: { label: "+ All Divisions", href: "/bangladesh/divisions" },
     popularTools: [
       { ico: "▧", title: "Shotok Land<br>Calculator", href: "/bangladesh/tools/shotok" },
@@ -1036,7 +1037,7 @@ const COUNTRY_DATA = {
   },
   saudi: {
     name: "Saudi Arabia", icon: "🇸🇦", coverage: "13 Regions", regionPlural: "Regions", regionSelectText: "region",
-    landingHref: "/p/saudi-arabia-land-calculator.html", mapIcon: "🕌", banner: "Saudi Arabia Land &amp;<br>Survey Hub",
+    landingHref: "/saudi-arabia/regions", mapIcon: "🕌", banner: "Saudi Arabia Land &amp;<br>Survey Hub",
     allToolsUrl: "/saudi-arabia/tools", allRegionsUrl: "/saudi-arabia/regions", moreLink: { label: "+ All Regions", href: "/saudi-arabia/regions" },
     popularTools: [
       { ico: "▧", title: "Plot Area<br>Calculator", href: "/saudi-arabia/tools/plot-area" },
@@ -1202,19 +1203,19 @@ function renderCountryGrid() {
   grid.innerHTML = keys.map(key => {
     const c = COUNTRY_DATA[key];
     const selectedClass = key === activeCountryKey ? "selected-country" : "";
-    return `<a class="country ${selectedClass}" href="${escapeHtml(c.landingHref)}" data-country="${escapeHtml(key)}"><b>${c.icon}</b><strong>${escapeHtml(c.name)}</strong><span class="country-sub">${escapeHtml(c.coverage)}</span><div class="arrow">→</div></a>`;
+    return `<a class="country ${selectedClass}" href="${escapeHtml(c.landingHref)}" data-country="${escapeHtml(key)}" data-recent-title="${escapeHtml(`${c.name} ${c.regionPlural} Hub`)}"><b>${c.icon}</b><strong>${escapeHtml(c.name)}</strong><span class="country-sub">${escapeHtml(c.coverage)}</span><div class="arrow">→</div></a>`;
   }).join("");
 }
 
 function renderPopularTools(countryKey) {
   const cfg = COUNTRY_DATA[countryKey] || COUNTRY_DATA.india;
   document.getElementById("popularToolsHeading").textContent = "Popular Land Tools — " + cfg.name;
-  document.getElementById("popularToolsSub").textContent = "Quick access to " + cfg.name + " land calculators, converters and guides.";
+  document.getElementById("popularToolsSub").textContent = "Direct links to " + cfg.name + " land calculators and converters.";
   document.getElementById("viewAllToolsLink").href = cfg.allToolsUrl;
 
   const grid = document.getElementById("popularToolsGrid");
   grid.innerHTML = cfg.popularTools.map(t =>
-    `<a class="tool" href="${escapeHtml(t.href)}" data-recent-title="${escapeHtml(cleanLabel(t.title))}"><div class="ico">${t.ico}</div><strong>${t.title}</strong><div class="arrow">→</div></a>`
+    `<a class="tool" href="${escapeHtml(t.href)}" data-recent-title="${escapeHtml(`${cfg.name} — ${cleanLabel(t.title)}`)}"><div class="ico">${t.ico}</div><strong>${t.title}</strong><div class="arrow">→</div></a>`
   ).join("");
 }
 
@@ -1227,7 +1228,7 @@ function renderRegionalSection(countryKey, regionKey) {
   document.getElementById("regionalIcon").textContent = cfg.icon;
   document.getElementById("regionalHeading").textContent = cfg.name + " Land Calculators";
   document.getElementById("regionalSub").textContent =
-    `Select a ${cfg.name} ${cfg.regionSelectText} to access its land calculators, guides and unit converters.`;
+    `Click a ${cfg.name} ${cfg.regionSelectText} to open its all-calculator landing page, or click a tool below for direct access.`;
   document.getElementById("regionalViewAll").textContent = `View All ${cfg.regionPlural} →`;
   document.getElementById("regionalViewAll").href = cfg.allRegionsUrl;
 
@@ -1235,23 +1236,21 @@ function renderRegionalSection(countryKey, regionKey) {
   document.getElementById("regionalMapIcon").textContent = cfg.mapIcon;
   document.getElementById("regionalBannerText").innerHTML = cfg.banner;
 
+  /* Direct state/region links -> opens that state's all-calculator landing page */
   const pillsContainer = document.getElementById("regionalPills");
-  const pillButtonsHtml = cfg.regions.map(r =>
-    `<button type="button" class="${r.key === region.key ? "active-state" : ""}" onclick="selectRegion('${countryKey}', '${r.key}')">${escapeHtml(r.label)}</button>`
+  const pillLinksHtml = cfg.regions.map(r =>
+    `<a class="${r.key === region.key ? "active-state" : ""}" href="${escapeHtml(r.allRegionToolsHref)}" data-recent-title="${escapeHtml(`${r.label} All Tools`)}">${escapeHtml(r.label)}</a>`
   ).join("");
-  const moreLinkHtml = `<a class="more-link" href="${escapeHtml(cfg.moreLink.href)}">${escapeHtml(cfg.moreLink.label)}</a>`;
-  pillsContainer.innerHTML = pillButtonsHtml + moreLinkHtml;
+  const moreLinkHtml = `<a class="more-link" href="${escapeHtml(cfg.moreLink.href)}" data-recent-title="${escapeHtml(`${cfg.name} ${cfg.regionPlural} Hub`)}">${escapeHtml(cfg.moreLink.label)}</a>`;
+  pillsContainer.innerHTML = pillLinksHtml + moreLinkHtml;
 
+  /* 5 direct calculator links + All Tools landing page link */
   const toolsDisplay = document.getElementById("stateToolsDisplay");
   const fiveToolsHtml = region.tools.slice(0, 5).map(t =>
     `<a href="${escapeHtml(t.href)}" class="assam-tool-card" data-recent-title="${escapeHtml(`${region.label} — ${t.title}`)}"><span>${t.ico}</span>${escapeHtml(t.title)}</a>`
   ).join("");
-  const sixthAllToolsHtml = `<a href="${escapeHtml(region.allRegionToolsHref)}" class="assam-tool-card all-tools-card"><span>→</span>All Tools</a>`;
+  const sixthAllToolsHtml = `<a href="${escapeHtml(region.allRegionToolsHref)}" class="assam-tool-card all-tools-card" data-recent-title="${escapeHtml(`${region.label} All Tools`)}"><span>→</span>All Tools</a>`;
   toolsDisplay.innerHTML = fiveToolsHtml + sixthAllToolsHtml;
-}
-
-function selectRegion(countryKey, regionKey) {
-  renderRegionalSection(countryKey, regionKey);
 }
 
 function buildSearchItems() {
@@ -1259,31 +1258,46 @@ function buildSearchItems() {
   Object.keys(COUNTRY_DATA).forEach(key => {
     const c = COUNTRY_DATA[key];
     const regionNames = c.regions.map(r => r.label).join(", ");
-    items.push({
-      priority: 1,
-      label: `${c.icon} ${c.name} — Landing & All Tools`,
-      meta: `${c.coverage} · ${regionNames}`,
-      href: c.landingHref,
-      keywords: `${c.name} ${c.coverage} ${regionNames}`.toLowerCase()
+
+    /* Level 3: Direct calculator tools (highest priority for exact tool searches) */
+    c.popularTools.forEach(t => {
+      const cleanTitle = cleanLabel(t.title);
+      items.push({
+        priority: 1,
+        label: `${cleanTitle} — ${c.name}`,
+        meta: `Direct Calculator · ${c.name}`,
+        href: t.href,
+        keywords: `${c.name} ${cleanTitle} calculator converter`.toLowerCase()
+      });
     });
+
+    /* Level 2: State/Region all-calculator landing pages */
     c.regions.forEach(r => {
       items.push({
         priority: 2,
-        label: `${r.label} (${c.name})`,
-        meta: `${c.name} ${c.regionPlural} Hub`,
+        label: `${r.label} — All Calculators (${c.name})`,
+        meta: `${c.regionPlural} Landing Page`,
         href: r.allRegionToolsHref,
-        keywords: `${c.name} ${r.label}`.toLowerCase()
+        keywords: `${c.name} ${r.label} states provinces divisions emirates regions`.toLowerCase()
+      });
+      r.tools.forEach(rt => {
+        items.push({
+          priority: 2,
+          label: `${r.label} ${rt.title}`,
+          meta: `Direct Tool · ${r.label} (${c.name})`,
+          href: rt.href,
+          keywords: `${c.name} ${r.label} ${rt.title}`.toLowerCase()
+        });
       });
     });
-    c.popularTools.slice(0, 3).forEach(t => {
-      const cleanTitle = cleanLabel(t.title);
-      items.push({
-        priority: 3,
-        label: `${cleanTitle} — ${c.name}`,
-        meta: `${c.name} Calculator`,
-        href: t.href,
-        keywords: `${c.name} ${cleanTitle}`.toLowerCase()
-      });
+
+    /* Level 1: Country All States/Provinces/Divisions/Emirates landing page */
+    items.push({
+      priority: 3,
+      label: `${c.icon} ${c.name} — All ${c.regionPlural} Hub`,
+      meta: `${c.coverage} · ${regionNames}`,
+      href: c.landingHref,
+      keywords: `${c.name} ${c.coverage} ${regionNames}`.toLowerCase()
     });
   });
   return items;
@@ -1324,7 +1338,7 @@ function renderSearchSuggest() {
     box.classList.add("open");
     return;
   }
-  box.innerHTML = matches.slice(0, 5).map(m =>
+  box.innerHTML = matches.slice(0, 6).map(m =>
     `<a href="${escapeHtml(m.href)}" data-recent-title="${escapeHtml(m.label)}"><div><strong>${escapeHtml(m.label)}</strong><br><small>${escapeHtml(m.meta)}</small></div><span class="search-open-link">Open →</span></a>`
   ).join("");
   box.classList.add("open");
@@ -1362,7 +1376,7 @@ document.addEventListener("click", function (e) {
     const cfg = COUNTRY_DATA[key];
     if (cfg) {
       activeCountryKey = key;
-      recordRecentTool(`${cfg.name} Landing`, cfg.landingHref);
+      recordRecentTool(`${cfg.name} ${cfg.regionPlural} Hub`, cfg.landingHref);
     }
   }
 
