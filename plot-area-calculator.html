@@ -86,7 +86,7 @@ header{background:linear-gradient(105deg,#041d39,#073d6b);color:white;position:s
 .navlinks{display:flex;gap:18px;font-size:13px;white-space:nowrap}
 .navlinks a{padding:19px 0;border-bottom:2px solid transparent}
 .navlinks a.active{color:#19c5ee;border-color:#19c5ee}
-.drawer-head,.drawer-group,.drawer-search-btn{display:none}
+.drawer-only{display:none}
 
 /* SIMPLE THEME TOGGLE & MOBILE MENU */
 .nav-controls{margin-left:auto;display:flex;align-items:center;gap:10px}
@@ -110,53 +110,89 @@ header{background:linear-gradient(105deg,#041d39,#073d6b);color:white;position:s
 }
 
 .drawer-backdrop{
-  display:none;position:fixed;inset:0;background:rgba(2,15,30,0.62);
-  z-index:90;
+  display:none;position:fixed;inset:0;background:rgba(0,0,0,0.68);
+  z-index:110;
 }
 .drawer-backdrop.open{display:block}
 
+/* MATCHED DARK SLATE NAVIGATION DRAWER */
 @media(max-width:900px){
+  .drawer-only{display:block}
   .navlinks.mobile-drawer{
     display:none;
     flex-direction:column;
     position:fixed;
-    top:52px;
+    top:0;
     left:0;
-    right:0;
-    max-height:calc(100vh - 52px);
+    bottom:0;
+    width:min(360px,92vw);
+    max-height:100vh;
     overflow-y:auto;
-    background:#041d39;
-    padding:12px 16px 22px;
-    gap:10px;
-    z-index:105;
-    box-shadow:0 14px 28px rgba(0,0,0,0.45);
-    border-top:1px solid rgba(255,255,255,0.14);
+    background:#090c10;
+    color:#f3f4f6;
+    padding:0 18px 24px;
+    z-index:120;
+    box-shadow:8px 0 32px rgba(0,0,0,0.75);
+    border-right:1px solid #1e293b;
     white-space:normal;
-    -webkit-font-smoothing:antialiased;
-    transform:translateZ(0);
   }
   .navlinks.mobile-drawer.active{display:flex}
-  .navlinks.mobile-drawer a{padding:10px 4px;border-bottom:1px solid rgba(255,255,255,0.08);font-size:13px;display:flex;align-items:center;justify-content:space-between}
-  .navlinks.mobile-drawer a.active{border-bottom-color:#19c5ee}
-  .drawer-head{display:flex;align-items:center;justify-content:space-between;padding-bottom:8px;border-bottom:1px solid rgba(255,255,255,0.12);font-size:13px;color:#dbeafe}
-  .drawer-close{background:rgba(255,255,255,0.1);border:0;color:#fff;width:28px;height:28px;border-radius:6px;cursor:pointer;font-size:14px}
-  .drawer-search-btn{
-    display:flex;align-items:center;justify-content:space-between;width:100%;
-    background:rgba(8,125,245,0.16);border:1px solid rgba(56,189,248,0.35);
-    color:#e0f4ff;padding:9px 12px;border-radius:8px;font-size:12px;font-weight:700;cursor:pointer;
+
+  .drawer-topbar{
+    display:flex;align-items:center;justify-content:space-between;gap:10px;
+    position:sticky;top:0;background:#090c10;padding:18px 0 14px;
+    border-bottom:1px solid #1f2937;z-index:2;
   }
-  .drawer-group{display:flex;flex-direction:column}
-  .drawer-label{font-size:10px;text-transform:uppercase;letter-spacing:.7px;color:#38bdf8;margin:4px 0 3px;font-weight:700}
-  .drawer-accordion-btn{
-    width:100%;display:flex;align-items:center;justify-content:space-between;
-    background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.1);
-    color:#fff;padding:10px 12px;border-radius:8px;font-size:13px;font-weight:700;cursor:pointer;
+  .drawer-brand{font-size:15px;font-weight:800;letter-spacing:.6px;color:#fff;text-transform:uppercase}
+  .drawer-right-actions{display:flex;align-items:center;gap:8px}
+  .drawer-rec-badge{
+    background:rgba(16,185,129,0.16);color:#34d399;border:1px solid rgba(52,211,153,0.45);
+    font-size:12px;font-weight:700;padding:4px 10px;border-radius:8px;line-height:1.2;
   }
-  .drawer-accordion-btn .chev{transition:transform 0.2s;font-size:12px;color:#38bdf8}
-  .drawer-accordion-btn[aria-expanded="true"] .chev{transform:rotate(180deg)}
-  .drawer-accordion-panel{display:none;flex-direction:column;padding-left:6px;margin-top:4px}
-  .drawer-accordion-panel.open{display:flex}
-  .drawer-group a small{color:#9eb3c8;font-size:11px}
+  .drawer-close-btn{
+    background:#111827;border:1px solid #374151;color:#e5e7eb;
+    width:30px;height:30px;border-radius:8px;cursor:pointer;font-size:14px;
+  }
+
+  .drawer-section{padding:10px 0;border-bottom:1px solid #1f2937;display:flex;flex-direction:column;gap:2px}
+  .drawer-section:last-child{border-bottom:0;padding-top:14px}
+
+  .navlinks.mobile-drawer a,
+  .drawer-item-btn{
+    display:flex;align-items:center;gap:12px;width:100%;
+    padding:11px 6px;border:0;border-bottom:0 !important;background:transparent;
+    color:#f3f4f6;font-size:15px;font-weight:600;text-align:left;cursor:pointer;
+    border-radius:8px;transition:background 0.15s;
+  }
+  .navlinks.mobile-drawer a:hover,
+  .drawer-item-btn:hover{background:#111827}
+  .navlinks.mobile-drawer a.active{color:#38bdf8;background:rgba(56,189,248,0.08)}
+
+  .drawer-ico{width:22px;text-align:center;font-size:16px;color:#d1d5db;flex:none}
+  .drawer-pill-tag{
+    margin-left:auto;background:#1f2937;color:#e5e7eb;border:1px solid #374151;
+    font-size:11px;font-weight:700;padding:3px 9px;border-radius:7px;
+  }
+  .drawer-chev{margin-left:auto;font-size:12px;color:#9ca3af;transition:transform 0.2s}
+  .drawer-item-btn[aria-expanded="true"] .drawer-chev{transform:rotate(180deg);color:#38bdf8}
+
+  .drawer-subpanel{display:none;flex-direction:column;padding:4px 0 6px 34px;gap:2px}
+  .drawer-subpanel.open{display:flex}
+  .drawer-subpanel a{font-size:13.5px !important;padding:8px 8px !important;color:#cbd5e1 !important}
+  .drawer-subpanel a small{margin-left:auto;color:#64748b;font-size:11px}
+
+  .drawer-legal-heading{
+    font-size:11px;font-weight:700;letter-spacing:1.1px;text-transform:uppercase;
+    color:#9ca3af;margin-bottom:6px;
+  }
+  .drawer-legal-inline{
+    display:flex;flex-wrap:wrap;align-items:center;gap:6px;
+    font-size:13.5px;color:#e5e7eb;line-height:1.6;
+  }
+  .drawer-legal-inline a{display:inline !important;padding:0 !important;color:#e5e7eb}
+  .drawer-legal-inline a:hover{color:#38bdf8;background:transparent !important}
+  .drawer-legal-inline span{color:#6b7280}
+
   .menu{display:block}
 }
 
@@ -234,7 +270,6 @@ section{padding:24px 0}
 .india{background:var(--bg)}
 .state-box{display:grid;grid-template-columns:1.25fr .85fr;gap:18px;align-items:center}
 
-/* SIMPLE STATIC COUNTRY BADGE (NO MOVEMENT / NO ANIMATION) */
 .country-only-badge{
   display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:800;
   color:#087df5;padding:6px 14px;border-radius:999px;
@@ -249,7 +284,6 @@ section{padding:24px 0}
 .state-pills button.active-state{background:#087df5;color:white;border-color:#087df5}
 .state-pills a.more-link{background:var(--light);color:#087df5;border-color:#087df5;font-weight:700}
 
-/* 6-ITEM GRID: 5 REGION TOOLS + 6TH SIMPLE "ALL TOOLS ->" CARD */
 .assam-tools-container{margin-top:14px;display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
 .assam-tool-card{background:var(--card-bg);border:1px solid var(--border);padding:10px 8px;border-radius:8px;text-align:center;font-size:11px;font-weight:600;box-shadow:0 2px 6px rgba(0,0,0,0.03);transition:transform 0.15s, border-color 0.15s}
 .assam-tool-card:hover{transform:translateY(-2px);border-color:#087df5}
@@ -377,48 +411,72 @@ footer{
       <img src="logo.png" alt="Shayan Smart Tools Logo">
       <div class="logo-text"><strong>SHAYAN <span>SMART TOOLS</span></strong><small>World Land Calculator</small></div>
     </a>
+
     <nav class="navlinks mobile-drawer" id="navLinks" aria-label="Primary and Mobile Navigation">
-      <div class="drawer-head">
-        <strong>Navigation</strong>
-        <button type="button" class="drawer-close" onclick="closeMenu()" aria-label="Close Menu">✕</button>
-      </div>
-
-      <button type="button" class="drawer-search-btn" onclick="focusHeroSearch()">
-        <span>⌕ Search countries, states &amp; tools</span>
-        <span>Jump →</span>
-      </button>
-
-      <div class="drawer-group">
-        <span class="drawer-label">Main</span>
-        <a class="active" href="#top" onclick="closeMenu()">Home</a>
-        <a href="#tools" onclick="closeMenu()">Popular Land Tools</a>
-        <a href="#guides" onclick="closeMenu()">Measurement Guides</a>
-      </div>
-
-      <div class="drawer-group">
-        <button type="button" class="drawer-accordion-btn" id="drawerCountriesBtn" aria-expanded="false" aria-controls="drawerCountriesPanel" onclick="toggleDrawerCountries()">
-          <span>Live Countries (6)</span>
-          <span class="chev">▾</span>
-        </button>
-        <div class="drawer-accordion-panel" id="drawerCountriesPanel">
-          <a href="/p/india-land-calculator.html" onclick="closeMenu()">🇮🇳 India <small>Landing</small></a>
-          <a href="/p/uae-land-calculator.html" onclick="closeMenu()">🇦🇪 UAE <small>Landing</small></a>
-          <a href="/p/nepal-land-calculator.html" onclick="closeMenu()">🇳🇵 Nepal <small>Landing</small></a>
-          <a href="/p/sri-lanka-land-calculator.html" onclick="closeMenu()">🇱🇰 Sri Lanka <small>Landing</small></a>
-          <a href="/p/bangladesh-land-calculator.html" onclick="closeMenu()">🇧🇩 Bangladesh <small>Landing</small></a>
-          <a href="/p/saudi-arabia-land-calculator.html" onclick="closeMenu()">🇸🇦 Saudi Arabia <small>Landing</small></a>
+      <div class="drawer-only drawer-topbar">
+        <span class="drawer-brand">SHAYAN SMART TOOLS</span>
+        <div class="drawer-right-actions">
+          <a class="drawer-rec-badge" href="#tools" onclick="closeMenu()">Recommended</a>
+          <button type="button" class="drawer-close-btn" onclick="closeMenu()" aria-label="Close Menu">✕</button>
         </div>
       </div>
 
-      <div class="drawer-group">
-        <span class="drawer-label">Organization &amp; Legal</span>
-        <a href="/about" onclick="closeMenu()">About</a>
-        <a href="/contact" onclick="closeMenu()">Contact</a>
-        <a href="/privacy-policy" onclick="closeMenu()">Privacy Policy</a>
-        <a href="/disclaimer" onclick="closeMenu()">Disclaimer</a>
-        <a href="/terms-and-conditions" onclick="closeMenu()">Terms &amp; Conditions</a>
+      <div class="drawer-only drawer-section">
+        <a class="active" href="#top" onclick="closeMenu()"><span class="drawer-ico">⌂</span> Home</a>
+        <button type="button" class="drawer-item-btn" onclick="focusHeroSearch()">
+          <span class="drawer-ico">⌕</span> Find a Land Tool
+          <span class="drawer-pill-tag">Quick Search</span>
+        </button>
+        <a href="/countries" onclick="closeMenu()"><span class="drawer-ico">⊕</span> Explore All Countries</a>
+        <a href="#tools" onclick="closeMenu()"><span class="drawer-ico">⊞</span> All Land Calculators</a>
+        <a href="/unit-converters" onclick="closeMenu()"><span class="drawer-ico">⇄</span> All Unit Converters</a>
+
+        <button type="button" class="drawer-item-btn" id="drawerCountriesBtn" aria-expanded="false" aria-controls="drawerCountriesPanel" onclick="toggleDrawerCountries()">
+          <span class="drawer-ico">🗺</span> Country &amp; Regional Tools
+          <span class="drawer-chev">▾</span>
+        </button>
+        <div class="drawer-subpanel" id="drawerCountriesPanel">
+          <a href="/p/india-land-calculator.html" onclick="closeMenu()">🇮🇳 India <small>States</small></a>
+          <a href="/p/uae-land-calculator.html" onclick="closeMenu()">🇦🇪 UAE <small>Emirates</small></a>
+          <a href="/p/nepal-land-calculator.html" onclick="closeMenu()">🇳🇵 Nepal <small>Provinces</small></a>
+          <a href="/p/sri-lanka-land-calculator.html" onclick="closeMenu()">🇱🇰 Sri Lanka <small>Provinces</small></a>
+          <a href="/p/bangladesh-land-calculator.html" onclick="closeMenu()">🇧🇩 Bangladesh <small>Divisions</small></a>
+          <a href="/p/saudi-arabia-land-calculator.html" onclick="closeMenu()">🇸🇦 Saudi Arabia <small>Regions</small></a>
+        </div>
+
+        <a href="#guides" onclick="closeMenu()"><span class="drawer-ico">📖</span> Land Measurement Guides</a>
+
+        <button type="button" class="drawer-item-btn" id="drawerRecentBtn" aria-expanded="false" aria-controls="drawerRecentPanel" onclick="toggleDrawerRecent()">
+          <span class="drawer-ico">↺</span> Recently Used Tools
+          <span class="drawer-chev">▾</span>
+        </button>
+        <div class="drawer-subpanel" id="drawerRecentPanel"></div>
       </div>
+
+      <div class="drawer-only drawer-section">
+        <a href="/help" onclick="closeMenu()"><span class="drawer-ico">◔</span> Help &amp; Support</a>
+        <a href="/about" onclick="closeMenu()"><span class="drawer-ico">ⓘ</span> About Shayan Smart Tools</a>
+        <a href="/contact" onclick="closeMenu()"><span class="drawer-ico">✉</span> Contact Us</a>
+      </div>
+
+      <div class="drawer-only drawer-section">
+        <div class="drawer-legal-heading">LEGAL &amp; INFORMATION</div>
+        <div class="drawer-legal-inline">
+          <a href="/privacy-policy" onclick="closeMenu()">Privacy Policy</a>
+          <span>·</span>
+          <a href="/terms-and-conditions" onclick="closeMenu()">Terms &amp; Conditions</a>
+          <span>·</span>
+          <a href="/disclaimer" onclick="closeMenu()">Disclaimer</a>
+        </div>
+      </div>
+
+      <!-- Desktop nav links -->
+      <a class="active" href="#top">Home</a>
+      <a href="#tools">Tools</a>
+      <a href="#guides">Guides</a>
+      <a href="#about">About</a>
     </nav>
+
     <div class="nav-controls">
       <button type="button" class="theme-toggle" id="themeToggle" onclick="toggleTheme()" title="Toggle Dark/Light Mode" aria-label="Toggle Dark/Light Mode">🌙</button>
       <button type="button" class="menu" id="menuBtn" onclick="toggleMenu()" aria-label="Open Menu" aria-expanded="false" aria-controls="navLinks">☰</button>
@@ -894,8 +952,39 @@ const COUNTRY_DATA = {
   }
 };
 
+const RECENT_KEY = "sst_recent_tools_v1";
 let activeCountryKey = "india";
 let activeRegionKey = "assam";
+
+function getRecentTools() {
+  try {
+    const raw = localStorage.getItem(RECENT_KEY);
+    const arr = raw ? JSON.parse(raw) : [];
+    return Array.isArray(arr) ? arr : [];
+  } catch { return []; }
+}
+
+function recordRecentTool(title, href) {
+  const cleanTitle = String(title || "").replace(/<br>/g, " ").replace(/&amp;/g, "&").trim();
+  if (!cleanTitle || !href) return;
+  const current = getRecentTools().filter(item => item.href !== href);
+  current.unshift({ title: cleanTitle, href });
+  try { localStorage.setItem(RECENT_KEY, JSON.stringify(current.slice(0, 5))); } catch {}
+  renderRecentTools();
+}
+
+function renderRecentTools() {
+  const panel = document.getElementById("drawerRecentPanel");
+  if (!panel) return;
+  const items = getRecentTools();
+  if (!items.length) {
+    panel.innerHTML = `<a href="#tools" onclick="closeMenu()">India Land Calculator <small>Default</small></a><a href="/india/tools/bigha-to-acre" onclick="closeMenu()">Bigha to Acre <small>Popular</small></a>`;
+    return;
+  }
+  panel.innerHTML = items.map(item =>
+    `<a href="${item.href}" onclick="closeMenu()">${item.title} <small>Recent</small></a>`
+  ).join("");
+}
 
 function renderCountryGrid() {
   const grid = document.getElementById("countryGrid");
@@ -915,9 +1004,10 @@ function renderPopularTools(countryKey) {
   document.getElementById("viewAllToolsLink").href = cfg.allToolsUrl;
 
   const grid = document.getElementById("popularToolsGrid");
-  grid.innerHTML = cfg.popularTools.map(t =>
-    `<a class="tool" href="${t.href}"><div class="ico">${t.ico}</div><strong>${t.title}</strong><div class="arrow">→</div></a>`
-  ).join("");
+  grid.innerHTML = cfg.popularTools.map(t => {
+    const safeTitle = t.title.replace(/'/g, "\\'");
+    return `<a class="tool" href="${t.href}" onclick="recordRecentTool('${safeTitle}', '${t.href}')"><div class="ico">${t.ico}</div><strong>${t.title}</strong><div class="arrow">→</div></a>`;
+  }).join("");
 }
 
 function renderRegionalSection(countryKey, regionKey) {
@@ -934,7 +1024,6 @@ function renderRegionalSection(countryKey, regionKey) {
   document.getElementById("regionalViewAll").href = cfg.allRegionsUrl;
 
   document.getElementById("countryOnlyBadge").innerHTML = `${cfg.icon} ${cfg.name}`;
-
   document.getElementById("regionalMapIcon").textContent = cfg.mapIcon;
   document.getElementById("regionalBannerText").innerHTML = cfg.banner;
 
@@ -947,7 +1036,7 @@ function renderRegionalSection(countryKey, regionKey) {
 
   const toolsDisplay = document.getElementById("stateToolsDisplay");
   const fiveToolsHtml = region.tools.slice(0, 5).map(t =>
-    `<a href="${t.href}" class="assam-tool-card"><span>${t.ico}</span>${t.title}</a>`
+    `<a href="${t.href}" class="assam-tool-card" onclick="recordRecentTool('${region.label} — ${t.title}', '${t.href}')"><span>${t.ico}</span>${t.title}</a>`
   ).join("");
   const sixthAllToolsHtml = `<a href="${region.allRegionToolsHref}" class="assam-tool-card all-tools-card"><span>→</span>All Tools</a>`;
   toolsDisplay.innerHTML = fiveToolsHtml + sixthAllToolsHtml;
@@ -957,6 +1046,7 @@ function handleCountryClick(event, countryKey) {
   const cfg = COUNTRY_DATA[countryKey];
   if (!cfg) return;
   activeCountryKey = countryKey;
+  recordRecentTool(`${cfg.name} Landing`, cfg.landingHref);
   renderCountryGrid();
   renderPopularTools(countryKey);
   renderRegionalSection(countryKey, cfg.regions[0].key);
@@ -1074,6 +1164,14 @@ function toggleDrawerCountries() {
   panel.classList.toggle("open", !isExpanded);
 }
 
+function toggleDrawerRecent() {
+  const btn = document.getElementById("drawerRecentBtn");
+  const panel = document.getElementById("drawerRecentPanel");
+  const isExpanded = btn.getAttribute("aria-expanded") === "true";
+  btn.setAttribute("aria-expanded", String(!isExpanded));
+  panel.classList.toggle("open", !isExpanded);
+}
+
 function focusHeroSearch() {
   closeMenu();
   const input = document.getElementById("searchInput");
@@ -1095,6 +1193,7 @@ function toggleTheme() {
   }
 }
 
+renderRecentTools();
 renderCountryGrid();
 renderPopularTools("india");
 renderRegionalSection("india", "assam");
