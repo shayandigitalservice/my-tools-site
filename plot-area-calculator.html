@@ -120,8 +120,8 @@
   --text:#0f172a;
   --muted:#64748b;
   --border:#e2e8f0;
-  /* Sri Lanka lush tea hills & scenic natural beauty */
-  --lk-hero-bg:url('https://images.unsplash.com/photo-1586613835341-78c143aef52c?q=80&w=1600&auto=format&fit=crop');
+  /* Hosted Sri Lanka natural hero image with safe fallback layers */
+  --lk-hero-bg:url('/sri-lanka-hero.jpg');
 }
 [data-theme="dark"]{
   --primary:#3b82f6;
@@ -167,12 +167,20 @@ a{text-decoration:none;color:inherit}
 }
 .icon-btn:hover{background:rgba(255,255,255,.26);transform:translateY(-1px)}
 
-/* Expanded Hero Section with Sri Lanka Natural Beauty + Light Black Overlay */
+/* Expanded Hero Section with Reliable Layered Backdrop + Light Black Overlay */
 .hero{
   position:relative;overflow:hidden;color:#ffffff;
   min-height:295px;display:flex;align-items:center;
   padding:46px 16px 76px;
-  background:linear-gradient(rgba(0,0,0,.46),rgba(0,0,0,.70)),var(--lk-hero-bg) center 46%/cover no-repeat;
+  background-color:#0b2436;
+  background-image:
+    linear-gradient(rgba(0,0,0,.46),rgba(0,0,0,.72)),
+    var(--lk-hero-bg),
+    radial-gradient(circle at 20% 25%,rgba(16,185,129,.35),transparent 55%),
+    linear-gradient(115deg,#041d39 0%,#0f766e 100%);
+  background-position:center 46%,center 46%,center,center;
+  background-size:cover,cover,cover,cover;
+  background-repeat:no-repeat;
   margin-bottom:-30px;
 }
 .hero-center{max-width:760px;margin:0 auto;text-align:center}
@@ -193,6 +201,7 @@ a{text-decoration:none;color:inherit}
 .searchbox input::-webkit-search-cancel-button{-webkit-appearance:none;appearance:none}
 .clear-btn{display:none;border:0;background:var(--bg);color:var(--muted);font-size:13px;width:28px;height:28px;border-radius:50%;cursor:pointer;flex:none}
 .clear-btn.visible{display:grid;place-items:center}
+.clear-btn:hover{color:var(--text);background:var(--border)}
 .searchbox button[type="submit"]{
   border:0;background:linear-gradient(135deg,#2563eb,#1d4ed8);color:#ffffff;
   padding:11px 24px;border-radius:999px;font-size:13.5px;font-weight:700;cursor:pointer;flex:none;
