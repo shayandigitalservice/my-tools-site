@@ -95,7 +95,7 @@
 *{box-sizing:border-box;margin:0;padding:0}
 :root{
   --primary:#2563eb;--primary-light:#eff6ff;--bg:#f8fafc;--card-bg:#ffffff;--text:#0f172a;--muted:#64748b;--border:#e2e8f0;
-  --as-hero-bg:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1600 600'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%23041d39'/%3E%3Cstop offset='55%25' stop-color='%230f766e'/%3E%3Cstop offset='100%25' stop-color='%231d4ed8'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='1600' height='600' fill='url(%23g)'/%3E%3Cpath d='M0 390 Q400 300 820 395 T1600 365 L1600 600 L0 600 Z' fill='%23073d6b'/%3E%3C/svg%3E");
+  --as-hero-bg:url("https://images.unsplash.com/photo-1589308078059-be1415eab4c3?q=80&w=1600&auto=format&fit=crop");
 }
 [data-theme="dark"]{--primary:#3b82f6;--primary-light:#1e293b;--bg:#090d16;--card-bg:#111827;--text:#f8fafc;--muted:#94a3b8;--border:#1f2937}
 body{font-family:Arial,Helvetica,sans-serif;background:var(--bg);color:var(--text);line-height:1.5}
@@ -114,10 +114,16 @@ a{text-decoration:none;color:inherit}
 .header-controls{display:flex;gap:8px}
 .icon-btn{width:34px;height:34px;border-radius:9px;border:1px solid rgba(255,255,255,.28);background:rgba(255,255,255,.14);color:#fff;font-weight:700;cursor:pointer}
 
-.hero{min-height:240px;display:flex;align-items:center;padding:38px 16px 66px;color:#fff;background:linear-gradient(rgba(0,0,0,.48),rgba(0,0,0,.72)),var(--as-hero-bg) center/cover no-repeat;margin-bottom:-28px}
+.hero{
+  min-height:260px;display:flex;align-items:center;padding:38px 16px 66px;color:#fff;
+  background-color:#042f2e;
+  background-image:linear-gradient(rgba(4,29,57,.56),rgba(2,15,30,.78)),var(--as-hero-bg);
+  background-position:center;background-size:cover;background-repeat:no-repeat;
+  margin-bottom:-28px;
+}
 .hero-center{max-width:740px;margin:0 auto;text-align:center}
-.hero-center h1{font-size:30px;margin-bottom:8px}
-.hero-center p{font-size:14px;color:#f1f5f9}
+.hero-center h1{font-size:30px;margin-bottom:8px;text-shadow:0 2px 12px rgba(0,0,0,.6)}
+.hero-center p{font-size:14px;color:#f1f5f9;text-shadow:0 1px 8px rgba(0,0,0,.55)}
 
 .search-wrap{max-width:620px;margin:0 auto 14px;padding:0 16px;position:relative;z-index:20}
 .searchbox{display:flex;align-items:center;gap:6px;background:var(--card-bg);border:1.5px solid rgba(37,99,235,.28);border-radius:999px;padding:5px 5px 5px 14px;box-shadow:0 12px 28px rgba(15,23,42,.14)}
@@ -200,7 +206,7 @@ footer{background:linear-gradient(180deg,#03182f 0%,#020f1e 100%);color:#d7e8f5;
 <main class="container">
   <div class="toolbar">
     <div class="tabs">
-      <button type="button" class="tab active" data-cat="all" onclick="setCat('all',this)">All (18)</button>
+      <button type="button" class="tab active" data-cat="all" onclick="setCat('all',this)">All (21)</button>
       <button type="button" class="tab" data-cat="converter" onclick="setCat('converter',this)">Unit Converters</button>
       <button type="button" class="tab" data-cat="plot" onclick="setCat('plot',this)">Plot &amp; Area</button>
       <button type="button" class="tab" data-cat="cost" onclick="setCat('cost',this)">Cost &amp; Valuation</button>
@@ -232,24 +238,27 @@ footer{background:linear-gradient(180deg,#03182f 0%,#020f1e 100%);color:#d7e8f5;
 
 <script>
 const ASSAM_TOOLS = [
-  { file: "assam-land-area-calculator.html", title: "Land Area Calculator", as: "মাটিৰ কালি কেলকুলেটৰ", cat: "plot" },
-  { file: "assam-bigha-to-lessa.html", title: "Bigha to Lessa", as: "বিঘাৰ পৰা লেছা", cat: "converter" },
-  { file: "assam-lessa-to-bigha.html", title: "Lessa to Bigha", as: "লেছাৰ পৰা বিঘা", cat: "converter" },
-  { file: "assam-katha-to-lessa.html", title: "Katha to Lessa", as: "কঠাৰ পৰা লেছা", cat: "converter" },
-  { file: "assam-lessa-to-katha.html", title: "Lessa to Katha", as: "লেছাৰ পৰা কঠা", cat: "converter" },
-  { file: "assam-bigha-to-katha.html", title: "Bigha to Katha", as: "বিঘাৰ পৰা কঠা", cat: "converter" },
-  { file: "assam-katha-to-bigha.html", title: "Katha to Bigha", as: "কঠাৰ পৰা বিঘা", cat: "converter" },
-  { file: "assam-bigha-to-acre.html", title: "Bigha to Acre", as: "বিঘাৰ পৰা একৰ", cat: "converter" },
-  { file: "assam-acre-to-bigha.html", title: "Acre to Bigha", as: "একৰৰ পৰা বিঘা", cat: "converter" },
-  { file: "assam-lessa-to-sqft.html", title: "Lessa to Sq Ft", as: "লেছাৰ পৰা বৰ্গফুট", cat: "converter" },
-  { file: "assam-sqft-to-lessa.html", title: "Sq Ft to Lessa", as: "বৰ্গফুটৰ পৰা লেছা", cat: "converter" },
-  { file: "assam-hectare-to-bigha.html", title: "Hectare to Bigha", as: "হেক্টৰৰ পৰা বিঘা", cat: "converter" },
-  { file: "assam-land-partition-calculator.html", title: "Land Partition Calculator", as: "মাটি ভাগ কেলকুলেটৰ", cat: "plot" },
-  { file: "assam-irregular-land-calculator.html", title: "Irregular Land Calculator", as: "অসমতল মাটি কেলকুলেটৰ", cat: "plot" },
-  { file: "assam-polygon-land-calculator.html", title: "Polygon Land Calculator", as: "বহুভুজ মাটি কেলকুলেটৰ", cat: "plot" },
-  { file: "assam-triangle-land-calculator.html", title: "Triangle Land Calculator", as: "ত্ৰিভুজ মাটি কেলকুলেটৰ", cat: "plot" },
-  { file: "assam-area-addition-calculator.html", title: "Area Addition Calculator", as: "কালি যোগ কেলকুলেটৰ", cat: "plot" },
-  { file: "assam-land-cost-calculator.html", title: "Land Cost Calculator", as: "মাটিৰ মূল্য কেলকুলেটৰ", cat: "cost" }
+  { file: "assam-land-calculator.html", icon: "🏡", title: "Land Area Calculator in Assam", as: "অসমৰ মাটিৰ কালি কেলকুলেটৰ", cat: "plot" },
+  { file: "assam-land-unit-converter.html", icon: "🏡", title: "Assam Land Unit Converter", as: "অসম মাটি একক পৰিৱৰ্তক", cat: "converter" },
+  { file: "assam-land-cost-calculator.html", icon: "💰", title: "Assam Land Cost & Registry Calculator", as: "অসম মাটিৰ মূল্য আৰু পঞ্জীয়ন কেলকুলেটৰ", cat: "cost" },
+  { file: "assam-land-area-addition.html", icon: "➕", title: "Assam Zameen ka Jod (Addition)", as: "অসম মাটিৰ কালি যোগ", cat: "plot" },
+  { file: "assam-irregular-land-calculator.html", icon: "📐", title: "Tedi-Medi Zameen (Assam)", as: "অসমতল মাটি কেলকুলেটৰ", cat: "plot" },
+  { file: "assam-advanced-polygon-calculator.html", icon: "📐", title: "Assam Advanced Land Tool (Multi-Triangle)", as: "অসম বহুভুজ মাটি কেলকুলেটৰ", cat: "plot" },
+  { file: "assam-land-partition-calculator.html", icon: "⚖️", title: "Assam Land Partition Tool", as: "অসম মাটি ভাগ কেলকুলেটৰ", cat: "plot" },
+  { file: "assam-bigha-to-sqft.html", icon: "🏡", title: "Assam Bigha to Sq Ft Converter", as: "বিঘাৰ পৰা বৰ্গফুট", cat: "converter" },
+  { file: "assam-katha-to-sqft.html", icon: "🏡", title: "Assam Katha to Sq Ft Converter", as: "কঠাৰ পৰা বৰ্গফুট", cat: "converter" },
+  { file: "assam-lessa-to-sqft.html", icon: "🏡", title: "Assam Lessa to Sq Ft Converter", as: "লেছাৰ পৰা বৰ্গফুট", cat: "converter" },
+  { file: "assam-bigha-to-katha.html", icon: "🏡", title: "Assam Bigha to Katha Converter", as: "বিঘাৰ পৰা কঠা", cat: "converter" },
+  { file: "assam-bigha-to-lessa.html", icon: "🏡", title: "Assam Bigha to Lessa Converter", as: "বিঘাৰ পৰা লেছা", cat: "converter" },
+  { file: "assam-bigha-to-hectare.html", icon: "🏡", title: "Assam Bigha to Hectare Converter", as: "বিঘাৰ পৰা হেক্টৰ", cat: "converter" },
+  { file: "assam-bigha-to-acre.html", icon: "🏡", title: "Assam Bigha to Acre Converter", as: "বিঘাৰ পৰা একৰ", cat: "converter" },
+  { file: "assam-sqmeter-to-bigha.html", icon: "🏡", title: "Assam Sq Meter to Bigha Converter", as: "বৰ্গমিটাৰৰ পৰা বিঘা", cat: "converter" },
+  { file: "assam-sqmeter-to-katha.html", icon: "🏡", title: "Assam Sq Meter to Katha Converter", as: "বৰ্গমিটাৰৰ পৰা কঠা", cat: "converter" },
+  { file: "assam-sqmeter-to-lessa.html", icon: "🏡", title: "Assam Sq Meter to Lessa Converter", as: "বৰ্গমিটাৰৰ পৰা লেছা", cat: "converter" },
+  { file: "assam-sqmeter-to-acre.html", icon: "🏡", title: "Assam Sq Meter to Acre Converter", as: "বৰ্গমিটাৰৰ পৰা একৰ", cat: "converter" },
+  { file: "assam-sqmeter-to-hectare.html", icon: "🏡", title: "Assam Sq Meter to Hectare Converter", as: "বৰ্গমিটাৰৰ পৰা হেক্টৰ", cat: "converter" },
+  { file: "assam-square-meter-to-square-feet.html", icon: "🔄", title: "Assam Square Meter To Sq ft Converter", as: "বৰ্গমিটাৰৰ পৰা বৰ্গফুট", cat: "converter" },
+  { file: "assam-hectare-to-acre.html", icon: "🔄", title: "Assam Hectare To Acre Converter", as: "হেক্টৰৰ পৰা একৰ", cat: "converter" }
 ];
 
 let tools = [...ASSAM_TOOLS];
@@ -273,10 +282,10 @@ function renderTools(){
   });
   const grid = document.getElementById("toolGrid");
   grid.innerHTML = list.map(t => `
-    <a class="tool-card" href="/states/assam/${esc(t.file)}" onclick="trackTool('${esc(t.title)}','/states/assam/${esc(t.file)}')">
+    <a class="tool-card" href="/${esc(t.file)}" onclick="trackTool('${esc(t.title)}','/${esc(t.file)}')">
       <div>
-        <h2>${esc(lang === "as" ? t.as : t.title)}</h2>
-        <small>${esc(t.file)}</small>
+        <h2>${esc(t.icon)} ${esc(lang === "as" ? t.as : t.title)}</h2>
+        <small>/${esc(t.file)}</small>
       </div>
       <div class="tool-cta">${lang === "as" ? "কেলকুলেটৰ খোলক →" : "Open Calculator →"}</div>
     </a>
