@@ -325,21 +325,6 @@ header{background:linear-gradient(105deg,#041d39,#073d6b);color:white;position:s
   .menu{display:block}
 }
 
-/* BREADCRUMB & STEP NAVIGATION */
-.path-strip{
-  background:var(--light);border-bottom:1px solid var(--border);
-  padding:7px 0;font-size:12px;color:var(--muted);
-}
-.path-strip-inner{
-  display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;
-}
-.breadcrumb{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
-.breadcrumb a{color:#087df5;font-weight:600}
-[data-theme="dark"] .breadcrumb a{color:#38bdf8}
-.breadcrumb a:hover{text-decoration:underline}
-.breadcrumb .current{color:var(--text);font-weight:700}
-.path-hint{font-size:11px;color:var(--muted)}
-
 .step-nav{
   display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;
   margin-top:18px;padding:12px 14px;border:1px solid var(--border);border-radius:10px;
@@ -417,9 +402,16 @@ section{padding:24px 0}
 .grid{display:grid;gap:12px}
 .countries{grid-template-columns:repeat(6,1fr)}
 .country-wrap{display:flex;flex-direction:column;gap:6px}
-.country,.tool{border:1px solid var(--border);border-radius:10px;background:var(--card-bg);text-align:center;padding:15px 8px;box-shadow:0 3px 12px #0a447c0b;cursor:pointer;transition:transform 0.15s, border-color 0.15s}
+.country,.tool{position:relative;border:1px solid var(--border);border-radius:10px;background:var(--card-bg);text-align:center;padding:15px 8px;box-shadow:0 3px 12px #0a447c0b;cursor:pointer;transition:transform 0.15s, border-color 0.15s}
 .country:hover,.tool:hover{transform:translateY(-2px);border-color:#087df5}
 .country.selected-country{border:2px solid #087df5;box-shadow:0 6px 16px rgba(8,125,245,0.16)}
+.live-badge{
+  position:absolute;top:7px;right:7px;
+  background:#16a34a;color:#ffffff;
+  font-size:9px;font-weight:800;letter-spacing:.4px;text-transform:uppercase;
+  padding:2px 6px;border-radius:999px;line-height:1.1;
+  box-shadow:0 2px 6px rgba(22,163,74,.35);
+}
 .country b{display:block;font-size:38px;margin-bottom:6px}
 .country strong{font-size:16px;display:block}
 .country-sub{display:block;margin-top:3px;font-size:10px;font-weight:700;color:var(--muted);letter-spacing:0.2px}
@@ -670,17 +662,6 @@ footer{
   </div>
 </header>
 
-<div class="path-strip">
-  <div class="container path-strip-inner">
-    <nav class="breadcrumb" id="liveBreadcrumb" aria-label="Breadcrumb">
-      <a href="https://shayansmarttools.in/">Home</a>
-      <span>›</span>
-      <span class="current" aria-current="page">India (Preview)</span>
-    </nav>
-    <div class="path-hint" id="stepFlowHint">Flow: Home → Country Hub → State Hub → Calculator</div>
-  </div>
-</div>
-
 <main id="top">
 <section class="hero">
   <div class="hero-bg-layer" aria-hidden="true"></div>
@@ -751,8 +732,6 @@ footer{
     <strong id="regionalBannerText">All Indian States<br>One Platform</strong>
    </div>
   </div>
-
-  
  </div>
 </section>
 
@@ -830,7 +809,7 @@ footer{
    </div>
   </div>
   <div class="footer-bottom">
-   <div>© <span id="copyrightYear">2026</span> <strong>Shayan Smart Tools</strong> &mdash; A Unit of <strong>Shayan Raayan Group</strong>. Owned by <strong>Muksidul Islam</strong>.</div>
+   <div>© <span id="copyrightYear">2026-27</span> <strong>Shayan Smart Tools</strong> &mdash; A Unit of <strong>Shayan Raayan Group</strong>. Owned by <strong>Muksidul Islam</strong>.</div>
    <div>All rights reserved.</div>
   </div>
  </div>
@@ -839,7 +818,7 @@ footer{
 <script>
 const COUNTRY_DATA = {
   india: {
-    name: "India", icon: "🇮🇳", coverage: "28 + 8 UT", regionPlural: "States", regionSelectText: "state",
+    name: "India", icon: "🇮🇳", live: true, coverage: "28 + 8 UT", regionPlural: "States", regionSelectText: "state",
     landingHref: "/india/states", mapIcon: "🗺️", banner: "All Indian States<br>One Platform",
     allToolsUrl: "/india/tools", allRegionsUrl: "/india/states", moreLink: { label: "+ More States", href: "/india/states" },
     popularTools: [
@@ -1047,9 +1026,9 @@ const COUNTRY_DATA = {
     ]
   },
   bangladesh: {
-    name: "Bangladesh", icon: "🇧🇩", coverage: "8 Divisions", regionPlural: "Divisions", regionSelectText: "division",
-    landingHref: "/bangladesh/divisions", mapIcon: "🌿", banner: "Bangladesh Divisions &amp;<br>Land Calculators",
-    allToolsUrl: "/bangladesh/tools", allRegionsUrl: "/bangladesh/divisions", moreLink: { label: "+ All Divisions", href: "/bangladesh/divisions" },
+    name: "Bangladesh", icon: "🇧🇩", live: true, coverage: "8 Divisions", regionPlural: "Divisions", regionSelectText: "division",
+    landingHref: "/bangladesh/divisions.html", mapIcon: "🌿", banner: "Bangladesh Divisions &amp;<br>Land Calculators",
+    allToolsUrl: "/bangladesh/tools", allRegionsUrl: "/bangladesh/divisions.html", moreLink: { label: "+ All Divisions", href: "/bangladesh/divisions.html" },
     popularTools: [
       { ico: "▧", title: "Shotok Land<br>Calculator", href: "/bangladesh/tools/shotok" },
       { ico: "🌱", title: "Katha to Shotok<br>Calculator", href: "/bangladesh/tools/katha-shotok" },
@@ -1061,35 +1040,35 @@ const COUNTRY_DATA = {
       { ico: "⬠", title: "Polygon Land<br>Calculator", href: "/bangladesh/tools/polygon-land" }
     ],
     regions: [
-      { key: "bd-dhaka", label: "Dhaka Division", allRegionToolsHref: "/bangladesh/dhaka", tools: [
+      { key: "bd-dhaka", label: "Dhaka Division", allRegionToolsHref: "/bangladesh/dhaka.html", tools: [
         { ico: "📐", title: "Area Calc", href: "/bangladesh/dhaka/area-calc" },
         { ico: "🌾", title: "Shotok-Katha", href: "/bangladesh/dhaka/shotok-katha" },
         { ico: "📖", title: "BD Guide", href: "/bangladesh/dhaka/guide" },
         { ico: "🔄", title: "Unit Conv", href: "/bangladesh/dhaka/unit-converter" },
         { ico: "📊", title: "Partition", href: "/bangladesh/dhaka/partition" }
       ]},
-      { key: "bd-chattogram", label: "Chattogram Division", allRegionToolsHref: "/bangladesh/chattogram", tools: [
+      { key: "bd-chattogram", label: "Chattogram Division", allRegionToolsHref: "/bangladesh/chattogram.html", tools: [
         { ico: "📐", title: "Area Calc", href: "/bangladesh/chattogram/area-calc" },
         { ico: "🌾", title: "Kani-Gonda", href: "/bangladesh/chattogram/kani-gonda" },
         { ico: "📖", title: "BD Guide", href: "/bangladesh/chattogram/guide" },
         { ico: "🔄", title: "Unit Conv", href: "/bangladesh/chattogram/unit-converter" },
         { ico: "📊", title: "Partition", href: "/bangladesh/chattogram/partition" }
       ]},
-      { key: "bd-rajshahi", label: "Rajshahi Division", allRegionToolsHref: "/bangladesh/rajshahi", tools: [
+      { key: "bd-rajshahi", label: "Rajshahi Division", allRegionToolsHref: "/bangladesh/rajshahi.html", tools: [
         { ico: "📐", title: "Area Calc", href: "/bangladesh/rajshahi/area-calc" },
         { ico: "🌾", title: "Shotok-Bigha", href: "/bangladesh/rajshahi/shotok-bigha" },
         { ico: "📖", title: "BD Guide", href: "/bangladesh/rajshahi/guide" },
         { ico: "🔄", title: "Unit Conv", href: "/bangladesh/rajshahi/unit-converter" },
         { ico: "📊", title: "Partition", href: "/bangladesh/rajshahi/partition" }
       ]},
-      { key: "bd-sylhet", label: "Sylhet Division", allRegionToolsHref: "/bangladesh/sylhet", tools: [
+      { key: "bd-sylhet", label: "Sylhet Division", allRegionToolsHref: "/bangladesh/sylhet.html", tools: [
         { ico: "📐", title: "Area Calc", href: "/bangladesh/sylhet/area-calc" },
         { ico: "🌾", title: "Kedar-Hal", href: "/bangladesh/sylhet/kedar-hal" },
         { ico: "📖", title: "BD Guide", href: "/bangladesh/sylhet/guide" },
         { ico: "🔄", title: "Unit Conv", href: "/bangladesh/sylhet/unit-converter" },
         { ico: "📊", title: "Partition", href: "/bangladesh/sylhet/partition" }
       ]},
-      { key: "bd-khulna", label: "Khulna Division", allRegionToolsHref: "/bangladesh/khulna", tools: [
+      { key: "bd-khulna", label: "Khulna Division", allRegionToolsHref: "/bangladesh/khulna.html", tools: [
         { ico: "📐", title: "Area Calc", href: "/bangladesh/khulna/area-calc" },
         { ico: "🌾", title: "Shotok-Acre", href: "/bangladesh/khulna/shotok-acre" },
         { ico: "📖", title: "BD Guide", href: "/bangladesh/khulna/guide" },
@@ -1268,28 +1247,7 @@ window.addEventListener("storage", function (e) {
   }
 });
 
-function renderPathIndicators(countryKey) {
-  const cfg = COUNTRY_DATA[countryKey] || COUNTRY_DATA.india;
-  const firstRegion = cfg.regions[0];
-  const crumb = document.getElementById("liveBreadcrumb");
-  if (crumb) {
-    crumb.innerHTML =
-      `<a href="https://shayansmarttools.in/">Home</a>` +
-      `<span>›</span>` +
-      `<a href="${escapeHtml(cfg.landingHref)}">${escapeHtml(cfg.name)}</a>` +
-      `<span>›</span>` +
-      `<span class="current" aria-current="page">${escapeHtml(cfg.regionPlural)} Preview</span>`;
-  }
-  const hint = document.getElementById("stepFlowHint");
-  if (hint) {
-    hint.textContent = `Next: ${cfg.name} Hub → ${firstRegion ? firstRegion.label : ""} → Calculator`;
-  }
-  const stepHubLink = document.getElementById("stepHubLink");
-  if (stepHubLink) {
-    stepHubLink.href = cfg.landingHref;
-    stepHubLink.textContent = `Next: ${cfg.name} ${cfg.regionPlural} Hub →`;
-  }
-}
+function renderPathIndicators() {}
 
 function switchHomepageCountry(e, countryKey) {
   if (e) { e.preventDefault(); e.stopPropagation(); }
@@ -1299,7 +1257,6 @@ function switchHomepageCountry(e, countryKey) {
   renderCountryGrid();
   renderPopularTools(countryKey);
   renderRegionalSection(countryKey, COUNTRY_DATA[countryKey].regions[0].key);
-  renderPathIndicators(countryKey);
 }
 
 function renderCountryGrid() {
@@ -1310,9 +1267,11 @@ function renderCountryGrid() {
     const isSelected = key === activeCountryKey;
     const selectedClass = isSelected ? "selected-country" : "";
     const switchActiveClass = isSelected ? "active-switch" : "";
+    const liveBadgeHtml = c.live ? `<span class="live-badge">Live</span>` : "";
     return `
       <div class="country-wrap">
         <a class="country ${selectedClass}" href="${escapeHtml(c.landingHref)}" data-country="${escapeHtml(key)}" data-recent-title="${escapeHtml(`${c.name} ${c.regionPlural} Hub`)}">
+          ${liveBadgeHtml}
           <b>${c.icon}</b><strong>${escapeHtml(c.name)}</strong>
           <span class="country-sub">${escapeHtml(c.coverage)}</span>
           <div class="arrow">→</div>
@@ -1605,7 +1564,6 @@ renderRecentTools();
 renderCountryGrid();
 renderPopularTools(activeCountryKey);
 renderRegionalSection(activeCountryKey, COUNTRY_DATA[activeCountryKey].regions[0].key);
-renderPathIndicators(activeCountryKey);
 </script>
 </body>
 </html>
