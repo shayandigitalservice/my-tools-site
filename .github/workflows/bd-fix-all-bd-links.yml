@@ -1,0 +1,101 @@
+name: Fix All BD Calculator Links
+
+on:
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Preview only without committing"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+jobs:
+  fix-links:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Normalize relative links inside Bangladesh calculator pages
+        env:
+          DRY_RUN: ${{ inputs.dry_run }}
+        run: |
+          python3 - <<'PY'
+          import os, re, glob
+
+          SKIP_FILES = {
+              "divisions.html",
+              "guides.html",
+              "tools.html",
+              "index.html",
+              "bangladesh-land-measurement-guide.html",
+              "dhaka.html", "dhaka-guides.html",
+              "chattogram.html", "chattogram-guides.html",
+              "sylhet.html", "sylhet-guides.html",
+              "rajshahi.html", "rajshahi-guides.html",
+              "khulna.html", "khulna-guides.html",
+              "rangpur.html", "rangpur-guides.html",
+              "barishal.html", "barishal-guides.html",
+              "mymensingh.html", "mymensingh-guides.html",
+          }
+
+          DIV_PREFIXES = (
+              "dhaka-", "chattogram-", "sylhet-", "rajshahi-",
+              "khulna-", "rangpur-", "barishal-", "mymensingh-"
+          )
+
+          patterns = [
+              (re.compile(r'href=(["\'])(?:\./)?bangladesh/([^"\']+)\1'), r'href=\1/bangladesh/\2\1'),
+              (re.compile(r'href=(["\'])(?:\./)?index\.html(#[^"\']*)?\1'), r'href=\1/\2\1'),
+              (re.compile(r'href=(["\'])(?:\./)?(' + "|".join(DIV_PREFIXES) + r'[^"\']+)\1'), r'href=\1/bangladesh/\2\1'),
+          ]
+
+          files = sorted(glob.glob("bangladesh/**/*.html", recursive=True))
+          updated_files = 0
+          skipped_files = 0
+          total_replacements = 0
+          sample_lines = []
+
+          for path in files:
+              name = os.path.basename(path)
+              if name in SKIP_FILES:
+                  skipped_files += 1
+                  continue
+
+              with open(path, "r", encoding="utf-8", errors="ignore") as f:
+                  content = f.read()
+
+              new_content = content
+              file_hits = 0
+              for rx, repl in patterns:
+                  new_content, n = rx.subn(repl, new_content)
+                  file_hits += n
+
+              if file_hits > 0:
+                  updated_files += 1
+                  total_replacements += file_hits
+                  if len(sample_lines) < 5:
+                      sample_lines.append(f"{path} ({file_hits})")
+                  if os.environ.get("DRY_RUN", "false").lower() != "true":
+                      with open(path, "w", encoding="utf-8") as f:
+                          f.write(new_content)
+
+          print(f"Scanned: {len(files)} | Skipped hubs: {skipped_files} | Updated: {updated_files} | Replacements: {total_replacements}")
+          if sample_lines:
+              print("Samples:", ", ".join(sample_lines))
+          PY
+
+      - name: Commit and push changes
+        if: ${{ !inputs.dry_run }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if git diff --staged --quiet; then
+            echo "No changes to commit."
+          else
+            git commit -m "fix(bangladesh): normalize relative links in division calculators"
+            git push
+          fi
