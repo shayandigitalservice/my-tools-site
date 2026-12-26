@@ -1,0 +1,186 @@
+name: Nepal 7-Province Calculators Bulk Patch (Exact Match)
+
+on:
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: 'Preview only without writing changes'
+        required: true
+        default: 'true'
+        type: choice
+        options:
+          - 'true'
+          - 'false'
+
+permissions:
+  contents: write
+
+jobs:
+  patch-nepal-calculators:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Patch Nepal 7-province calculators
+        env:
+          DRY_RUN: ${{ inputs.dry_run }}
+        run: |
+          python3 - <<'EOF'
+          import os, re, glob
+
+          dry_run = os.environ.get("DRY_RUN", "true").lower() == "true"
+
+          PROVINCES = {
+              "koshi": {
+                  "name": "Koshi",
+                  "master": "/nepal/koshi-province-land-measurement-guide.html",
+                  "lalpurja": "/nepal/koshi-lalpurja-malpot-guide.html",
+              },
+              "madhesh": {
+                  "name": "Madhesh",
+                  "master": "/nepal/madhesh-province-land-measurement-guide.html",
+                  "lalpurja": "/nepal/madhesh-lalpurja-malpot-guide.html",
+              },
+              "bagmati": {
+                  "name": "Bagmati",
+                  "master": "/nepal/bagmati-province-land-measurement-guide.html",
+                  "lalpurja": "/nepal/bagmati-lalpurja-malpot-guide.html",
+              },
+              "gandaki": {
+                  "name": "Gandaki",
+                  "master": "/nepal/gandaki-province-land-measurement-guide.html",
+                  "lalpurja": "/nepal/gandaki-lalpurja-malpot-guide.html",
+              },
+              "lumbini": {
+                  "name": "Lumbini",
+                  "master": "/nepal/lumbini-province-land-measurement-guide.html",
+                  "lalpurja": "/nepal/lumbini-lalpurja-malpot-guide.html",
+              },
+              "karnali": {
+                  "name": "Karnali",
+                  "master": "/nepal/karnali-province-land-measurement-guide.html",
+                  "lalpurja": "/nepal/karnali-lalpurja-malpot-guide.html",
+              },
+              "sudurpashchim": {
+                  "name": "Sudurpashchim",
+                  "master": "/nepal/sudurpashchim-province-land-measurement-guide.html",
+                  "lalpurja": "/nepal/sudurpashchim-lalpurja-malpot-guide.html",
+              },
+          }
+
+          def normalize_nepal_links(html: str) -> str:
+              # Fix relative nepal/ links inside .sst-dashboard-grid and internal anchors
+              html = re.sub(
+                  r'href=(["\'])(?:\./)?nepal/([^"\']+)\1',
+                  r'href=\1/nepal/\2\1',
+                  html,
+              )
+              # Collapse accidental double slashes in /nepal/ paths
+              html = re.sub(
+                  r'href=(["\'])/+nepal/+([^"\']+)\1',
+                  r'href=\1/nepal/\2\1',
+                  html,
+              )
+              return html
+
+          files = sorted(glob.glob("**/*.html", recursive=True))
+          matched = 0
+          changed = 0
+
+          for path in files:
+              norm_path = path.replace("\\", "/").lower()
+              base = os.path.basename(norm_path)
+
+              if "guide" in base or base == "nepal-land-measurement-guide.html":
+                  continue
+
+              prov_key = next((k for k in PROVINCES if base.startswith(k + "-")), None)
+              if not prov_key:
+                  continue
+
+              matched += 1
+              info = PROVINCES[prov_key]
+
+              with open(path, "r", encoding="utf-8", errors="ignore") as f:
+                  html = f.read()
+
+              orig = html
+
+              # 0. Normalize internal /nepal/ links
+              html = normalize_nepal_links(html)
+
+              # 1. Verified 2027 line (English, dark green, bold, italic, below </header>)
+              verified_block = (
+                  '<div class="sst-verified-2027-wrap" style="text-align: center; margin: -18px 0 10px 0;">\n'
+                  '    <span style="display: inline-block; color: #064e3b; font-size: 11px; font-weight: 900; font-style: italic; letter-spacing: 0.2px; font-family: Arial, Helvetica, sans-serif;">\n'
+                  '        🛡️ Official Revenue Formula • 100% Private • Verified 2027\n'
+                  '    </span>\n'
+                  '</div>'
+              )
+              if "Official Revenue Formula • 100% Private • Verified 2027" not in html:
+                  old_ver = re.search(
+                      r'<div[^>]*margin:\s*-18px 0 10px 0[^>]*>.*?</div>',
+                      html,
+                      flags=re.S | re.I,
+                  )
+                  if old_ver:
+                      html = html[:old_ver.start()] + verified_block + html[old_ver.end():]
+                  elif re.search(r"</header>", html, flags=re.I):
+                      html = re.sub(r"(</header>)", r"\1\n" + verified_block, html, count=1, flags=re.I)
+
+              # 2. Province-specific guides buttons inside .sst-dashboard-grid (same .sst-dash-btn style)
+              guide_btns = (
+                  f'<a class="sst-dash-btn" href="{info["master"]}">📘 {info["name"]} Guide 2027</a>'
+                  f'<a class="sst-dash-btn" href="{info["lalpurja"]}">📜 {info["name"]} Lalpurja &amp; Malpot</a>'
+                  f'<a class="sst-dash-btn" href="/nepal/nepal-land-measurement-guide.html">🇳🇵 All 7 Provinces Hub</a>'
+              )
+              grid_match = re.search(r'(<div[^>]*class="[^"]*sst-dashboard-grid[^"]*"[^>]*>)(.*?)(</div>)', html, flags=re.S | re.I)
+              if grid_match:
+                  open_tag, inner, close_tag = grid_match.group(1), grid_match.group(2), grid_match.group(3)
+                  # Remove any older hub link pointing to /nepal-land-measurement-guide.html without /nepal/
+                  inner = inner.replace('href="/nepal-land-measurement-guide.html"', 'href="/nepal/nepal-land-measurement-guide.html"')
+                  if info["master"] not in inner:
+                      inner = inner.rstrip() + "\n            " + guide_btns + "\n        "
+                  elif "/nepal/nepal-land-measurement-guide.html" not in inner:
+                      inner = inner.rstrip() + f'\n            <a class="sst-dash-btn" href="/nepal/nepal-land-measurement-guide.html">🇳🇵 All 7 Provinces Hub</a>\n        '
+                  html = html[:grid_match.start()] + open_tag + inner + close_tag + html[grid_match.end():]
+
+              # 3. Disclaimer box below red-dashed copyright box (footer/bottom area)
+              disc_block = (
+                  '<div class="sst-nepal-disclaimer-box" style="margin-top: 18px; padding: 20px 24px; border: 2px solid #047857; background-color: #ffffff; border-radius: 16px; font-size: 14px; line-height: 1.65; text-align: center; color: #064e3b; font-weight: 600;">\n'
+                  '    Disclaimer / सूचना: यो क्यालकुलेटर अनुमानित हिसाब र सामान्य जानकारीका लागि मात्र हो (रजिस्ट्री शुल्क वा कर समावेश छैन)। आधिकारिक लालपुर्जा, कित्ताकाट वा मालपोत दरका लागि सम्बन्धित कार्यालयबाट प्रमाणित गर्नुहोस्।\n'
+                  '</div>'
+              )
+              if "sst-nepal-disclaimer-box" not in html:
+                  copy_match = re.search(
+                      r'(<div[^>]*border:\s*2px dashed #ef4444[^>]*>.*?</div>)',
+                      html,
+                      flags=re.S | re.I,
+                  )
+                  if copy_match:
+                      end = copy_match.end()
+                      html = html[:end] + "\n        " + disc_block + html[end:]
+                  elif re.search(r"</body>", html, flags=re.I):
+                      html = re.sub(r"</body>", disc_block + "\n</body>", html, count=1, flags=re.I)
+
+              if html != orig:
+                  changed += 1
+                  print(f"[{'DRY-RUN' if dry_run else 'PATCHED'}] {path}")
+                  if not dry_run:
+                      with open(path, "w", encoding="utf-8") as f:
+                          f.write(html)
+
+          print(f"Matched Nepal calculators: {matched} | Changed: {changed}")
+          EOF
+
+      - name: Commit and push changes
+        if: ${{ inputs.dry_run == 'false' }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if ! git diff --staged --quiet; then
+            git commit -m "Patch Nepal 7-province calculators: verified 2027, /nepal/ guides & disclaimer"
+            git push
+          fi
