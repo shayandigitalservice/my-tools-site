@@ -83,6 +83,7 @@
   --text:#0f172a;
   --muted:#64748b;
   --border:#e2e8f0;
+  /* Western Province (Colombo / Galle Face & Lotus Tower coastal skyline) */
   --wp-hero-bg:url('https://images.unsplash.com/photo-1578662996442-48f60103fc96?q=80&w=1600&auto=format&fit=crop');
 }
 [data-theme="dark"]{
@@ -129,14 +130,14 @@ a{text-decoration:none;color:inherit}
 }
 .icon-btn:hover{background:rgba(255,255,255,.26);transform:translateY(-1px)}
 
-/* Hero */
+/* Hero with Province-Specific Background Image */
 .hero{
   position:relative;overflow:hidden;color:#ffffff;
   min-height:285px;display:flex;align-items:center;
   padding:44px 16px 74px;
   background-color:#071b38;
   background-image:
-    linear-gradient(135deg,rgba(4,29,57,.78),rgba(29,78,216,.58) 58%,rgba(2,15,30,.82)),
+    linear-gradient(135deg,rgba(4,29,57,.74),rgba(29,78,216,.48) 56%,rgba(2,15,30,.78)),
     var(--wp-hero-bg);
   background-position:center center,center 45%;
   background-size:cover,cover;
@@ -181,29 +182,21 @@ a{text-decoration:none;color:inherit}
 .breadcrumb a{color:var(--primary);font-weight:600}
 .breadcrumb .current{color:var(--text);font-weight:700}
 
-/* Controls & Guide Banner */
-.controls{padding:12px 0 10px;background:var(--bg)}
+/* Controls & Inline Guide Button */
+.controls{padding:12px 0 12px;background:var(--bg)}
 .filter-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .filter-btn{
   background:var(--card-bg);border:1px solid var(--border);color:var(--muted);
   padding:6px 14px;border-radius:16px;font-size:12px;font-weight:600;cursor:pointer;
 }
 .filter-btn:hover,.filter-btn.active{background:var(--primary);color:#ffffff;border-color:var(--primary)}
+.guide-pill-btn{
+  display:inline-flex;align-items:center;gap:5px;
+  background:var(--primary-light);border:1px solid var(--primary);color:var(--primary);
+  padding:6px 14px;border-radius:16px;font-size:12px;font-weight:700;white-space:nowrap;
+}
+.guide-pill-btn:hover{background:var(--primary);color:#ffffff}
 .count-note{margin-left:auto;font-size:12px;color:var(--muted);font-weight:600}
-
-.guide-banner{
-  margin:4px 0 16px;padding:15px 18px;border-radius:16px;
-  background:linear-gradient(135deg,rgba(29,78,216,.09),rgba(2,132,199,.07));
-  border:1px solid rgba(29,78,216,.24);
-  display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;
-}
-.guide-banner strong{display:block;font-size:14.5px;color:var(--text)}
-.guide-banner small{display:block;font-size:12px;color:var(--muted)}
-.guide-banner-btn{
-  padding:9px 16px;border-radius:12px;background:var(--primary);color:#ffffff;
-  font-size:12.5px;font-weight:700;white-space:nowrap;
-}
-.guide-banner-btn:hover{background:var(--primary-dark)}
 
 /* Tools Grid */
 .tools-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:13px;padding-bottom:18px}
@@ -322,14 +315,6 @@ footer{background:linear-gradient(180deg,#03182f 0%,#020f1e 100%);color:#d7e8f5;
 </section>
 
 <main class="container">
-  <div class="guide-banner">
-    <div>
-      <strong id="bannerTitle">📘 Western Province Land Measurement Guide &amp; UDA Rules</strong>
-      <small id="bannerSub">Check Perch (272.25 Sq. Ft.), A-R-P conversion tables, Bim Saviya &amp; Stamp Duty checklists.</small>
-    </div>
-    <a class="guide-banner-btn" href="/sri-lanka/western-province-land-measurement-guide.html" id="bannerBtn">Open Western Guide →</a>
-  </div>
-
   <div class="tools-grid" id="toolsGrid"></div>
 
   <div class="step-nav">
@@ -408,6 +393,12 @@ const CATS = [
   { key: "convert", en: "Unit Converters", si: "ඒකක පරිවර්තක" }
 ];
 
+const GUIDE_LINK = {
+  href: "/sri-lanka/western-province-land-measurement-guide.html",
+  en: "📘 Western Guide",
+  si: "📘 බස්නාහිර මාර්ගෝපදේශය"
+};
+
 const THEME_KEY = "sst_theme_v1";
 const LANG_KEY = "sst_lang_v1";
 let activeCat = "all";
@@ -420,9 +411,12 @@ function esc(s) {
 function renderFilters() {
   const row = document.getElementById("filterRow");
   if (!row) return;
-  row.innerHTML = CATS.map(c =>
-    `<button type="button" class="filter-btn ${c.key === activeCat ? "active" : ""}" onclick="setCat('${c.key}')">${esc(currentLang === "si" ? c.si : c.en)}</button>`
-  ).join("") + `<span class="count-note" id="countNote"></span>`;
+  row.innerHTML =
+    CATS.map(c =>
+      `<button type="button" class="filter-btn ${c.key === activeCat ? "active" : ""}" onclick="setCat('${c.key}')">${esc(currentLang === "si" ? c.si : c.en)}</button>`
+    ).join("") +
+    `<a class="guide-pill-btn" href="${esc(GUIDE_LINK.href)}">${esc(currentLang === "si" ? GUIDE_LINK.si : GUIDE_LINK.en)}</a>` +
+    `<span class="count-note" id="countNote"></span>`;
 }
 
 function setCat(key) {
@@ -524,9 +518,6 @@ function syncLangUI() {
   document.getElementById("toolSearch").placeholder = si ? "මෙවලම සොයන්න (පර්චස්, රූඩ්, අක්කර)..." : "Search Western tool (e.g., Perch, Rood, Acre, Hectare, Partition)...";
   document.getElementById("searchSubmitBtn").textContent = si ? "සොයන්න" : "Search";
   document.getElementById("flowNote").textContent = si ? "පියවර 3/3: බස්නාහිර පළාත් කැල්කියුලේටර" : "Step 3 of 3: Western Province Calculators";
-  document.getElementById("bannerTitle").textContent = si ? "📘 බස්නාහිර පළාත් ඉඩම් මිනුම් මාර්ගෝපදේශය" : "📘 Western Province Land Measurement Guide & UDA Rules";
-  document.getElementById("bannerSub").textContent = si ? "පර්චස් (272.25 වර්ග අඩි), A-R-P වගු සහ බිම් සවිය විස්තර බලන්න." : "Check Perch (272.25 Sq. Ft.), A-R-P conversion tables, Bim Saviya & Stamp Duty checklists.";
-  document.getElementById("bannerBtn").textContent = si ? "මාර්ගෝපදේශය විවෘත කරන්න →" : "Open Western Guide →";
   document.getElementById("backProvBtn").textContent = si ? "← සියලුම පළාත් (9)" : "← All 9 Provinces";
   document.getElementById("guidesHubBtn").textContent = si ? "ශ්‍රී ලංකා මාර්ගෝපදේශ හබ් →" : "Sri Lanka Guides Hub →";
 }
