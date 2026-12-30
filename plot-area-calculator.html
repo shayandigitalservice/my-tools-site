@@ -977,116 +977,290 @@ renderCountryGrid();
 renderPopularTools(activeCountryKey);
 renderRegionalSection(activeCountryKey, COUNTRY_DATA[activeCountryKey].regions[0].key);
 </script>
-<!-- TEMP:NY2027-POPUP-START -->
+          <!-- TEMP:NY2027-POPUP-START -->
 <style>
 #shayan-ny2027-popup {
   position: fixed;
-  top: 0; left: 0;
-  width: 100vw; height: 100vh;
-  background: rgba(4, 14, 30, 0.85);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
-  display: flex; justify-content: center; align-items: center;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  background: radial-gradient(circle at 50% 35%, rgba(16, 189, 232, 0.22), rgba(3, 10, 24, 0.90));
+  backdrop-filter: blur(9px);
+  -webkit-backdrop-filter: blur(9px);
+  display: flex;
+  justify-content: center;
+  align-items: center;
   z-index: 999999;
-  animation: nyFadeIn 0.3s ease-out;
+  overflow: hidden;
+  animation: nyFadeIn 0.32s ease-out;
+}
+.ny-confetti-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+.ny-confetti {
+  position: absolute;
+  top: -16px;
+  left: var(--x, 50%);
+  width: var(--w, 8px);
+  height: var(--h, 14px);
+  background: var(--c, #ffd700);
+  border-radius: 3px;
+  opacity: 0.95;
+  animation: nyFall var(--d, 3s) linear var(--delay, 0s) infinite;
 }
 .ny-royal-card {
   position: relative;
-  width: 90%; max-width: 380px;
-  background: radial-gradient(circle at center, #0b396b 0%, #031224 100%);
+  width: 90%;
+  max-width: 392px;
+  background:
+    radial-gradient(circle at 50% 0%, rgba(255, 215, 0, 0.22), transparent 55%),
+    radial-gradient(circle at center, #0c437d 0%, #031224 100%);
   border: 2px solid #ffd700;
-  border-radius: 24px;
-  padding: 25px 20px 20px;
-  text-align: center; color: #fff;
-  box-shadow: 0 0 35px rgba(255, 215, 0, 0.38), inset 0 0 16px rgba(16, 189, 232, 0.22);
+  border-radius: 26px;
+  padding: 26px 22px 18px;
+  text-align: center;
+  color: #fff;
+  box-shadow:
+    0 0 42px rgba(255, 215, 0, 0.42),
+    0 0 80px rgba(16, 189, 232, 0.22),
+    inset 0 0 20px rgba(255, 215, 0, 0.16);
   overflow: hidden;
-  animation: nyScaleIn 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  animation: nyCardPop 0.48s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.ny-royal-card::before {
+  content: "";
+  position: absolute;
+  inset: -60%;
+  background: conic-gradient(from 0deg, transparent, rgba(255, 215, 0, 0.28), transparent 32%, rgba(25, 197, 238, 0.22), transparent 65%);
+  animation: nyBorderSpin 6s linear infinite;
+  pointer-events: none;
+}
+.ny-card-inner {
+  position: relative;
+  z-index: 2;
 }
 .ny-close-btn {
-  position: absolute; top: 12px; right: 15px;
-  background: rgba(255, 215, 0, 0.18); border: 1px solid #ffd700;
-  color: #ffd700; font-size: 20px; width: 30px; height: 30px;
-  border-radius: 50%; cursor: pointer; z-index: 10; line-height: 1;
+  position: absolute;
+  top: 12px;
+  right: 14px;
+  background: rgba(255, 215, 0, 0.16);
+  border: 1px solid rgba(255, 215, 0, 0.7);
+  color: #ffd700;
+  font-size: 20px;
+  width: 31px;
+  height: 31px;
+  border-radius: 50%;
+  cursor: pointer;
+  z-index: 10;
+  line-height: 1;
+  transition: transform 0.2s ease, background 0.2s ease;
+}
+.ny-close-btn:hover {
+  transform: scale(1.08) rotate(90deg);
+  background: rgba(255, 215, 0, 0.3);
 }
 .ny-royal-badge {
-  display: inline-block;
-  background: linear-gradient(90deg, #bf953f, #fcf6ba, #b38728);
-  color: #041d39; font-weight: 800; font-size: 0.85rem;
-  padding: 5px 16px; border-radius: 50px;
-  box-shadow: 0 4px 10px rgba(0,0,0,0.4);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: linear-gradient(90deg, #bf953f, #fff3b0, #ffd700, #b38728);
+  background-size: 220% 100%;
+  color: #041d39;
+  font-weight: 800;
+  font-size: 0.82rem;
+  letter-spacing: 0.4px;
+  padding: 5px 16px;
+  border-radius: 999px;
+  box-shadow: 0 4px 14px rgba(255, 215, 0, 0.35);
   margin-bottom: 10px;
+  animation: nyShimmer 2.6s linear infinite;
 }
 .ny-stage {
   position: relative;
-  display: flex; justify-content: center; align-items: center;
-  margin: 10px 0;
-}
-.ny-svg-emblem {
-  position: relative; z-index: 2;
-  filter: drop-shadow(0 0 12px rgba(255, 215, 0, 0.65));
-  animation: nyRotatePulse 3s ease-in-out infinite alternate;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin: 8px 0 10px;
 }
 .ny-glow-effect {
-  position: absolute; top: 50%; left: 50%;
-  transform: translate(-50%, -50%);
-  width: 96px; height: 96px;
-  background: #10bde8; border-radius: 50%;
-  filter: blur(26px); opacity: 0.55;
-  animation: nyPulseGlow 1.2s infinite alternate;
+  position: absolute;
+  width: 118px;
+  height: 118px;
+  background: radial-gradient(circle, rgba(255, 215, 0, 0.55), rgba(16, 189, 232, 0.25), transparent 72%);
+  border-radius: 50%;
+  filter: blur(16px);
+  animation: nyPulseGlow 1.5s ease-in-out infinite alternate;
 }
+.ny-svg-emblem {
+  position: relative;
+  z-index: 2;
+  filter: drop-shadow(0 0 14px rgba(255, 215, 0, 0.7));
+  animation: nyFloatTilt 3.2s ease-in-out infinite alternate;
+}
+.ny-rays {
+  transform-origin: 100px 100px;
+  animation: nySpinSlow 10s linear infinite;
+}
+.ny-star {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: nyTwinkle 1.4s ease-in-out infinite alternate;
+}
+.ny-star.s2 { animation-delay: 0.35s; }
+.ny-star.s3 { animation-delay: 0.7s; }
+.ny-star.s4 { animation-delay: 1.05s; }
+
 .ny-wish-content h2 {
-  font-size: 1.4rem; color: #ffd700; margin-bottom: 6px;
-  font-weight: 700; text-shadow: 0 2px 4px rgba(0,0,0,0.8);
+  font-size: 1.55rem;
+  font-weight: 800;
+  letter-spacing: 0.3px;
+  margin-bottom: 6px;
+  background: linear-gradient(90deg, #ffd700, #ffffff, #fcf6ba, #19c5ee, #ffd700);
+  background-size: 240% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: nyShimmer 3s linear infinite;
 }
 .ny-wish-content p {
-  font-size: 0.9rem; color: #e6f4ff; line-height: 1.45; margin-bottom: 12px;
+  font-size: 0.9rem;
+  color: #e6f4ff;
+  line-height: 1.48;
+  margin-bottom: 12px;
 }
 .ny-brand-footer {
-  border-top: 1px solid rgba(255, 215, 0, 0.3);
-  padding-top: 8px; font-size: 0.84rem; color: #ffd700;
+  border-top: 1px solid rgba(255, 215, 0, 0.32);
+  padding-top: 9px;
+  font-size: 0.85rem;
+  color: #ffd700;
 }
+.ny-progress-track {
+  margin-top: 12px;
+  height: 4px;
+  width: 100%;
+  background: rgba(255, 255, 255, 0.14);
+  border-radius: 999px;
+  overflow: hidden;
+}
+.ny-progress-bar {
+  height: 100%;
+  width: 100%;
+  background: linear-gradient(90deg, #19c5ee, #ffd700, #fff3b0);
+  transform-origin: left;
+  animation: nyTimerBar 3s linear forwards;
+}
+
 @keyframes nyFadeIn { from { opacity: 0; } to { opacity: 1; } }
-@keyframes nyScaleIn { from { transform: scale(0.7); opacity: 0; } to { transform: scale(1); opacity: 1; } }
-@keyframes nyRotatePulse {
-  0% { transform: scale(1) rotate(-3deg); }
-  100% { transform: scale(1.07) rotate(3deg); }
+@keyframes nyCardPop {
+  0% { transform: scale(0.72) translateY(18px); opacity: 0; }
+  100% { transform: scale(1) translateY(0); opacity: 1; }
+}
+@keyframes nyBorderSpin { to { transform: rotate(360deg); } }
+@keyframes nySpinSlow { to { transform: rotate(360deg); } }
+@keyframes nyShimmer {
+  0% { background-position: 0% 50%; }
+  100% { background-position: 200% 50%; }
+}
+@keyframes nyFloatTilt {
+  0% { transform: scale(0.98) rotate(-3deg); }
+  100% { transform: scale(1.06) rotate(3deg); }
 }
 @keyframes nyPulseGlow {
-  0% { opacity: 0.38; transform: translate(-50%, -50%) scale(0.85); }
-  100% { opacity: 0.82; transform: translate(-50%, -50%) scale(1.2); }
+  0% { opacity: 0.45; transform: scale(0.88); }
+  100% { opacity: 0.92; transform: scale(1.22); }
+}
+@keyframes nyTwinkle {
+  0% { opacity: 0.35; transform: scale(0.7); }
+  100% { opacity: 1; transform: scale(1.35); }
+}
+@keyframes nyFall {
+  0% { transform: translate3d(0, -20px, 0) rotate(0deg); opacity: 1; }
+  100% { transform: translate3d(var(--drift, 24px), 105vh, 0) rotate(540deg); opacity: 0.15; }
+}
+@keyframes nyTimerBar {
+  from { transform: scaleX(1); }
+  to { transform: scaleX(0); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ny-confetti, .ny-royal-card::before, .ny-rays, .ny-star,
+  .ny-royal-badge, .ny-wish-content h2, .ny-glow-effect, .ny-svg-emblem {
+    animation: none !important;
+  }
 }
 </style>
+
 <div id="shayan-ny2027-popup" onclick="closeNy2027Popup()">
+  <div class="ny-confetti-layer" id="nyConfettiLayer" aria-hidden="true"></div>
+
   <div class="ny-royal-card" onclick="event.stopPropagation()">
-    <button type="button" class="ny-close-btn" onclick="closeNy2027Popup()" aria-label="Close">&times;</button>
-    <div class="ny-royal-badge">✨ Welcome 2027 ✨</div>
-    <div class="ny-stage">
-      <div class="ny-glow-effect"></div>
-      <svg class="ny-svg-emblem" viewBox="0 0 200 200" width="160" height="160" aria-label="2027 Starburst Emblem">
-        <circle cx="100" cy="100" r="76" fill="none" stroke="#ffd700" stroke-width="2" stroke-dasharray="7 6" opacity="0.75"/>
-        <circle cx="100" cy="100" r="56" fill="#10bde8" opacity="0.18"/>
-        <g transform="translate(100,100)">
-          <path d="M 0 -46 L 12 -12 L 46 0 L 12 12 L 0 46 L -12 12 L -46 0 L -12 -12 Z" fill="#ffd700"/>
-          <path d="M -30 -30 L 0 -9 L 30 -30 L 9 0 L 30 30 L 0 9 L -30 30 L -9 0 Z" fill="#10bde8"/>
-        </g>
-        <circle cx="100" cy="100" r="31" fill="#041d39" stroke="#ffd700" stroke-width="3"/>
-        <text x="100" y="107" text-anchor="middle" fill="#fcf6ba" font-size="22" font-weight="800" font-family="Arial, sans-serif">2027</text>
-        <circle cx="100" cy="24" r="5" fill="#ffd700"/>
-        <circle cx="176" cy="100" r="5" fill="#ffd700"/>
-        <circle cx="100" cy="176" r="5" fill="#ffd700"/>
-        <circle cx="24" cy="100" r="5" fill="#ffd700"/>
-      </svg>
-    </div>
-    <div class="ny-wish-content">
-      <h2>Happy New Year 2027</h2>
-      <p>Wishing you and your family a bright, prosperous, and successful year ahead.</p>
-      <div class="ny-brand-footer">
-        <span>— From <b>Shayan Raayan Group</b> —</span>
+    <div class="ny-card-inner">
+      <button type="button" class="ny-close-btn" onclick="closeNy2027Popup()" aria-label="Close">&times;</button>
+      <div class="ny-royal-badge">🎆 Cheers to 2027 ✨</div>
+
+      <div class="ny-stage">
+        <div class="ny-glow-effect"></div>
+        <svg class="ny-svg-emblem" viewBox="0 0 200 200" width="166" height="166" aria-label="2027 Royal Fireworks Emblem">
+          <g class="ny-rays" stroke="#ffd700" stroke-width="2" stroke-linecap="round" opacity="0.65">
+            <line x1="100" y1="10" x2="100" y2="26"/>
+            <line x1="100" y1="174" x2="100" y2="190"/>
+            <line x1="10" y1="100" x2="26" y2="100"/>
+            <line x1="174" y1="100" x2="190" y2="100"/>
+            <line x1="36" y1="36" x2="48" y2="48"/>
+            <line x1="152" y1="152" x2="164" y2="164"/>
+            <line x1="164" y1="36" x2="152" y2="48"/>
+            <line x1="48" y1="152" x2="36" y2="164"/>
+          </g>
+          <circle cx="100" cy="100" r="66" fill="none" stroke="#19c5ee" stroke-width="1.8" stroke-dasharray="6 7" opacity="0.7"/>
+          <g transform="translate(100,100)">
+            <path d="M 0 -48 L 13 -13 L 48 0 L 13 13 L 0 48 L -13 13 L -48 0 L -13 -13 Z" fill="#ffd700"/>
+            <path d="M -32 -32 L 0 -10 L 32 -32 L 10 0 L 32 32 L 0 10 L -32 32 L -10 0 Z" fill="#10bde8"/>
+          </g>
+          <circle cx="100" cy="100" r="33" fill="#041d39" stroke="#ffd700" stroke-width="3"/>
+          <text x="100" y="108" text-anchor="middle" fill="#fff3b0" font-size="22" font-weight="800" font-family="Arial, sans-serif">2027</text>
+          <circle class="ny-star s1" cx="100" cy="24" r="5" fill="#ffd700"/>
+          <circle class="ny-star s2" cx="176" cy="100" r="5" fill="#19c5ee"/>
+          <circle class="ny-star s3" cx="100" cy="176" r="5" fill="#ffd700"/>
+          <circle class="ny-star s4" cx="24" cy="100" r="5" fill="#19c5ee"/>
+        </svg>
+      </div>
+
+      <div class="ny-wish-content">
+        <h2>Happy New Year 2027</h2>
+        <p>May this new year bring joy, prosperity, peace, and grand milestones to you and your family.</p>
+        <div class="ny-brand-footer">
+          <span>— With Warm Wishes from <b>Shayan Raayan Group</b> —</span>
+        </div>
+        <div class="ny-progress-track" aria-hidden="true">
+          <div class="ny-progress-bar"></div>
+        </div>
       </div>
     </div>
   </div>
 </div>
+
 <script>
+(function() {
+  const layer = document.getElementById('nyConfettiLayer');
+  if (!layer) return;
+  const colors = ['#ffd700', '#19c5ee', '#fff3b0', '#34d399', '#f472b6'];
+  const count = 26;
+  for (let i = 0; i < count; i++) {
+    const piece = document.createElement('span');
+    piece.className = 'ny-confetti';
+    piece.style.setProperty('--x', `${Math.round(Math.random() * 100)}%`);
+    piece.style.setProperty('--w', `${6 + Math.round(Math.random() * 6)}px`);
+    piece.style.setProperty('--h', `${10 + Math.round(Math.random() * 10)}px`);
+    piece.style.setProperty('--c', colors[i % colors.length]);
+    piece.style.setProperty('--d', `${2.2 + Math.random() * 1.8}s`);
+    piece.style.setProperty('--delay', `${(Math.random() * 1.2).toFixed(2)}s`);
+    piece.style.setProperty('--drift', `${Math.round((Math.random() - 0.5) * 90)}px`);
+    layer.appendChild(piece);
+  }
+})();
+
 function closeNy2027Popup() {
   const popup = document.getElementById('shayan-ny2027-popup');
   if (popup) {
@@ -1098,5 +1272,6 @@ function closeNy2027Popup() {
 setTimeout(() => { closeNy2027Popup(); }, 3000);
 </script>
 <!-- TEMP:NY2027-POPUP-END -->
+
 </body>
 </html>
