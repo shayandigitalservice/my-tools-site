@@ -349,73 +349,6 @@ footer{background:linear-gradient(180deg,#03182f 0%,#020f1e 100%);color:#d7e8f5;
 }
 
 
-  <style>
-/* [TEMP:NY2027-START] Shayan Raayan Group New Year Banner */
-.ny-banner{
-  position:relative;
-  overflow:hidden;
-  background:linear-gradient(110deg,#041d39 0%,#0856b8 42%,#0fb5e8 72%,#087df5 100%);
-  color:#fff;
-  font-size:12.5px;
-  font-weight:700;
-  border-bottom:1px solid rgba(255,255,255,0.24);
-  box-shadow:0 2px 14px rgba(8,125,245,0.28);
-}
-.ny-banner::before{
-  content:"";
-  position:absolute;
-  inset:0;
-  background:linear-gradient(120deg,transparent 20%,rgba(255,255,255,0.22) 50%,transparent 80%);
-  transform:translateX(-100%);
-  animation:nyGlow 4.5s ease-in-out infinite;
-  pointer-events:none;
-}
-@keyframes nyGlow{
-  0%,100%{transform:translateX(-100%)}
-  50%{transform:translateX(100%)}
-}
-.ny-banner-inner{
-  position:relative;
-  z-index:1;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  gap:8px;
-  padding:8px 38px 8px 14px;
-  text-align:center;
-}
-.ny-spark{color:#fde68a;text-shadow:0 0 10px rgba(253,230,138,0.75)}
-.ny-close{
-  position:absolute;
-  right:12px;
-  top:50%;
-  transform:translateY(-50%);
-  background:rgba(255,255,255,0.14);
-  border:1px solid rgba(255,255,255,0.25);
-  color:#fff;
-  width:22px;
-  height:22px;
-  border-radius:999px;
-  font-size:12px;
-  cursor:pointer;
-  line-height:1;
-}
-@media (prefers-reduced-motion:reduce){
-  .ny-banner::before{animation:none;display:none}
-}
-/* [TEMP:NY2027-END] Shayan Raayan Group New Year Banner */
-</style>
-
-<!-- TEMP:NY2027-START Shayan Raayan Group New Year Banner -->
-<div class="ny-banner" id="ny2027Banner" role="region" aria-label="New Year Greeting">
-  <div class="container ny-banner-inner">
-    <span class="ny-spark">✨</span>
-    <span>Happy New Year 2027 — Warm Wishes from Shayan Raayan Group</span>
-    <span class="ny-spark">✨</span>
-    <button type="button" class="ny-close" aria-label="Dismiss" onclick="document.getElementById('ny2027Banner').style.display='none'">✕</button>
-  </div>
-</div>
-<!-- TEMP:NY2027-END Shayan Raayan Group New Year Banner -->
 
 </style>
 </head>
@@ -1072,5 +1005,152 @@ renderCountryGrid();
 renderPopularTools(activeCountryKey);
 renderRegionalSection(activeCountryKey, COUNTRY_DATA[activeCountryKey].regions[0].key);
 </script>
+  <!-- TEMP:NY2027-POPUP-START -->
+<style>
+#shayan-ny2027-popup {
+  position: fixed;
+  top: 0; left: 0;
+  width: 100vw; height: 100vh;
+  background: rgba(4, 14, 30, 0.85);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  display: flex; justify-content: center; align-items: center;
+  z-index: 999999;
+  animation: nyFadeIn 0.3s ease-out;
+}
+
+.ny-royal-card {
+  position: relative;
+  width: 90%; max-width: 380px;
+  background: radial-gradient(circle at center, #0b396b 0%, #031224 100%);
+  border: 2px solid #ffd700;
+  border-radius: 24px;
+  padding: 25px 20px 20px;
+  text-align: center; color: #fff;
+  box-shadow: 0 0 35px rgba(255, 215, 0, 0.38), inset 0 0 16px rgba(16, 189, 232, 0.22);
+  overflow: hidden;
+  animation: nyScaleIn 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.ny-close-btn {
+  position: absolute; top: 12px; right: 15px;
+  background: rgba(255, 215, 0, 0.18); border: 1px solid #ffd700;
+  color: #ffd700; font-size: 20px; width: 30px; height: 30px;
+  border-radius: 50%; cursor: pointer; z-index: 10; line-height: 1;
+}
+
+.ny-royal-badge {
+  display: inline-block;
+  background: linear-gradient(90deg, #bf953f, #fcf6ba, #b38728);
+  color: #041d39; font-weight: 800; font-size: 0.85rem;
+  padding: 5px 16px; border-radius: 50px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.4);
+  margin-bottom: 10px;
+}
+
+.ny-stage {
+  position: relative;
+  display: flex; justify-content: center; align-items: center;
+  margin: 10px 0;
+}
+
+.ny-svg-emblem {
+  position: relative; z-index: 2;
+  filter: drop-shadow(0 0 12px rgba(255, 215, 0, 0.65));
+  animation: nyRotatePulse 3s ease-in-out infinite alternate;
+}
+
+.ny-glow-effect {
+  position: absolute; top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+  width: 96px; height: 96px;
+  background: #10bde8; border-radius: 50%;
+  filter: blur(26px); opacity: 0.55;
+  animation: nyPulseGlow 1.2s infinite alternate;
+}
+
+.ny-wish-content h2 {
+  font-size: 1.4rem; color: #ffd700; margin-bottom: 6px;
+  font-weight: 700; text-shadow: 0 2px 4px rgba(0,0,0,0.8);
+}
+.ny-wish-content p {
+  font-size: 0.9rem; color: #e6f4ff; line-height: 1.45; margin-bottom: 12px;
+}
+.ny-brand-footer {
+  border-top: 1px solid rgba(255, 215, 0, 0.3);
+  padding-top: 8px; font-size: 0.84rem; color: #ffd700;
+}
+
+@keyframes nyFadeIn { from { opacity: 0; } to { opacity: 1; } }
+@keyframes nyScaleIn { from { transform: scale(0.7); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+@keyframes nyRotatePulse {
+  0% { transform: scale(1) rotate(-3deg); }
+  100% { transform: scale(1.07) rotate(3deg); }
+}
+@keyframes nyPulseGlow {
+  0% { opacity: 0.38; transform: translate(-50%, -50%) scale(0.85); }
+  100% { opacity: 0.82; transform: translate(-50%, -50%) scale(1.2); }
+}
+</style>
+
+<div id="shayan-ny2027-popup" onclick="closeNy2027Popup()">
+  <div class="ny-royal-card" onclick="event.stopPropagation()">
+    <button type="button" class="ny-close-btn" onclick="closeNy2027Popup()" aria-label="Close">&times;</button>
+
+    <div class="ny-royal-badge">✨ Welcome 2027 ✨</div>
+
+    <div class="ny-stage">
+      <div class="ny-glow-effect"></div>
+
+      <svg class="ny-svg-emblem" viewBox="0 0 200 200" width="160" height="160" aria-label="2027 Starburst Emblem">
+        <!-- Decorative Ring -->
+        <circle cx="100" cy="100" r="76" fill="none" stroke="#ffd700" stroke-width="2" stroke-dasharray="7 6" opacity="0.75"/>
+        <circle cx="100" cy="100" r="56" fill="#10bde8" opacity="0.18"/>
+
+        <!-- Golden Starburst -->
+        <g transform="translate(100,100)">
+          <path d="M 0 -46 L 12 -12 L 46 0 L 12 12 L 0 46 L -12 12 L -46 0 L -12 -12 Z" fill="#ffd700"/>
+          <path d="M -30 -30 L 0 -9 L 30 -30 L 9 0 L 30 30 L 0 9 L -30 30 L -9 0 Z" fill="#10bde8"/>
+        </g>
+
+        <!-- Center Medallion -->
+        <circle cx="100" cy="100" r="31" fill="#041d39" stroke="#ffd700" stroke-width="3"/>
+        <text x="100" y="107" text-anchor="middle" fill="#fcf6ba" font-size="22" font-weight="800" font-family="Arial, sans-serif">2027</text>
+
+        <!-- Sparkle Pearls -->
+        <circle cx="100" cy="24" r="5" fill="#ffd700"/>
+        <circle cx="176" cy="100" r="5" fill="#ffd700"/>
+        <circle cx="100" cy="176" r="5" fill="#ffd700"/>
+        <circle cx="24" cy="100" r="5" fill="#ffd700"/>
+      </svg>
+    </div>
+
+    <div class="ny-wish-content">
+      <h2>Happy New Year 2027</h2>
+      <p>Wishing you and your family a bright, prosperous, and successful year ahead.</p>
+
+      <div class="ny-brand-footer">
+        <span>— From <b>Shayan Raayan Group</b> —</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+function closeNy2027Popup() {
+  const popup = document.getElementById('shayan-ny2027-popup');
+  if (popup) {
+    popup.style.transition = 'opacity 0.3s ease';
+    popup.style.opacity = '0';
+    setTimeout(() => popup.remove(), 300);
+  }
+}
+
+setTimeout(() => {
+  closeNy2027Popup();
+}, 3000);
+</script>
+<!-- TEMP:NY2027-POPUP-END -->
+
 </body>
 </html>
